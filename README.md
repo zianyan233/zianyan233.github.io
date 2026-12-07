@@ -1,6 +1,6 @@
 # Yuanhongde Wang’s academic website
 
-Astro static site for [wangyuanhongde.com](https://wangyuanhongde.com/). GitHub Actions syncs the research archive every six hours, on pushes to `main`, or on manual dispatch. A build reads public repositories by commit and requires no stored personal token.
+Astro static site for [wangyuanhongde.com](https://wangyuanhongde.com/). GitHub Actions syncs the research archive every six hours, on pushes to `main`, or on manual dispatch. A build reads public repositories by commit and requires no stored personal token. After 30 days without a commit, a successful scheduled deployment records one empty maintenance commit to keep GitHub’s public-repository inactivity timer from disabling the schedule.
 
 ## Build locally
 
@@ -20,7 +20,7 @@ Use `npm run check -- --external` to check the external links from the generated
 
 The sync skips forks and private repositories. It reads `CITATION.cff`, `.zenodo.json`, README files, manuscript source and PDFs, and verification artifacts. It recognizes collection reports at `<slug>/report.md`. A record uses its own publication evidence to classify it as a preprint, published paper, research note, or partial result. A collection DOI is attributed to the collection on each report page.
 
-For conventional repositories, `paper/main.tex` and `paper/main.pdf` can be discovered automatically. An optional `paper.json` or `academic-paper.json` can supply `title`, `authors` (each with `name` or CFF-style name fields), `date` (ISO format), `status` (`preprint`, `published`, `note`, or `partial`), `venue`, `abstract` (complete author-written text), `tex`, `pdf`, `doi`, `zenodoDoi`, `license`, `version`, `aiDisclosure`, and `verification`. Manuscript pages receive Google Scholar citation tags when the title, author, date, complete abstract, and an eligible searchable PDF are present. Status and verification annotations describe evidence in the source repositories.
+For conventional repositories, `paper/main.tex` and `paper/main.pdf` can be discovered automatically. An optional `paper.json` or `academic-paper.json` can supply `title`, `authors` (each with `name` or CFF-style name fields), `date` (ISO format), `status` (`preprint`, `published`, `note`, or `partial`), `venue`, `abstract` (complete author-written text), `tex`, `pdf`, `doi`, `zenodoDoi`, `license`, `version`, `aiDisclosure`, and `verification`. Manuscript pages receive Google Scholar citation tags when the title, author, date, complete abstract, and an eligible searchable PDF are present. Status and verification annotations describe evidence in the source repositories. Reviewed AI and verification summaries are pinned to the source commit, so a changed manuscript uses its current source disclosure and artifacts.
 
 ## Production domain
 

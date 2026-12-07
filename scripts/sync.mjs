@@ -87,6 +87,10 @@ async function inspect(repo, staging) {
     return [];
   }
   const commit = ref.object.sha;
+  const currentReview = (key) => {
+    const entry = notes[key] ?? {};
+    return entry.reviewedCommit === commit ? entry : {};
+  };
   const contents = await github(`/repos/${repo.full_name}/git/trees/${commit}?recursive=1`);
   if (contents.truncated) throw new Error(`GitHub truncated the file inventory for ${repo.full_name}`);
   const files = new Map(contents.tree.filter((item) => item.type === 'blob' && item.mode !== '120000')
@@ -145,14 +149,14 @@ async function inspect(repo, staging) {
   if (collection) {
     return Promise.all(reports.map(async (path) => {
       const directory = dirname(path);
-      const review = notes[`${repo.name}/${directory}`] ?? {};
+      const review = currentReview(`${repo.name}/${directory}`);
       const report = await read(path);
       const abstract = report.split(/\n##\s/)[0].replace(/^# .*\n/, '')
         .split('\n').filter((line) => !/^\*\*(?:Author|Source|Open Math Agents Submissions):\*\*/.test(line.trim())).join('\n');
       const artifacts = [...files.keys()].filter((file) => dirname(file) === directory &&
         /(?:\.lean$|(?:results|verification|checks?)\.(?:txt|log)$)/i.test(file));
       return {
-        ...base, doi: '', status: review.status ?? 'partial', slug: `${repo.name}/${directory}`,
+        ...base, doi: '', status: notes[`${repo.name}/${directory}`]?.status ?? 'partial', slug: `${repo.name}/${directory}`,
         title: markdownText(report.match(/^# (.+)$/m)?.[1] ?? directory),
         abstract: markdownText(abstract), abstractLabel: 'Research summary',
         ai: 'The collection discloses AI assistance with formalization, exact computation, and drafting.',
@@ -166,8 +170,8 @@ async function inspect(repo, staging) {
   const status = classify(cff, zenodo, manifest, hasManuscript, preprintTopic);
   const title = firstText(manifest.title, preferred.title, zenodo.title, cff.title, readme.match(/^# (.+)$/m)?.[1]);
   if (!title || !hasManuscript && !manifest.status && !authorAbstract) return [];
-  const review = notes[repo.name] ?? {};
-  const date = publicationDate(manifest.date, zenodo.publication_date, tex.match(/\\date\{([^}]+)\}/)?.[1], baseDate);
+  const review = currentReview(repo.name);
+  const date = publicationDate(manifest.date, zenodo.publication_date, cff['date-released'], tex.match(/\\date\{([^}]+)\}/)?.[1], baseDate);
   const license = firstText(manifest.license, preferred.license, zenodo.license);
   const sharePDF = status !== 'published' || /^(?:cc-(?:by|zero|by-sa|by-nc|by-nc-sa)|mit|apache|public.domain)/i.test(license);
   const manuscriptDirectory = pdfPath ? dirname(pdfPath) : '';
@@ -202,12 +206,12 @@ async function inspect(repo, staging) {
   } else if (pdfPath) {
     links.unshift({ label: 'PDF in source repository', url: blob(pdfPath) });
   }
+  const disclosureSentence = /\b(?:Generative AI|An AI assistant|AI tools|AI assistance)\b[^.]{8,420}\./i;
   const disclosure = firstText(manifest.aiDisclosure, review.ai,
-    proseFromTeX(tex.match(/(?:^|\n)((?:[^\n]*\n){0,1}[^\n]*(?:generative AI|AI (?:assistant|assistance|tools))[^.\n]*\.[^\n]*)/i)?.[1] ?? '')
-      .replace(/^.*?(?=(?:Generative AI|AI (?:assistant|assistance|tools)|This manuscript|The author|An AI assistant))/i, '')
-      .replace(/\\.*$/, ''));
+    proseFromTeX(tex.match(disclosureSentence)?.[0] ?? ''),
+    markdownText(readme.match(disclosureSentence)?.[0] ?? ''));
   const verification = firstText(manifest.verification, review.verification,
-    markdownText(readme.match(/(?:^|\n)(?:The Lean development proves|Lean checks|The Lean file checks|The Lean file formalizes|The proof file checks)[^\n]+/i)?.[0] ?? ''),
+    markdownText(readme.match(/(?:^|\n)(?:The Lean development proves|Lean checks|The Lean file checks|The Lean file formalizes|The proof file checks|The Lean development formalizes)[^\n]+/i)?.[0] ?? ''),
     artifacts.length ? 'The repository provides the artifacts below. Consult the source for the exact statements and checks.' : '');
   const paperLicense = find(`${manuscriptDirectory}/LICENSE`, 'LICENSE-PAPER', 'LICENSE-MANUSCRIPT');
   return [{
@@ -215,7 +219,7 @@ async function inspect(repo, staging) {
     abstract: authorAbstract || htmlText(firstText(zenodo.description, manifest.description)) || toText(repo.description),
     abstractLabel: authorAbstract ? 'Abstract' : 'Research summary',
     indexed: academicStatuses.has(status) && Boolean(date && authorAbstract && searchable),
-    featured: Boolean(review.featured), ai: disclosure, verification, license,
+    featured: Boolean(notes[repo.name]?.featured), ai: disclosure, verification, license,
     version: firstText(manifest.version, cff.version, zenodo.version),
     venue: status === 'published' ? firstText(manifest.venue, preferred.journal, preferred['collection-title']) : '',
     venueType: preferred['collection-title'] && !preferred.journal ? 'conference' : 'journal',

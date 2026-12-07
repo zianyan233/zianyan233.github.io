@@ -2,62 +2,78 @@
   "truthful-nonexcludable-cake-sharing": {
     "featured": true,
     "ai": "AI tools assisted the research, implementation, and drafting.",
-    "verification": "Lean 4 checks the baseline construction, the T3 strict-incentive impossibilities, the T4 universal egalitarian upper bound, and the position-oblivious impossibility without Pareto optimality. Other results are presented as mathematical proofs with exact finite checks and replayed refutation certificates for the stated test families."
+    "verification": "Lean 4 checks the baseline construction, the T3 strict-incentive impossibilities, the T4 universal egalitarian upper bound, and the position-oblivious impossibility without Pareto optimality. Other results are presented as mathematical proofs with exact finite checks and replayed refutation certificates for the stated test families.",
+    "reviewedCommit": "a28a9a16aa27d91f9ee2a2728b66e54455ec2c22"
   },
   "circle-facility-location": {
     "ai": "Generative AI assisted with the manuscript, code, and Lean formalization.",
-    "verification": "Lean 4 checks the binomial and analytic identities, selected quadratic bounds, and short-arc lower bounds. Separate exact checkers cover the Bernstein trees, linear-programming certificates, and Global Pair cell enumerations. The manuscript supplies the geometric arguments."
+    "verification": "Lean 4 checks the binomial and analytic identities, selected quadratic bounds, and short-arc lower bounds. Separate exact checkers cover the Bernstein trees, linear-programming certificates, and Global Pair cell enumerations. The manuscript supplies the geometric arguments.",
+    "reviewedCommit": "e12e14279ae050ad888061ac8d9a76e7d40a704b"
   },
   "euclidean-lp-facility-location": {
     "ai": "The manuscript discloses AI assistance in preparing the text and verification materials.",
-    "verification": "Lean checks the power-mean chord inequality, the endpoint reduction, and selected scalar inequalities. The manuscript supplies the averaging, strategyproofness, replication, and geometric proofs."
+    "verification": "Lean checks the power-mean chord inequality, the endpoint reduction, and selected scalar inequalities. The manuscript supplies the averaging, strategyproofness, replication, and geometric proofs.",
+    "reviewedCommit": "2e7a8febf62357664d0da053e3e150258fb88d64"
   },
   "online-voting-distortion": {
     "ai": "An AI assistant helped develop the arguments, draft the manuscript, and implement the verification.",
-    "verification": "Lean checks the polynomial and ratio algebra, including the 96 exceptional columns. Python replays finite certificates with exact arithmetic. The general voting and probability arguments are proved in the manuscript."
+    "verification": "Lean checks the polynomial and ratio algebra, including the 96 exceptional columns. Python replays finite certificates with exact arithmetic. The general voting and probability arguments are proved in the manuscript.",
+    "reviewedCommit": "bcfdb20423dde979a6978f304c36366f0aef8c58"
   },
   "pairwise-independent-prophet": {
     "ai": "Generative AI assisted in proof development, writing, and code.",
-    "verification": "Lean checks the limiting mixture, selected finite-arrival and enclosure inequalities, and bounds on logarithmic threshold costs. Separate rational certificates check specified couplings. The manuscript supplies the probability arguments."
+    "verification": "Lean checks the limiting mixture, selected finite-arrival and enclosure inequalities, and bounds on logarithmic threshold costs. Separate rational certificates check specified couplings. The manuscript supplies the probability arguments.",
+    "reviewedCommit": "9cfdbe2b9a918d57a36cccd8ac44d2a2ac55303d"
   },
   "prophet-conservative-prediction": {
     "ai": "Generative AI assisted with proof development, drafting, experiments, and formalization.",
-    "verification": "Lean checks the two-arrival minimax theorem on independent finite supports, threshold inequalities, selected random-arrival recurrences and limits, and the off-lattice algebraic inequalities. The manuscript supplies the probabilistic reductions, the rounding argument, and the i.i.d. limits."
+    "verification": "Lean checks the two-arrival minimax theorem on independent finite supports, threshold inequalities, selected random-arrival recurrences and limits, and the off-lattice algebraic inequalities. The manuscript supplies the probabilistic reductions, the rounding argument, and the i.i.d. limits.",
+    "reviewedCommit": "c2d85f03dffa1f496b39a1727ab0f842807a5fe3"
   },
   "truthful-mms-approximation": {
     "ai": "The manuscript discloses AI assistance in drafting and preparing the verification materials.",
-    "verification": "Lean checks six-good support and dual bounds, the balancing identity, menu prefix inequalities, residual picks, and the cyclic-unit-quota support and marginal argument. The manuscript supplies the partition exchange and distinct-order proofs."
+    "verification": "Lean checks six-good support and dual bounds, the balancing identity, menu prefix inequalities, residual picks, and the cyclic-unit-quota support and marginal argument. The manuscript supplies the partition exchange and distinct-order proofs.",
+    "reviewedCommit": "c45443917fe166c7af0a11c375f714b48c0eb341"
   },
   "mo-open-problems-notes/mo-456293": {
     "status": "note",
-    "verification": "The collection reports a Lean 4 kernel check of the Z⁴ triangle-inequality counterexample. The Z³ counterexample uses a separate exact-arithmetic computation. See the report for the precise statements and verification records."
+    "verification": "The collection reports a Lean 4 kernel check of the Z⁴ triangle-inequality counterexample. The Z³ counterexample uses a separate exact-arithmetic computation. See the report for the precise statements and verification records.",
+    "reviewedCommit": "e5e0baedb0acf8b67ea8a486488e39776c297ef3"
   },
   "mo-open-problems-notes/mo-513849": {
-    "verification": "The report gives a cyclic coloring construction and computational checks. The linked Lean source states the target. The author reports that the existential statement remains open."
+    "verification": "The report gives a cyclic coloring construction and computational checks. The linked Lean source states the target. The author reports that the existential statement remains open.",
+    "reviewedCommit": "e5e0baedb0acf8b67ea8a486488e39776c297ef3"
   },
   "mo-open-problems-notes/ssw-rainbow-king": {
-    "verification": "The reported finite exclusion uses exact SAT and branch-and-bound checks through 12 vertices. The unrestricted question remains open."
+    "verification": "The reported finite exclusion uses exact SAT and branch-and-bound checks through 12 vertices. The unrestricted question remains open.",
+    "reviewedCommit": "e5e0baedb0acf8b67ea8a486488e39776c297ef3"
   },
   "banach-sphere-homeomorphism-lean4": {
     "ai": "Generative AI assisted proof development. OpenAI Codex assisted with drafting, packaging, and running the recorded checks.",
-    "verification": "The preprint documents the Lean 4 formalization of the classical infinite-dimensional Banach sphere theorem. See the Lean proof and axiom transcript for the exact formal statement and dependencies."
+    "verification": "The preprint documents the Lean 4 formalization of the classical infinite-dimensional Banach sphere theorem. See the Lean proof and axiom transcript for the exact formal statement and dependencies.",
+    "reviewedCommit": "0fcac67cc1a6c25d4f5ebaa67e013e343c784aa6"
   },
   "epmms-fair-allocation": {
     "ai": "Generative AI assisted the arguments and drafting, implementation, and preparation of the Lean proofs.",
-    "verification": "Lean checks factor comparisons, threshold and cut bounds, and the scalar step in the certificate transfer. The manuscript proves the graph invariants, combinatorial cut cases, and ordering reduction. Exact enumeration checks the finite optima."
+    "verification": "Lean checks factor comparisons, threshold and cut bounds, and the scalar step in the certificate transfer. The manuscript proves the graph invariants, combinatorial cut cases, and ordering reduction. Exact enumeration checks the finite optima.",
+    "reviewedCommit": "06dac2422a9c030e3545579b5096f6ce80dd6693"
   },
   "online-ic-matching": {
-    "verification": "Lean checks comparisons, threshold summation, charging and mixture inequalities, the three-user PSF value, and selected algebraic and limiting steps. The manuscript supplies the probabilistic premises, and Python checks the finite linear programs."
+    "verification": "Lean checks comparisons, threshold summation, charging and mixture inequalities, the three-user PSF value, and selected algebraic and limiting steps. The manuscript supplies the probabilistic premises, and Python checks the finite linear programs.",
+    "reviewedCommit": "075eb76906ca3af2b9d431cd24a11a9216699486"
   },
   "online-parallel-scheduling": {
-    "verification": "The repository describes integer packing replays, exhaustive checks of leaves in the finite adversaries, and Lean proofs. The axiom transcript and build record document the scope of the formal checks."
+    "verification": "The repository describes integer packing replays, exhaustive checks of leaves in the finite adversaries, and Lean proofs. The axiom transcript and build record document the scope of the formal checks.",
+    "reviewedCommit": "9c4081adb143980a4e6275a2827b4d5624996670"
   },
   "efkx-ef1-fair-allocation": {
     "ai": "Generative AI assisted drafting, argument development, and preparation of the verification code.",
-    "verification": "Lean checks the algebraic statements identified in the appendix. Exact-arithmetic Python checks finite allocations and execution traces. The manuscript supplies the general allocation theorems."
+    "verification": "Lean checks the algebraic statements identified in the appendix. Exact-arithmetic Python checks finite allocations and execution traces. The manuscript supplies the general allocation theorems.",
+    "reviewedCommit": "be71f4577c1540eb4ecee1e15bb38f0e27eed68e"
   },
   "random-walk-green-metric-refutation": {
     "ai": "Generative AI assisted mathematical derivations, exposition, and verification scripts.",
-    "verification": "Lean 4 checks the four-dimensional disproof and all-dimensional positivity proof. Separate Python checks cover the finite arithmetic."
+    "verification": "Lean 4 checks the four-dimensional disproof and all-dimensional positivity proof. Separate Python checks cover the finite arithmetic.",
+    "reviewedCommit": "970c8dbb950d99b6c8435f7dc754d02bb1f9837c"
   }
 }
