@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const { paper } = Astro.props as { paper: Paper };
 const pdfURL = paper.pdf ? paperURL(paper) + paper.pdf : '';
 const canonical = new URL(paperURL(paper), Astro.site);
+const citationDate = paper.date.length === 10 ? paper.date.replaceAll('-', '/') : paper.date.slice(0, 4);
 const absolutePDF = pdfURL ? new URL(pdfURL, canonical).href : '';
 const description = paper.abstract.split(/\n/)[0].slice(0, 185);
 const repository = paper.links.find((link) => link.label === 'Repository');
@@ -21,7 +22,7 @@ const preprints = ['preprint', 'published'].includes(paper.status);
     {paper.indexed && <>
       <meta name="citation_title" content={paper.title} />
       {paper.authors.map((name) => <meta name="citation_author" content={name} />)}
-      <meta name="citation_publication_date" content={paper.date.replaceAll('-', '/')} />
+      <meta name="citation_publication_date" content={citationDate} />
       <meta name="citation_pdf_url" content={absolutePDF} />
       <meta name="citation_abstract_html_url" content={canonical.href} />
       {paper.doi && <meta name="citation_doi" content={paper.doi} />}

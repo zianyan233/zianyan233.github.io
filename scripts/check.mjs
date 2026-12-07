@@ -73,7 +73,8 @@ for (const paper of papers) {
   }
   assert.deepEqual(citation, [paper.title]);
   assert.deepEqual(meta(doc, 'citation_author'), paper.authors);
-  assert.deepEqual(meta(doc, 'citation_publication_date'), [paper.date.replaceAll('-', '/')]);
+  const expectedDate = paper.date.length === 10 ? paper.date.replaceAll('-', '/') : paper.date.slice(0, 4);
+  assert.deepEqual(meta(doc, 'citation_publication_date'), [expectedDate]);
   assert.deepEqual(meta(doc, 'citation_pdf_url'), [new URL(paper.pdf, canonical).href]);
   assert((await stat(pathFor(new URL(paper.pdf, canonical)))).size <= 5_000_000);
   assert(doc.includes('id="abstract-title"') && paper.abstractLabel === 'Abstract');
