@@ -27,10 +27,10 @@ const selected = papers.filter((paper) => ['preprint', 'published'].includes(pap
   {selected.length > 0 && <section class="home-research" aria-labelledby="selected">
     <div class="section-title">
       <h2 id="selected">Selected research</h2>
-      <a href="/research/">View all research</a>
     </div>
     <ul class="paper-list">
       {selected.map((paper) => <PaperRow paper={paper} />)}
     </ul>
+    <p><a class="button-link" href="/research/">View all {papers.length} research records</a></p>
   </section>}
 </Site>
