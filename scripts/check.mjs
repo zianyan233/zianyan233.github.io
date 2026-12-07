@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { readFile, stat, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { decodeHTML } from 'entities';
+
+const exec = promisify(execFile);
+const root = 'dist';
+const site = new URL(process.env.SITE_URL || 'https://wangyuanhongde.com');
+const papers = JSON.parse(await readFile('.generated/papers.json', 'utf8'));
+const entries = await readdir(root, { recursive: true });
+const external = new Set();
+const html = new Map();
+const localLinks = new Set();
+
+const pathFor = (url) => join(root, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
+const attr = (tag, name) => decodeHTML(tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, 'i'))?.[1] ?? '');
+const meta = (doc, name) => doc.match(/<meta\b[^>]*>/g)
+  ?.filter((tag) => attr(tag, 'name') === name).map((tag) => attr(tag, 'content')) ?? [];
+
+for (const path of entries.filter((file) => file.endsWith('.html'))) {
+  const doc = await readFile(join(root, path), 'utf8');
+  assert((doc.match(/<h1[\s>]/g) || []).length === 1, `Expected one h1 in ${path}`);
+  assert(!doc.includes('class="katex-error"'), `A formula did not render in ${path}`);
+  html.set(join(root, path), doc);
+}
+for (const [path, doc] of html) {
+  const source = new URL(path.slice(root.length).replace(/index\.html$/, ''), site);
+  for (const match of doc.matchAll(/<(?:a|link|script|img)\b[^>]*>/g)) {
+    const target = attr(match[0], 'href') || attr(match[0], 'src');
+    if (!target) continue;
+    const url = new URL(target, source);
+    assert.equal(url.protocol, 'https:', `Insecure link in ${path}: ${target}`);
+    if (url.origin !== site.origin) {
+      url.hash = '';
+      external.add(url.href);
+      continue;
+    }
+    const destination = pathFor(url);
+    if (url.hash && html.has(destination)) {
+      const ids = [...html.get(destination).matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+      assert(ids.includes(decodeURIComponent(url.hash.slice(1))), `Broken anchor in ${path}: ${target}`);
+    } else {
+      assert((await stat(destination)).isFile(), `Broken local link in ${path}: ${target}`);
+    }
+    localLinks.add(url.href);
+  }
+}
+
+const archive = html.get(join(root, 'research/index.html'));
+const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+let pdfCount = 0;
+let scholarCount = 0;
+for (const paper of papers) {
+  const address = `/papers/${paper.slug}/`;
+  const doc = html.get(pathFor(new URL(address, site)));
+  assert(doc, `Missing paper page: ${address}`);
+  assert(archive.includes(`href="${address}"`), `Paper missing in archive: ${address}`);
+  const canonical = new URL(address, site).href;
+  assert(doc.includes(`rel="canonical" href="${canonical}"`), `Incorrect canonical: ${address}`);
+  assert(sitemap.includes(`<loc>${canonical}</loc>`), `Paper missing in sitemap: ${address}`);
+  if (paper.pdf) {
+    const output = pathFor(new URL(paper.pdf, canonical));
+    const file = await readFile(output);
+    assert.equal(file.subarray(0, 5).toString(), '%PDF-', `Invalid served PDF: ${output}`);
+    pdfCount++;
+  }
+  const citation = meta(doc, 'citation_title');
+  if (!paper.indexed) {
+    assert.equal(citation.length, 0, `Unexpected Scholar tags: ${address}`);
+    continue;
+  }
+  assert.deepEqual(citation, [paper.title]);
+  assert.deepEqual(meta(doc, 'citation_author'), paper.authors);
+  assert.deepEqual(meta(doc, 'citation_publication_date'), [paper.date.replaceAll('-', '/')]);
+  assert.deepEqual(meta(doc, 'citation_pdf_url'), [new URL(paper.pdf, canonical).href]);
+  assert((await stat(pathFor(new URL(paper.pdf, canonical)))).size <= 5_000_000);
+  assert(doc.includes('id="abstract-title"') && paper.abstractLabel === 'Abstract');
+  scholarCount++;
+}
+console.log(`Verified ${papers.length} research pages, ${localLinks.size} local destinations, ${pdfCount} PDFs, and ${scholarCount} sets of Scholar metadata.`);
+
+if (process.argv.includes('--external')) {
+  let confirmed = 0;
+  let uncertain = 0;
+  let broken = 0;
+  const urls = [...external].sort();
+  async function probe(url) {
+    try {
+      const { stdout } = await exec('curl', ['-sS', '-L', '--max-redirs', '7', '--max-time', '18',
+        '--proto', '=https', '--proto-redir', '=https', '-o', '/dev/null', '-w', '%{http_code}', url]);
+      const status = Number(stdout);
+      if (status >= 200 && status < 300) confirmed++;
+      else if ([404, 410].includes(status)) {
+        broken++;
+        console.error(`Broken external link (HTTP ${status}): ${url}`);
+      } else {
+        uncertain++;
+        console.warn(`External verification inconclusive (HTTP ${status}): ${url}`);
+      }
+    } catch {
+      uncertain++;
+      console.warn(`External verification timed out or was unreachable: ${url}`);
+    }
+  }
+  for (let i = 0; i < urls.length; i += 10) await Promise.all(urls.slice(i, i + 10).map(probe));
+  console.log(`External links: ${confirmed} reachable, ${uncertain} inconclusive, ${broken} broken.`);
+  if (broken) process.exitCode = 1;
+}

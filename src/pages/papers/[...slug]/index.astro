@@ -1,0 +1,72 @@
+---
+import Site from '../../../layouts/Site.astro';
+import MathText from '../../../components/MathText.astro';
+import { formatDate, labels, papers, paperURL, type Paper } from '../../../catalog';
+
+export function getStaticPaths() {
+  return papers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
+}
+const { paper } = Astro.props as { paper: Paper };
+const pdfURL = paper.pdf ? paperURL(paper) + paper.pdf : '';
+const canonical = new URL(paperURL(paper), Astro.site);
+const absolutePDF = pdfURL ? new URL(pdfURL, canonical).href : '';
+const description = paper.abstract.split(/\n/)[0].slice(0, 185);
+const repository = paper.links.find((link) => link.label === 'Repository');
+const report = paper.links.find((link) => link.label === 'Full research report');
+const links = paper.links.filter((link) => link !== repository && link !== report);
+const preprints = ['preprint', 'published'].includes(paper.status);
+---
+<Site title={paper.title} description={description} section="research">
+  <Fragment slot="head">
+    {paper.indexed && <>
+      <meta name="citation_title" content={paper.title} />
+      {paper.authors.map((name) => <meta name="citation_author" content={name} />)}
+      <meta name="citation_publication_date" content={paper.date.replaceAll('-', '/')} />
+      <meta name="citation_pdf_url" content={absolutePDF} />
+      <meta name="citation_abstract_html_url" content={canonical.href} />
+      {paper.doi && <meta name="citation_doi" content={paper.doi} />}
+      {paper.venue && <meta name={paper.venueType === 'conference' ? 'citation_conference_title' : 'citation_journal_title'} content={paper.venue} />}
+    </>}
+  </Fragment>
+  <article class="record">
+    <a class="back" href="/research/">Research archive</a>
+    <div class="record-status">
+      <span class="status" data-status={paper.status}>{labels[paper.status]}</span>
+      {paper.version && <span>Version {paper.version}</span>}
+    </div>
+    <h1>{paper.title}</h1>
+    <p class="byline">{paper.authors.join(', ')}</p>
+    {(paper.date || paper.venue) && <p class="record-date">
+      {paper.date && <time datetime={paper.date}>{formatDate(paper.date)}</time>}
+      {paper.venue && <span>{paper.venue}</span>}
+    </p>}
+    <section class="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">{paper.abstractLabel}</h2>
+      {paper.abstract ? <MathText text={paper.abstract} /> : <p class="muted">See the source repository for the manuscript details.</p>}
+    </section>
+    <div class="record-links">
+      {pdfURL && <a class="button-link" href={pdfURL}>Read PDF</a>}
+      {report && <a class="button-link" href={report.url}>{report.label}</a>}
+      {repository && <a href={repository.url}>GitHub repository</a>}
+      {paper.zenodoDoi && <a href={`https://doi.org/${paper.zenodoDoi}`}>{preprints ? 'Zenodo archive' : 'Collection DOI on Zenodo'}</a>}
+    </div>
+    <div class="disclosures">
+      <section aria-labelledby="verify">
+        <h2 id="verify">Verification scope</h2>
+        <p>{paper.verification || 'The source metadata does not specify a formal verification scope.'}</p>
+        {links.length > 0 && <ul class="artifact-links">{links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}</ul>}
+      </section>
+      <section aria-labelledby="disclosure">
+        <h2 id="disclosure">AI disclosure</h2>
+        <p>{paper.ai || 'The source metadata does not include an AI-use disclosure.'}</p>
+      </section>
+      {(paper.doi || paper.zenodoDoi || paper.license) && <section aria-labelledby="citation">
+        <h2 id="citation">Citation and licensing</h2>
+        {paper.doi && <p>DOI <a href={`https://doi.org/${paper.doi}`}>{paper.doi}</a></p>}
+        {paper.zenodoDoi && paper.zenodoDoi !== paper.doi &&
+          <p>{preprints ? 'Zenodo DOI' : 'Collection DOI'} <a href={`https://doi.org/${paper.zenodoDoi}`}>{paper.zenodoDoi}</a></p>}
+        {paper.license && <p>Manuscript license <span>{paper.license.toUpperCase()}</span></p>}
+      </section>}
+    </div>
+  </article>
+</Site>

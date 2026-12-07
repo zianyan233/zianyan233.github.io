@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+import PaperRow from '../components/PaperRow.astro';
+import { author, github, orcid, papers } from '../catalog';
+const selected = papers.filter((paper) => ['preprint', 'published'].includes(paper.status)).slice(0, 3);
+---
+<Site title={author} description="Academic homepage of Yuanhongde Wang. Preprints and research notes in algorithmic game theory, online algorithms, and formal verification." section="home">
+  <div class="hero">
+    <div class="intro">
+      <h1>{author}</h1>
+      <p>I study algorithmic game theory, fair division, and online decision-making. My work uses mathematical proofs, exact computational certificates, and Lean 4 formalization.</p>
+      <div class="hero-links">
+        <a class="button-link" href="/research/">Research archive</a>
+        <a href={orcid} rel="me">ORCID</a>
+        <a href={github} rel="me">GitHub</a>
+      </div>
+    </div>
+    <aside aria-labelledby="areas">
+      <h2 id="areas">Research interests</h2>
+      <ul>
+        <li>Fair division and mechanism design</li>
+        <li>Online algorithms and optimal stopping</li>
+        <li>Formal verification in Lean 4</li>
+      </ul>
+    </aside>
+  </div>
+  {selected.length > 0 && <section class="home-research" aria-labelledby="selected">
+    <div class="section-title">
+      <h2 id="selected">Selected research</h2>
+      <a href="/research/">View all research</a>
+    </div>
+    <ul class="paper-list">
+      {selected.map((paper) => <PaperRow paper={paper} />)}
+    </ul>
+  </section>}
+</Site>

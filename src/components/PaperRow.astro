@@ -1,0 +1,18 @@
+---
+import { labels, paperURL, type Paper } from '../catalog';
+const { paper, status = true } = Astro.props as { paper: Paper; status?: boolean };
+const url = paperURL(paper);
+---
+<li class="paper-row">
+  <div class="row-meta">
+    {status && <span class="status" data-status={paper.status}>{labels[paper.status]}</span>}
+    {paper.date && <time datetime={paper.date}>{paper.date.slice(0, 4)}</time>}
+  </div>
+  <h3><a href={url}>{paper.title}</a></h3>
+  <div class="row-links">
+    {paper.pdf && <a href={url + paper.pdf} aria-label={`PDF of ${paper.title}`}>PDF</a>}
+    {paper.zenodoDoi && ['preprint', 'published'].includes(paper.status) &&
+      <a href={`https://doi.org/${paper.zenodoDoi}`} aria-label={`Zenodo record for ${paper.title}`}>Zenodo</a>}
+    {paper.venue && <span>{paper.venue}</span>}
+  </div>
+</li>

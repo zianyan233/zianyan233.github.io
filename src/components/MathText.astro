@@ -1,0 +1,24 @@
+---
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+const { text } = Astro.props as { text: string };
+const parts = (text: string) => text.split(/(\$\$[^]*?\$\$|\$[^$\n]+\$)/g);
+const renderMath = (value: string) => {
+  const size = value.startsWith('$$') ? 2 : 1;
+  return katex.renderToString(value.slice(size, -size).trim(), {
+    displayMode: size === 2,
+    throwOnError: false,
+    strict: 'ignore',
+    trust: false,
+    output: 'htmlAndMathml',
+  });
+};
+---
+{text.split(/\n\s*\n/).map((paragraph) => (
+  <p>{parts(paragraph).map((part) =>
+    part.startsWith('$') && part.endsWith('$') && part.length > 2
+      ? <Fragment set:html={renderMath(part)} />
+      : part.replace(/\s+/g, ' ')
+  )}</p>
+))}
