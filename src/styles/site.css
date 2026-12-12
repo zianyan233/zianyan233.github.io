@@ -1,8 +1,20 @@
+/* Prefer the Display cut by full name or PostScript name, without serving a font file. */
+@font-face{
+ font-family:"Local Anthropic Display";
+ src:local("Anthropic Serif Web Display Regular"),
+     local("AnthropicSerifWeb-DisplayRegular"),
+     local("AnthropicSerifWebDisplay-Regular"),
+     local("AnthropicSerifWeb-Display"),
+     local("Anthropic Serif Web Display");
+ font-style:normal;
+ font-weight:400;
+ font-display:swap;
+}
 :root{
  color-scheme:dark;
  --ink:#f5f3ef;--paper:#09090b;--muted:#b2b1bb;--faint:#9a99a5;
  --accent:#c5b7fc;--rule:#29282f;
- --display:"Times New Roman",Times,serif;
+ --display:"Local Anthropic Display","Anthropic Serif Web Display","Anthropic Serif Web","Times New Roman",Times,serif;
  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace
 }
