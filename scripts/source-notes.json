@@ -155,5 +155,20 @@
     "verification": "23 Lean 4.33.1 modules and 120 standard-only probes verify core contracts. The paper assembles the online algorithm. Exact tests for both signs and an independent cold replay passed.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "af24800278715fc1a7206bbf62f93fb657620abb"
+  },
+  "random-population-cutoff": {
+    "verification": "34 Lean 4.33.1 modules and 91 standard-only probes check the quantitative upper argument under explicitly stated finite-MDP and published fair-flow interfaces; the paper justifies those interfaces and the lower construction. Independently cold replayed and five exact scripts passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "86c281d0ad4a86086b4a691d79402182d8af3f36"
+  },
+  "integrability-pomdp-payoff-sets": {
+    "verification": "Eight Lean 4.33.1 modules and 31 standard-only probes verify the explicit probability, topology, and expectation calculation. Two independent hostile readers checked the precise source assumptions; the exact Python checks reproduce.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "d0d4e174f749b1d17a081ce5322b644666a7be38"
+  },
+  "shapley-strong-stability": {
+    "verification": "Thirteen Lean 4.33.1 modules and 38 standard-only probes check the exact reduction, including a bijection of assignments and solutions. Complexity translations are justified in the paper; four exact Python checks and cold hostile review passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "2d93de771a020b43590afce67e3324884ea93e79"
   }
 }
