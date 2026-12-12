@@ -190,5 +190,20 @@
     "verification": "Nine Lean 4.33.1 modules and 70 standard-only probes verify the exact algorithmic core. Independent direct and Lake builds plus three exact Python checks passed. The ETH lower bound uses cited results and is not formalized.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "81b18c8aec3a5eda6049a99c76e64d5df29bbf9c"
+  },
+  "anonymous-charging-station-hardness": {
+    "verification": "14 Lean 4.33.1 modules and 61 standard-only probes prove the physical graph construction and exact correspondence. Independent clean build and exact reachability-and-matching replay passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "4e9286b303514fdbd10d0f1191f11a48d15cc4c4"
+  },
+  "interval-dicoloring-hardness": {
+    "verification": "Five Lean 4.33.1 modules and 29 standard-only probes check the reduction and graph bounds. Independent clean builds and exact ordered-interval tests pass; the source NP-hardness and reduction time are justified in the paper.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "ce93f573d61d5bfc0c3b4ed603f5a2d442b9c078"
+  },
+  "mmisr-logarithmic-treewidth": {
+    "verification": "15 Lean 4.33.1 modules and 64 standard-only probes verify the search, approximation, path and size bounds. Five exact Python suites and independent clean replay passed. Dynamic programming and running time are justified in the paper.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "78349d1087e2c71d679e7169ed4f18f102160b5a"
   }
 }
