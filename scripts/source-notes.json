@@ -220,5 +220,15 @@
     "verification": "11 Lean 4.33.1 modules and 57 standard-only reports verify the signed-pair obstruction, labeled count and finite-field examples. Four exact scripts and an independent cold replay passed; the tree-to-support translation appears in the paper.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "f2333e653da4254b153904458b764a1b76050787"
+  },
+  "linear-payment-ratio-contracts": {
+    "verification": "18 Lean 4.33.1 modules and 86 standard-only reports verify the finite price, lower-bound examples, and proportional limit. Two exact Python scripts and independent clean replay passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "72f27bf5f370e5e29dec5dc505dd2226661e2508"
+  },
+  "hedonic-pareto-large-ties": {
+    "verification": "14 Lean 4.33.1 modules and 84 standard-only reports verify prefix feasibility, exact counting and Pareto optimality. Independent clean Lean and exact Python replay passed; computation and source hardness are justified in the paper.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "123e35074452b0223c22ea9f60259ff7b30fbd02"
   }
 }
