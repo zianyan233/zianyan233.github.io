@@ -105,5 +105,10 @@
     "verification": "Independently replayed Lean 4 proof of the finite-presentation obstruction, including normalized finite laws and the syntactic universal property.",
     "ai": "AI tools assisted exploration, drafting, and formalization.",
     "reviewedCommit": "b1359ef71e921323119340ae46caeebe702d3008"
+  },
+  "monus-embedding-undecidability": {
+    "verification": "Lean 4.33.1 checks the finite-table reductions and the finite/infinite separation, with 98 standard-only axiom probes. The source undecidability and metacomputability arguments are supplied in the preprint.",
+    "ai": "AI tools assisted exploration, drafting, and formal verification.",
+    "reviewedCommit": "7cb9fe2cb3cbd12a1af12095f42518086b7a96d7"
   }
 }
