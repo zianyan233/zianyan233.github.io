@@ -75,5 +75,20 @@
     "ai": "Generative AI assisted mathematical derivations, exposition, and verification scripts.",
     "verification": "Lean 4 checks the four-dimensional disproof and all-dimensional positivity proof. Separate Python checks cover the finite arithmetic.",
     "reviewedCommit": "970c8dbb950d99b6c8435f7dc754d02bb1f9837c"
+  },
+  "double-disks-ptas-parameterized-hardness": {
+    "ai": "AI assistance in the mathematical exploration, drafting and formalization is disclosed in the combined manuscript.",
+    "verification": "Lean 4.33.1 checks core geometric, approximation, and reduction lemmas; exact Python replays test specified finite cases. The papers supply the full geometric and complexity arguments, not an end-to-end verified software implementation.",
+    "reviewedCommit": "6f98c5910e9be9e60e6f373adaf20bdf6b56bfae"
+  },
+  "weihrauch-index-set-separation": {
+    "ai": "AI tools assisted proof development, writing, and Lean formalization.",
+    "verification": "Lean checks both questions in Dagstuhl 25131 §4.5 for computable characteristic graphs and reports only the standard axioms. The paper explains the comparison between the formal finite-reader model and the usual Type-2 formulation.",
+    "reviewedCommit": "37a3eee6ac65568f8015e058ea30d74328ca7cfd"
+  },
+  "typed-smti-bottom-exception-hardness": {
+    "ai": "Mathematical exploration, drafting, and formalization were AI-assisted.",
+    "verification": "Lean verifies the decision reduction and cardinality/type bounds. The paper connects this to parameterized complexity and scopes the result to the bottom-of-list exception branch; exact Python and replayed SAT certificates are separate regression checks.",
+    "reviewedCommit": "89ba6bf138acccdcd06158c15cdb8651046bff57"
   }
 }
