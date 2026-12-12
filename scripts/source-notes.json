@@ -110,5 +110,25 @@
     "verification": "Lean 4.33.1 checks the finite-table reductions and the finite/infinite separation, with 98 standard-only axiom probes. The source undecidability and metacomputability arguments are supplied in the preprint.",
     "ai": "AI tools assisted exploration, drafting, and formal verification.",
     "reviewedCommit": "7cb9fe2cb3cbd12a1af12095f42518086b7a96d7"
+  },
+  "credit-fairness-without-anonymity": {
+    "verification": "Seven Lean 4.33.1 modules with 37 standard-only axiom probes, exact real arithmetic checks, and independent cold replay.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "1135c5785bbf7442e450ef43f7cf80cb666d12fd"
+  },
+  "three-visits-distinct-deadlines": {
+    "verification": "Seven Lean 4.33.1 modules formalize the balanced matching reduction, its output bounds, and both correctness directions. The source hardness theorem and membership in NP are justified in the manuscript. An independent exact checker replays the finite tests.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review.",
+    "reviewedCommit": "32aa1ee1ae72ace01d6221071dda742928757114"
+  },
+  "fixed-visits-distinct-deadlines": {
+    "verification": "17 Lean 4.33.1 modules and 44 standard-only probes verify the complete reduction and output bounds. The source hardness and complexity argument are given in the paper. Independent exact Python verification and cold replay passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "fd794228d1993a439a0dcfcd08bb7054ef563227"
+  },
+  "h3-free-induced-disjoint-paths": {
+    "verification": "Seven Lean 4.33.1 modules check the gadget reasoning and local reductions. The manuscript gives the global complexity argument; independent exact checks cover the finite gadget conditions.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review.",
+    "reviewedCommit": "5956661c50d112dce3a87697703e103c5574ba04"
   }
 }
