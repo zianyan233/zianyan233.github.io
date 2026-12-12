@@ -130,5 +130,30 @@
     "verification": "Seven Lean 4.33.1 modules check the gadget reasoning and local reductions. The manuscript gives the global complexity argument; independent exact checks cover the finite gadget conditions.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review.",
     "reviewedCommit": "5956661c50d112dce3a87697703e103c5574ba04"
+  },
+  "dicey-matching-pennies-parity": {
+    "verification": "16 Lean 4.33.1 modules with 50 standard-only axiom probes. Independently verified exact probability enumeration and warning-strict cold replay.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "a4eca409534633e5953fbd5cf369c70cbe426e34"
+  },
+  "neighborly-graph-metrizability": {
+    "verification": "11 Lean 4.33.1 modules check the finite and algebraic arguments. Independent exact scripts and cold Lean replay. The boundary for graphs of order at most six is a cited result.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "469f82fdff205be1b4ca9ebbae842fb6e2cecb48"
+  },
+  "commutative-monus-tiling": {
+    "verification": "15 Lean 4.33.1 modules with 54 standard-only axiom checks verify the finite-table and tiling bridges. The cited tiling undecidability and metacomputability steps are given in prose.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "99825d737b6858e8d9429f2041136940f4b7f053"
+  },
+  "unbounded-bamboo-heights-two-systems": {
+    "verification": "Seven Lean 4.33.1 modules and 22 standard-only probes prove the recursive construction and its exact height. Independently cold replayed with both exact Python checks.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "1afe864db8fae766555882006dfcf533913e3097"
+  },
+  "sublinear-buffers-temporal-ef1": {
+    "verification": "23 Lean 4.33.1 modules and 120 standard-only probes verify core contracts. The paper assembles the online algorithm. Exact tests for both signs and an independent cold replay passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "af24800278715fc1a7206bbf62f93fb657620abb"
   }
 }
