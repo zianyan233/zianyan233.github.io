@@ -3,20 +3,18 @@ import Site from '../layouts/Site.astro';
 import PaperRow from '../components/PaperRow.astro';
 import { groups, papers } from '../catalog';
 
-const categories = groups.map((group) => ({ ...group, records: papers.filter((paper) => paper.status === group.status) }));
+const categories = groups.map((group) => ({ ...group, records: papers.filter((paper) => paper.status === group.status) })).filter(category => category.records.length);
 ---
 <Site title="Research" description="Preprints, published papers, partial results, and research notes by Yuanhongde Wang." section="research">
   <header class="page-intro">
     <h1>Research</h1>
-    <p>Preprints and research notes in algorithmic game theory, online algorithms, and discrete mathematics.</p>
+    <p>Papers and notes on fair division, mechanism design, online algorithms, and discrete mathematics. Each Lean 4 link opens the verification scope and source files.</p>
   </header>
   <nav class="jump-links" aria-label="Research categories">
     {categories.map((category) => <a href={`#${category.id}`}>{category.title} <span>{category.records.length}</span></a>)}
   </nav>
   {categories.map((category) => <section class="archive-section" id={category.id} aria-labelledby={`${category.id}-title`}>
     <h2 id={`${category.id}-title`}>{category.title}</h2>
-    {category.records.length > 0
-      ? <ul class="paper-list">{category.records.map((paper) => <PaperRow paper={paper} status={false} />)}</ul>
-      : <p class="muted">No entries in this category.</p>}
+    <ul class="paper-list">{category.records.map((paper) => <PaperRow paper={paper} status={false} />)}</ul>
   </section>)}
 </Site>

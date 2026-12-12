@@ -17,6 +17,7 @@ const displayTitle = section === 'home' ? title : `${title} | ${author}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
     <title>{displayTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -32,11 +33,11 @@ const displayTitle = section === 'home' ? title : `${title} | ${author}`;
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="frame header-inner">
-        <a class="wordmark" href="/" aria-label={`${author}, home`}>{author}</a>
+        <a class="wordmark" href="/" aria-label={`${author}, home`}><img src="/favicon.svg" width="33" height="33" alt=""/>Y. Wang</a>
         <nav aria-label="Main navigation">
           <a href="/" aria-current={section === 'home' ? 'page' : undefined}>Home</a>
           <a href="/research/" aria-current={Astro.url.pathname === '/research/' ? 'page' : section === 'research' ? 'true' : undefined}>Research</a>
-          <a href={orcid}>ORCID</a>
+          <a href={github} class="external" rel="me">GitHub</a>
         </nav>
       </div>
     </header>

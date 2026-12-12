@@ -2,6 +2,7 @@
 import { labels, paperURL, type Paper } from '../catalog';
 const { paper, status = true } = Astro.props as { paper: Paper; status?: boolean };
 const url = paperURL(paper);
+const lean = paper.links.some(link => link.label.endsWith('.lean'));
 ---
 <li class="paper-row">
   <div class="row-meta">
@@ -11,8 +12,9 @@ const url = paperURL(paper);
   <h3><a href={url}>{paper.title}</a></h3>
   <div class="row-links">
     {paper.pdf && <a href={url + paper.pdf} aria-label={`PDF of ${paper.title}`}>PDF</a>}
+    {lean && <a href={url + '#verify'} aria-label={`Lean source and verification scope for ${paper.title}`}>Lean 4</a>}
     {paper.zenodoDoi && ['preprint', 'published'].includes(paper.status) &&
-      <a href={`https://doi.org/${paper.zenodoDoi}`} aria-label={`Zenodo record for ${paper.title}`}>Zenodo</a>}
+      <a class="external" href={`https://doi.org/${paper.zenodoDoi}`} aria-label={`Zenodo record for ${paper.title}`}>Zenodo</a>}
     {paper.venue && <span>{paper.venue}</span>}
   </div>
 </li>
