@@ -90,5 +90,10 @@
     "ai": "Mathematical exploration, drafting, and formalization were AI-assisted.",
     "verification": "Lean verifies the decision reduction and cardinality/type bounds. The paper connects this to parameterized complexity and scopes the result to the bottom-of-list exception branch; exact Python and replayed SAT certificates are separate regression checks.",
     "reviewedCommit": "89ba6bf138acccdcd06158c15cdb8651046bff57"
+  },
+  "monus-semiring-embedding": {
+    "ai": "AI tools assisted mathematical exploration, drafting and formalization.",
+    "verification": "Lean 4.33.1 checks the characterization, graph reachability test and four-element classification. The result does not claim a global decision algorithm. The pure-semiring implication enumeration is prose.",
+    "reviewedCommit": "4991b816ffafd995ad8778f6d8c0063306f73621"
   }
 }
