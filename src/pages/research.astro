@@ -3,18 +3,83 @@ import Site from '../layouts/Site.astro';
 import PaperRow from '../components/PaperRow.astro';
 import { groups, papers } from '../catalog';
 
-const categories = groups.map((group) => ({ ...group, records: papers.filter((paper) => paper.status === group.status) })).filter(category => category.records.length);
+const categories = groups.map(group => ({
+  ...group,
+  records: papers.filter(paper => paper.status === group.status)
+})).filter(group => group.records.length);
 ---
 <Site title="Research" description="Preprints, published papers, partial results, and research notes by Yuanhongde Wang." section="research">
-  <header class="page-intro">
-    <h1>Research</h1>
-    <p>Papers and notes on fair division, mechanism design, online algorithms, and discrete mathematics. Each Lean 4 link opens the verification scope and source files.</p>
-  </header>
-  <nav class="jump-links" aria-label="Research categories">
-    {categories.map((category) => <a href={`#${category.id}`}>{category.title} <span>{category.records.length}</span></a>)}
-  </nav>
-  {categories.map((category) => <section class="archive-section" id={category.id} aria-labelledby={`${category.id}-title`}>
-    <h2 id={`${category.id}-title`}>{category.title}</h2>
-    <ul class="paper-list">{category.records.map((paper) => <PaperRow paper={paper} status={false} />)}</ul>
-  </section>)}
+  <div class="archive">
+    <header class="archive-heading">
+      <h1>Research</h1>
+      <div class="sort" hidden>
+        <select aria-label="Sort within each category" id="order">
+          <option value="default">Featured</option>
+          <option value="recent">Newest first</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </header>
+    <label class="search" hidden>
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>
+      <input type="search" aria-label="Search research by title, year, or DOI" placeholder={`Search ${papers.length} research records…`} id="search-records" autocomplete="off" />
+    </label>
+    <nav class="jump-links" aria-label="Research categories">
+      {categories.map(category => <a href={`#${category.id}`} aria-label={category.title}>
+        {category.status === 'note' ? 'Notes' : category.status === 'published' ? 'Published' : category.title}
+        <span>{category.records.length}</span></a>)}
+    </nav>
+    <p id="matches" class="muted" role="status"></p>
+    {categories.map(category => <section class="archive-section" id={category.id} aria-labelledby={`${category.id}-title`}>
+      <h2 id={`${category.id}-title`}>{category.title}</h2>
+      <ul class="paper-list">{category.records.map(paper => <PaperRow paper={paper} status={false} />)}</ul>
+    </section>)}
+  </div>
 </Site>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#search-records')!;
+  const order = document.querySelector<HTMLSelectElement>('#order')!;
+  const message = document.querySelector<HTMLElement>('#matches')!;
+  const normalize = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.archive-section'), section => {
+    const list = section.querySelector('ul')!;
+    const link = document.querySelector<HTMLAnchorElement>(`.jump-links a[href="#${section.id}"]`)!;
+    const rows = Array.from(list.querySelectorAll('li'), node => ({
+      node,
+      title: node.querySelector('h3')!.textContent || '',
+      date: node.querySelector('time')?.dateTime || '',
+      terms: normalize([node.textContent, node.querySelector('h3 a')?.getAttribute('href'),
+        node.querySelector('a[href^="https://doi.org/"]')?.getAttribute('href')].join(' '))
+    }));
+    return {section, list, link, rows};
+  });
+  function filter() {
+    const terms = normalize(search.value.trim()).split(/\s+/);
+    let total = 0;
+    for (const {section, link, rows} of groups) {
+      let count = 0;
+      for (const row of rows) {
+        row.node.hidden = !terms.every(term => row.terms.includes(term));
+        if (!row.node.hidden) count++;
+      }
+      section.hidden = link.hidden = !count;
+      link.querySelector('span')!.textContent = String(count);
+      total += count;
+    }
+    message.textContent = !search.value.trim() ? '' : total === 0 ? 'No matching records. Try another title, year, or DOI.' :
+      total === 1 ? '1 matching record' : `${total} matching records`;
+  }
+  function sort() {
+    for (const {list, rows} of groups) {
+      const result = rows.slice();
+      if (order.value === 'recent') result.sort((a,b) => b.date.localeCompare(a.date));
+      if (order.value === 'title') result.sort((a,b) => a.title.localeCompare(b.title, 'en'));
+      list.append(...result.map(row => row.node));
+    }
+  }
+  search.parentElement!.hidden = order.parentElement!.hidden = false;
+  search.addEventListener('input', filter);
+  order.addEventListener('change', sort);
+  window.addEventListener('pageshow', () => {sort(); filter()});
+</script>
