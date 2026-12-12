@@ -210,5 +210,10 @@
     "verification": "17 Lean 4.33.1 theorem modules and 142 standard-only probes verify the graph operators, decomposition projection and fixed-threshold reduction core. Two exact test suites and independent clean replay passed. External hardness and ETH transfers are given in the paper.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "af089a1a25c5ef9f1dda3302419f540bf569026a"
+  },
+  "integer-loops-unbounded-cycle-length": {
+    "verification": "Lean 4.33.1 checks the exact cycle spectrum, integer transition matrices and geometry through 36 standard-only probes. Two exact suites and independent clean replay passed. The published one-variable upper bound is attributed to Carelli.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "1865bc4ce9d26d640f14144bd86488e35c7bed15"
   }
 }
