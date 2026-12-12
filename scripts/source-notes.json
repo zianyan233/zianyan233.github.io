@@ -95,5 +95,15 @@
     "ai": "AI tools assisted mathematical exploration, drafting and formalization.",
     "verification": "Lean 4.33.1 checks the characterization, graph reachability test and four-element classification. The result does not claim a global decision algorithm. The pure-semiring implication enumeration is prose.",
     "reviewedCommit": "4991b816ffafd995ad8778f6d8c0063306f73621"
+  },
+  "pseudo-mallows-center-out": {
+    "verification": "Lean checks the asymptotic theorem, with independently replayed probability, entropy and weak-signal converse proofs. No exact finite-sample optimality claim.",
+    "ai": "AI tools assisted exploration, drafting, and formalization.",
+    "reviewedCommit": "4b09dc57dabe38d237acaa21e344a599e527f5c0"
+  },
+  "unary-pfa-no-finite-syntactic-presentation": {
+    "verification": "Independently replayed Lean 4 proof of the finite-presentation obstruction, including normalized finite laws and the syntactic universal property.",
+    "ai": "AI tools assisted exploration, drafting, and formalization.",
+    "reviewedCommit": "b1359ef71e921323119340ae46caeebe702d3008"
   }
 }
