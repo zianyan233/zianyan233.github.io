@@ -170,5 +170,25 @@
     "verification": "Thirteen Lean 4.33.1 modules and 38 standard-only probes check the exact reduction, including a bijection of assignments and solutions. Complexity translations are justified in the paper; four exact Python checks and cold hostile review passed.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "2d93de771a020b43590afce67e3324884ea93e79"
+  },
+  "matroid-bamboo-linear-period": {
+    "verification": "21 Lean 4.33.1 modules and 103 standard-only probes verify the oracle construction and height estimate. Independent clean replay and three exact scripts passed; polynomial oracle complexity is justified in the manuscript.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "e0029c85a34e9bf4762bc1dc4b62c24f8caf60a7"
+  },
+  "alpha-stable-welfare-threshold": {
+    "verification": "11 Lean 4.33.1 modules and 34 standard-only probes verify the rational matching reduction. Independent clean replay and three exact scripts passed; the complexity translation and fixed-parameter scaling are explained in the manuscript.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "103f3483bee50f1538ba03aaa079654da33ae212"
+  },
+  "pareto-cofinality-pomdps": {
+    "verification": "15 Lean 4.33.1 modules and 45 standard-only probes verify the cofinality equivalence on signed nonnegative pure data. The POMDP-to-table step and computability conclusions are on paper; independent clean replay and exact scripts passed.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "38f598de8b7f55965d0943d205a92f8ffc71bc28"
+  },
+  "ulam-k-median-single-exponential": {
+    "verification": "Nine Lean 4.33.1 modules and 70 standard-only probes verify the exact algorithmic core. Independent direct and Lake builds plus three exact Python checks passed. The ETH lower bound uses cited results and is not formalized.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "81b18c8aec3a5eda6049a99c76e64d5df29bbf9c"
   }
 }
