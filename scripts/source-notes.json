@@ -215,5 +215,10 @@
     "verification": "Lean 4.33.1 checks the exact cycle spectrum, integer transition matrices and geometry through 36 standard-only probes. Two exact suites and independent clean replay passed. The published one-variable upper bound is attributed to Carelli.",
     "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
     "reviewedCommit": "1865bc4ce9d26d640f14144bd86488e35c7bed15"
+  },
+  "factorial-graphs-without-sparse-signed-tree-models": {
+    "verification": "11 Lean 4.33.1 modules and 57 standard-only reports verify the signed-pair obstruction, labeled count and finite-field examples. Four exact scripts and an independent cold replay passed; the tree-to-support translation appears in the paper.",
+    "ai": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+    "reviewedCommit": "f2333e653da4254b153904458b764a1b76050787"
   }
 }
