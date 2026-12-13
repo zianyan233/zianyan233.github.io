@@ -1,3 +1,4 @@
+import sources from './origins.json';
 import records from '../.generated/papers.json';
 
 type Status = 'published' | 'preprint' | 'partial' | 'note';
@@ -20,6 +21,7 @@ export interface Paper {
   ai?: string;
   verification?: string;
   license?: string;
+  origins?: { label: string; url: string }[];
   venue?: string;
   venueType?: 'journal' | 'conference';
   links: { label: string; url: string }[];
@@ -27,7 +29,10 @@ export interface Paper {
 
 // ISO dates keep their original precision. A month-only date follows its dated entries.
 // Repository creation breaks ties without changing the manuscript's citation date.
-export const papers = (records as Paper[]).slice().sort((a, b) =>
+const curated: Record<string, Paper['origins']> = sources;
+export const papers = (records as Paper[]).map(paper => ({
+  ...paper, origins: curated[paper.slug] ?? paper.origins
+})).sort((a, b) =>
   b.date.localeCompare(a.date) ||
   (b.repoCreatedAt ?? '').localeCompare(a.repoCreatedAt ?? '') ||
   a.title.localeCompare(b.title, 'en')

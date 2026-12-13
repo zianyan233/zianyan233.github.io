@@ -1,0 +1,508 @@
+{
+  "aaai-position-fair-allocation": [
+    {
+      "label": "AAAI 2026 · §7",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/38763"
+    }
+  ],
+  "alpha-stable-welfare-threshold": [
+    {
+      "label": "IJCAI 2026 · §6",
+      "url": "https://www.ijcai.org/proceedings/2026/0379.pdf"
+    }
+  ],
+  "anonymous-charging-station-hardness": [
+    {
+      "label": "IJCAI 2026 · §7",
+      "url": "https://www.ijcai.org/proceedings/2026/0009.pdf"
+    }
+  ],
+  "banach-sphere-homeomorphism-lean4": [
+    {
+      "label": "MathOverflow #157725",
+      "url": "https://mathoverflow.net/questions/157725"
+    }
+  ],
+  "chores-efx-3agent": [
+    {
+      "label": "SAGT 2023 / Theoretical Computer Science 2025",
+      "url": "https://doi.org/10.1016/j.tcs.2024.115010"
+    },
+    {
+      "label": "arXiv:2609.10585",
+      "url": "https://arxiv.org/abs/2609.10585"
+    }
+  ],
+  "circle-facility-location": [
+    {
+      "label": "arXiv:2609.12792",
+      "url": "https://arxiv.org/abs/2609.12792"
+    }
+  ],
+  "commutative-monus-tiling": [
+    {
+      "label": "Dagstuhl Seminar 25081 · §4.3",
+      "url": "https://doi.org/10.4230/DagRep.15.2.89"
+    }
+  ],
+  "comparison-based-mms-distortion": [
+    {
+      "label": "SODA 2027 (forthcoming)",
+      "url": "https://arxiv.org/abs/2609.08687"
+    }
+  ],
+  "credit-fairness-without-anonymity": [
+    {
+      "label": "IJCAI 2026 · §4.2",
+      "url": "https://www.ijcai.org/proceedings/2026/0051.pdf"
+    }
+  ],
+  "dagstuhl-atoms-chordal-vertex-deletion": [
+    {
+      "label": "Dagstuhl Seminar 25041 · §4.3",
+      "url": "https://doi.org/10.4230/DagRep.15.1.105"
+    }
+  ],
+  "descending-optimal-prophet": [
+    {
+      "label": "Dagstuhl Seminar 25471 · §4.1",
+      "url": "https://doi.org/10.4230/DagRep.15.11.114"
+    }
+  ],
+  "deterministic-buyback-prophet": [
+    {
+      "label": "STOC 2024",
+      "url": "https://doi.org/10.1145/3618260.3649786"
+    },
+    {
+      "label": "ACM EC 2026",
+      "url": "https://arxiv.org/abs/2404.00527"
+    }
+  ],
+  "dicey-matching-pennies-parity": [
+    {
+      "label": "LICS 2026 · Conjecture 36",
+      "url": "https://doi.org/10.4230/LIPIcs.LICS.2026.23"
+    }
+  ],
+  "double-disks-ptas-parameterized-hardness": [
+    {
+      "label": "Dagstuhl Seminar 25201 · §5.1",
+      "url": "https://doi.org/10.4230/DagRep.15.5.64"
+    }
+  ],
+  "efkx-ef1-fair-allocation": [
+    {
+      "label": "arXiv:2612.02868",
+      "url": "https://arxiv.org/abs/2612.02868"
+    }
+  ],
+  "epmms-fair-allocation": [
+    {
+      "label": "arXiv:2612.06515",
+      "url": "https://arxiv.org/abs/2612.06515"
+    }
+  ],
+  "erdos-132-planar-distances": [
+    {
+      "label": "Erdős Problem #132",
+      "url": "https://www.erdosproblems.com/132"
+    }
+  ],
+  "erdos23-local-balance": [
+    {
+      "label": "Erdős Problem #23",
+      "url": "https://www.erdosproblems.com/23"
+    }
+  ],
+  "euclidean-lp-facility-location": [
+    {
+      "label": "arXiv:2606.08621",
+      "url": "https://arxiv.org/abs/2606.08621"
+    },
+    {
+      "label": "arXiv:2609.18152",
+      "url": "https://arxiv.org/abs/2609.18152"
+    }
+  ],
+  "exact-myerson-cap-bidding": [
+    {
+      "label": "ACM EC 2026",
+      "url": "https://arxiv.org/abs/2602.12253"
+    }
+  ],
+  "factorial-graphs-without-sparse-signed-tree-models": [
+    {
+      "label": "ICALP 2026 · Question 6",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.40"
+    }
+  ],
+  "fixed-visits-distinct-deadlines": [
+    {
+      "label": "ICALP 2026 · Article 122",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.122"
+    },
+    {
+      "label": "SODA 2026",
+      "url": "https://arxiv.org/abs/2507.11681"
+    }
+  ],
+  "h3-free-induced-disjoint-paths": [
+    {
+      "label": "Dagstuhl Seminar 25041 · §4.7",
+      "url": "https://doi.org/10.4230/DagRep.15.1.105"
+    }
+  ],
+  "hedonic-pareto-large-ties": [
+    {
+      "label": "IJCAI 2026 · §4",
+      "url": "https://www.ijcai.org/proceedings/2026/0005.pdf"
+    }
+  ],
+  "hotelling-downs-query-complexity": [
+    {
+      "label": "ACM EC 2026",
+      "url": "https://arxiv.org/abs/2412.12523"
+    }
+  ],
+  "integer-loops-unbounded-cycle-length": [
+    {
+      "label": "ICALP 2026 · Question 12",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.175"
+    }
+  ],
+  "integrability-pomdp-payoff-sets": [
+    {
+      "label": "LICS 2026 · §6",
+      "url": "https://doi.org/10.4230/LIPIcs.LICS.2026.68"
+    }
+  ],
+  "interval-dicoloring-hardness": [
+    {
+      "label": "ICALP 2026 · Question 2",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.53"
+    }
+  ],
+  "linear-payment-ratio-contracts": [
+    {
+      "label": "IJCAI 2026 · §6",
+      "url": "https://www.ijcai.org/proceedings/2026/0376.pdf"
+    }
+  ],
+  "matroid-bamboo-linear-period": [
+    {
+      "label": "ICALP 2026 · Open Problem 1",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.142"
+    }
+  ],
+  "mim-width-add-one": [
+    {
+      "label": "ICALP 2026 · §5",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.83"
+    }
+  ],
+  "mmisr-logarithmic-treewidth": [
+    {
+      "label": "ICALP 2026 · §1.1",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.108"
+    }
+  ],
+  "mms-inapproximability-bounds": [
+    {
+      "label": "arXiv:2612.06238",
+      "url": "https://arxiv.org/abs/2612.06238"
+    }
+  ],
+  "mo-open-problems-notes/greedy-a401735": [
+    {
+      "label": "OEIS A401735",
+      "url": "https://oeis.org/A401735"
+    }
+  ],
+  "mo-open-problems-notes/mo-165093": [
+    {
+      "label": "MathOverflow #165093",
+      "url": "https://mathoverflow.net/questions/165093"
+    }
+  ],
+  "mo-open-problems-notes/mo-242112": [
+    {
+      "label": "MathOverflow #242112",
+      "url": "https://mathoverflow.net/questions/242112"
+    }
+  ],
+  "mo-open-problems-notes/mo-401753": [
+    {
+      "label": "MathOverflow #401753",
+      "url": "https://mathoverflow.net/questions/401753"
+    }
+  ],
+  "mo-open-problems-notes/mo-423115": [
+    {
+      "label": "MathOverflow #423115",
+      "url": "https://mathoverflow.net/questions/423115"
+    }
+  ],
+  "mo-open-problems-notes/mo-456293": [
+    {
+      "label": "MathOverflow #456293",
+      "url": "https://mathoverflow.net/questions/456293"
+    }
+  ],
+  "mo-open-problems-notes/mo-513849": [
+    {
+      "label": "MathOverflow #513849",
+      "url": "https://mathoverflow.net/questions/513849"
+    }
+  ],
+  "mo-open-problems-notes/ssw-rainbow-king": [
+    {
+      "label": "Journal of Combinatorial Theory, Series B 1982",
+      "url": "https://doi.org/10.1016/0095-8956(82)90047-8"
+    }
+  ],
+  "monotone-polynomial-fixed-points": [
+    {
+      "label": "Dagstuhl Seminar 25372 · §5.5",
+      "url": "https://doi.org/10.4230/DagRep.15.9.21"
+    }
+  ],
+  "monus-embedding-undecidability": [
+    {
+      "label": "Dagstuhl Seminar 25081 · §4.3",
+      "url": "https://doi.org/10.4230/DagRep.15.2.89"
+    }
+  ],
+  "monus-semiring-embedding": [
+    {
+      "label": "Dagstuhl Seminar 25081 · §4.3",
+      "url": "https://doi.org/10.4230/DagRep.15.2.89"
+    }
+  ],
+  "multi-selection-pandora-orders": [
+    {
+      "label": "arXiv:2612.07825",
+      "url": "https://arxiv.org/abs/2612.07825"
+    },
+    {
+      "label": "STOC 2023 · Fu, Li and Liu",
+      "url": "https://doi.org/10.1145/3564246.3585229"
+    }
+  ],
+  "neighborly-graph-metrizability": [
+    {
+      "label": "Discrete & Computational Geometry 2022",
+      "url": "https://doi.org/10.1007/s00454-021-00345-w"
+    },
+    {
+      "label": "Oberwolfach Report 1/2026 · p. 69",
+      "url": "https://publications.mfo.de/handle/mfo/4435"
+    }
+  ],
+  "odd-cycle-ramsey-multiplicity": [
+    {
+      "label": "Revista de la Unión Matemática Argentina 2022",
+      "url": "https://doi.org/10.33044/revuma.2874"
+    },
+    {
+      "label": "arXiv:2609.07285",
+      "url": "https://arxiv.org/abs/2609.07285"
+    }
+  ],
+  "online-ic-matching": [
+    {
+      "label": "arXiv:2612.05194",
+      "url": "https://arxiv.org/abs/2612.05194"
+    },
+    {
+      "label": "arXiv:2609.36311",
+      "url": "https://arxiv.org/abs/2609.36311"
+    }
+  ],
+  "online-mms-advice-bounds": [
+    {
+      "label": "arXiv:2611.40073",
+      "url": "https://arxiv.org/abs/2611.40073"
+    },
+    {
+      "label": "arXiv:2612.05266",
+      "url": "https://arxiv.org/abs/2612.05266"
+    }
+  ],
+  "online-parallel-scheduling": [
+    {
+      "label": "arXiv:2611.32565",
+      "url": "https://arxiv.org/abs/2611.32565"
+    }
+  ],
+  "online-voting-distortion": [
+    {
+      "label": "arXiv:2611.25709",
+      "url": "https://arxiv.org/abs/2611.25709"
+    },
+    {
+      "label": "arXiv:2611.30683",
+      "url": "https://arxiv.org/abs/2611.30683"
+    }
+  ],
+  "pairwise-independent-prophet": [
+    {
+      "label": "arXiv:2612.01408",
+      "url": "https://arxiv.org/abs/2612.01408"
+    }
+  ],
+  "pandora-disappearing-boxes": [
+    {
+      "label": "arXiv:2612.07197",
+      "url": "https://arxiv.org/abs/2612.07197"
+    }
+  ],
+  "pareto-cofinality-pomdps": [
+    {
+      "label": "LICS 2026 · §7",
+      "url": "https://doi.org/10.4230/LIPIcs.LICS.2026.68"
+    }
+  ],
+  "prophet-conservative-prediction": [
+    {
+      "label": "arXiv:2602.17358",
+      "url": "https://arxiv.org/abs/2602.17358"
+    }
+  ],
+  "pseudo-mallows-center-out": [
+    {
+      "label": "ICML 2026 · §2.2",
+      "url": "https://proceedings.mlr.press/v306/liu26ee.html"
+    }
+  ],
+  "random-population-cutoff": [
+    {
+      "label": "ICALP 2026 · §8",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.180"
+    }
+  ],
+  "random-walk-green-metric-refutation": [
+    {
+      "label": "MathOverflow #456293",
+      "url": "https://mathoverflow.net/questions/456293"
+    }
+  ],
+  "semple-steel-six-states": [
+    {
+      "label": "Electronic Journal of Combinatorics 2024 · Theorem 1",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i4p42"
+    },
+    {
+      "label": "arXiv:2606.06905",
+      "url": "https://arxiv.org/abs/2606.06905"
+    }
+  ],
+  "shapley-strong-stability": [
+    {
+      "label": "IJCAI 2026 · §6",
+      "url": "https://www.ijcai.org/proceedings/2026/0060.pdf"
+    }
+  ],
+  "sidestep-hamiltonian-linear-radius": [
+    {
+      "label": "ESA 2026 · Question 1",
+      "url": "https://doi.org/10.4230/LIPIcs.ESA.2026.73"
+    }
+  ],
+  "sublinear-buffers-temporal-ef1": [
+    {
+      "label": "NeurIPS 2026 · §6",
+      "url": "https://arxiv.org/abs/2607.01159"
+    }
+  ],
+  "symmetric-nash-tightness": [
+    {
+      "label": "SODA 2027 (forthcoming)",
+      "url": "https://arxiv.org/abs/2610.25524"
+    }
+  ],
+  "three-visits-distinct-deadlines": [
+    {
+      "label": "ICALP 2026 · Conjecture 62",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.122"
+    },
+    {
+      "label": "SODA 2026",
+      "url": "https://arxiv.org/abs/2507.11681"
+    }
+  ],
+  "truthful-calibration-threshold": [
+    {
+      "label": "SODA 2027 (forthcoming)",
+      "url": "https://arxiv.org/abs/2608.21348"
+    }
+  ],
+  "truthful-mms-approximation": [
+    {
+      "label": "arXiv:2611.41740",
+      "url": "https://arxiv.org/abs/2611.41740"
+    }
+  ],
+  "truthful-nonexcludable-cake-sharing": [
+    {
+      "label": "MathOverflow #386375",
+      "url": "https://mathoverflow.net/questions/386375"
+    },
+    {
+      "label": "AAAI 2022",
+      "url": "https://doi.org/10.1609/aaai.v36i5.20408"
+    }
+  ],
+  "typed-smti-bottom-exception-hardness": [
+    {
+      "label": "Dagstuhl Seminar 25342 · §4.6",
+      "url": "https://doi.org/10.4230/DagRep.15.8.29"
+    }
+  ],
+  "ulam-k-median-single-exponential": [
+    {
+      "label": "ICALP 2026 · §5",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.19"
+    }
+  ],
+  "unary-pfa-no-finite-syntactic-presentation": [
+    {
+      "label": "ICALP 2025 · §3.5",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2025.165"
+    },
+    {
+      "label": "Dagstuhl Seminar 25141 · §3.17",
+      "url": "https://doi.org/10.4230/DagRep.15.3.177"
+    }
+  ],
+  "unbounded-bamboo-heights-two-systems": [
+    {
+      "label": "ICALP 2026 · Open Problem 2",
+      "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.142"
+    }
+  ],
+  "uniform-list-generation-hierarchy": [
+    {
+      "label": "COLT 2026 · §5",
+      "url": "https://proceedings.mlr.press/v336/charikar26a.html"
+    }
+  ],
+  "vertex-cover-counting-barriers": [
+    {
+      "label": "Dagstuhl Seminar 25041 · §4.4",
+      "url": "https://doi.org/10.4230/DagRep.15.1.105"
+    }
+  ],
+  "weihrauch-index-set-separation": [
+    {
+      "label": "Dagstuhl Seminar 25131 · §4.5",
+      "url": "https://doi.org/10.4230/DagRep.15.3.125"
+    }
+  ],
+  "xos-fixed-median-price-query-lower-bound": [
+    {
+      "label": "FOCS 2024 · §§II, IV.E",
+      "url": "https://doi.org/10.1109/FOCS61266.2024.00081"
+    }
+  ]
+}

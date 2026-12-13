@@ -1,0 +1,10 @@
+---
+import type { Paper } from '../catalog';
+const { paper } = Astro.props as { paper: Paper };
+---
+{paper.origins?.length ? (
+  <p class="origins">
+    <span>{paper.origins.length === 1 ? 'Problem source' : 'Problem sources'}</span>
+    {paper.origins.map(({ label, url }) => <a href={url}>{label}</a>)}
+  </p>
+) : null}

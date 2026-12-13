@@ -88,6 +88,11 @@ p{margin:.9rem 0 0}
 .counts a+a:before{content:"·";margin-right:.75rem;color:var(--faint)}
 .paper-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .paper-row{display:grid;grid-template-columns:8rem 1fr auto;gap:1.7rem;padding:1.7rem 0;border-bottom:1px solid var(--rule);align-items:start}
+.row-title{min-width:0;overflow-wrap:anywhere}
+.origins{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem;font-size:.88rem;line-height:1.5;margin:.42rem 0 0;color:var(--faint)}
+.origins a{color:var(--muted);text-decoration:underline;text-decoration-color:#64615a;text-underline-offset:.2em;overflow-wrap:anywhere}
+.origins a:hover,.origins a:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+.record .origins{font-size:1rem;margin-top:.8rem}
 .paper-row h3 a{color:var(--ink)}
 .paper-row h3 a:hover{color:var(--accent);text-decoration:none}
 .row-meta{display:grid;gap:.34rem;margin-top:.28rem}

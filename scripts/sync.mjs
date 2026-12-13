@@ -119,6 +119,18 @@ async function inspect(repo, staging) {
   const cff = cffText ? parse(cffText, { maxAliasCount: 20 }) : {};
   const zenodo = zenodoText ? JSON.parse(zenodoText) : {};
   const manifest = manifestText ? JSON.parse(manifestText) : {};
+  // Keep problem provenance independent of this manuscript's publication venue.
+  const stated = Array.isArray(manifest.problemSources) ? manifest.problemSources : [];
+  const origins = stated.flatMap(item => {
+    const label = toText(item?.label);
+    const url = toText(item?.url);
+    return label && /^https:\/\/[^\s]+$/i.test(url) && URL.canParse(url) ? [{ label, url }] : [];
+  });
+  if (!origins.length) {
+    for (const [, label, url] of readme.matchAll(/^\s*(?:\*\*)?Problem source:(?:\*\*)?\s*\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)\s*$/gim)) {
+      if (URL.canParse(url)) origins.push({ label: label.trim(), url });
+    }
+  }
   const preferred = cff['preferred-citation'] ?? {};
   const doi = firstText(manifest.doi, preferred.doi, manifest.zenodoDoi, cff.doi,
     zenodo.doi, readme.match(/https:\/\/doi\.org\/(10\.5281\/zenodo\.\d+)/i)?.[1])
@@ -215,7 +227,7 @@ async function inspect(repo, staging) {
     artifacts.length ? 'The repository provides the artifacts below. Consult the source for the exact statements and checks.' : '');
   const paperLicense = find(`${manuscriptDirectory}/LICENSE`, 'LICENSE-PAPER', 'LICENSE-MANUSCRIPT');
   return [{
-    ...base, title, status, date, pdf, searchable, slug: repo.name,
+    ...base, origins, title, status, date, pdf, searchable, slug: repo.name,
     abstract: authorAbstract || htmlText(firstText(zenodo.description, manifest.description)) || toText(repo.description),
     abstractLabel: authorAbstract ? 'Abstract' : 'Research summary',
     indexed: academicStatuses.has(status) && Boolean(date && authorAbstract && searchable),

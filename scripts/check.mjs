@@ -64,12 +64,26 @@ for (let i = 1; i < links.length; i++) {
 console.log(`Verified ${links.length} homepage records, newest first.`);
 const archive = html.get(join(root, 'research/index.html'));
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+const origins = JSON.parse(await readFile('src/origins.json', 'utf8'));
+let sourced = 0;
 let pdfCount = 0;
 let scholarCount = 0;
 for (const paper of papers) {
   const address = `/papers/${paper.slug}/`;
   const doc = html.get(pathFor(new URL(address, site)));
   assert(doc, `Missing paper page: ${address}`);
+  const refs = origins[paper.slug] ?? paper.origins ?? [];
+  if (refs.length) sourced++;
+  else console.warn('No explicit problem source:', paper.slug);
+  for (const ref of refs) {
+    assert(ref.label && new URL(ref.url).protocol === 'https:');
+    for (const page of [homepage, archive, doc]) {
+      assert(decodeHTML(page).includes(`href="${ref.url}">${ref.label}</a>`), `Missing source: ${paper.slug}`);
+    }
+  }
+  if (paper.status !== 'published') {
+    assert(!meta(doc, 'citation_conference_title').length && !meta(doc, 'citation_journal_title').length);
+  }
   assert(archive.includes(`href="${address}"`), `Paper missing in archive: ${address}`);
   const canonical = new URL(address, site).href;
   assert(doc.includes(`rel="canonical" href="${canonical}"`), `Incorrect canonical: ${address}`);
@@ -94,6 +108,7 @@ for (const paper of papers) {
   assert(doc.includes('id="abstract-title"') && paper.abstractLabel === 'Abstract');
   scholarCount++;
 }
+console.log(`Verified problem sources for ${sourced} of ${papers.length} records.`);
 console.log(`Verified ${papers.length} research pages, ${localLinks.size} local destinations, ${pdfCount} PDFs, and ${scholarCount} sets of Scholar metadata.`);
 
 if (process.argv.includes('--external')) {

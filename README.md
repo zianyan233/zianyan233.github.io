@@ -25,3 +25,7 @@ For conventional repositories, `paper/main.tex` and `paper/main.pdf` can be disc
 ## Production domain
 
 In the repository’s Pages settings, select **GitHub Actions** as the source and set the custom domain to `wangyuanhongde.com`. Then point the DNS-only apex A records to GitHub Pages and the DNS-only `www` CNAME to `zianyan233.github.io`. Enable **Enforce HTTPS** once GitHub issues the certificate. The domain verification TXT record, when configured, is maintained separately from these traffic records.
+
+### Problem sources
+
+The homepage, archive and detail pages link to the work that posed the problem or supplied the benchmark. These labels never set publication status or Scholar venue metadata. Reviewed sources in `src/origins.json` are keyed by full record slug. For a new repository the sync also accepts a `problemSources` array of objects with `label` and HTTPS `url` in paper.json or academic-paper.json, or a separate README line per source such as `Problem source: [Conference year · Question 2](https://example.org/paper)`. Entries without explicit provenance are reported in the build log and left unlabeled.

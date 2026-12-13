@@ -1,4 +1,5 @@
 ---
+import Origins from '../../../components/Origins.astro';
 import Site from '../../../layouts/Site.astro';
 import MathText from '../../../components/MathText.astro';
 import { formatDate, labels, papers, paperURL, type Paper } from '../../../catalog';
@@ -41,6 +42,7 @@ const preprints = ['preprint', 'published'].includes(paper.status);
       {paper.date && <time datetime={paper.date}>{formatDate(paper.date)}</time>}
       {paper.venue && <span>{paper.venue}</span>}
     </p>}
+    <Origins paper={paper} />
     <section class="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">{paper.abstractLabel}</h2>
       {paper.abstract ? <MathText text={paper.abstract} /> : <p class="muted">See the source repository for the manuscript details.</p>}
