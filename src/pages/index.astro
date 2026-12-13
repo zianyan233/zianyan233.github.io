@@ -2,7 +2,6 @@
 import Site from '../layouts/Site.astro';
 import PaperRow from '../components/PaperRow.astro';
 import { author, orcid, papers, groups } from '../catalog';
-const selected = papers.filter((paper) => ['preprint', 'published'].includes(paper.status)).slice(0, 3);
 const counts = groups.map(g => ({...g, count: papers.filter(p => p.status === g.status).length})).filter(g => g.count);
 const source = 'https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/blob/a28a9a16aa27d91f9ee2a2728b66e54455ec2c22/lean/MO386375.lean#L480-L501';
 ---
@@ -13,7 +12,7 @@ const source = 'https://github.com/zianyan233/truthful-nonexcludable-cake-sharin
       <h1>Yuanhongde <em>Wang</em></h1>
       <p>Preprints, research notes, and Lean proofs in algorithmic game theory, online algorithms, and discrete mathematics.</p>
       <div class="hero-links">
-        <a class="button-link" href="/research/">Research archive <span aria-hidden="true">→</span></a>
+        <a class="button-link" href="#research">Research <span aria-hidden="true">↓</span></a>
         <a href={orcid} class="external" rel="me">ORCID</a>
       </div>
     </div>
@@ -22,14 +21,13 @@ const source = 'https://github.com/zianyan233/truthful-nonexcludable-cake-sharin
       <code><span>theorem</span> OMA.disproof :<br/>¬ (type_of% @OMA.S_mo_386375.main) := <span>by</span> …</code>
     </a>
   </div>
-  {selected.length > 0 && <section class="home-research" aria-labelledby="selected">
+  {papers.length > 0 && <section class="home-research" aria-labelledby="research">
     <div class="section-title">
-      <h2 id="selected">Selected research</h2>
+      <h2 id="research">Research</h2>
       <div class="counts">{counts.map(g => <a href={'/research/#'+g.id}>{g.count} {(g.count===1 ? g.title.slice(0,-1) : g.title).toLowerCase()}</a>)}</div>
     </div>
     <ul class="paper-list">
-      {selected.map((paper) => <PaperRow paper={paper} />)}
+      {papers.map((paper) => <PaperRow paper={paper} />)}
     </ul>
-    <p class="all"><a href="/research/">View all {papers.length} research records <span aria-hidden="true">→</span></a></p>
   </section>}
 </Site>

@@ -15,7 +15,7 @@ export interface Paper {
   zenodoDoi: string;
   pdf?: string;
   indexed?: boolean;
-  featured?: boolean;
+  repoCreatedAt?: string;
   version?: string;
   ai?: string;
   verification?: string;
@@ -25,7 +25,13 @@ export interface Paper {
   links: { label: string; url: string }[];
 }
 
-export const papers = records as Paper[];
+// ISO dates keep their original precision. A month-only date follows its dated entries.
+// Repository creation breaks ties without changing the manuscript's citation date.
+export const papers = (records as Paper[]).slice().sort((a, b) =>
+  b.date.localeCompare(a.date) ||
+  (b.repoCreatedAt ?? '').localeCompare(a.repoCreatedAt ?? '') ||
+  a.title.localeCompare(b.title, 'en')
+);
 export const author = 'Yuanhongde Wang';
 export const github = 'https://github.com/zianyan233';
 export const orcid = 'https://orcid.org/0009-0002-0915-1481';
@@ -43,9 +49,9 @@ export const groups: { status: Status; id: string; title: string }[] = [
   { status: 'note', id: 'research-notes', title: 'Research notes' },
 ];
 
-export function formatDate(date: string) {
+export function formatDate(date: string, month: 'short' | 'long' = 'long') {
   if (!date || date.length === 4) return date;
-  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', timeZone: 'UTC' };
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month, timeZone: 'UTC' };
   if (date.length === 10) options.day = 'numeric';
   return new Intl.DateTimeFormat('en-US', options).format(new Date(`${date.length === 7 ? date + '-01' : date}T00:00:00Z`));
 }

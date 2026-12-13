@@ -1,5 +1,5 @@
 ---
-import { labels, paperURL, type Paper } from '../catalog';
+import { formatDate, labels, paperURL, type Paper } from '../catalog';
 const { paper, status = true } = Astro.props as { paper: Paper; status?: boolean };
 const url = paperURL(paper);
 const lean = paper.links.some(link => link.label.endsWith('.lean'));
@@ -7,7 +7,7 @@ const lean = paper.links.some(link => link.label.endsWith('.lean'));
 <li class="paper-row">
   <div class="row-meta">
     {status && <span class="status" data-status={paper.status}>{labels[paper.status]}</span>}
-    {paper.date && <time datetime={paper.date}>{paper.date.slice(0, 4)}</time>}
+    {paper.date && <time datetime={paper.date}>{formatDate(paper.date, 'short')}</time>}
   </div>
   <h3><a href={url}>{paper.title}</a></h3>
   <div class="row-links">

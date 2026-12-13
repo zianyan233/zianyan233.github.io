@@ -137,7 +137,7 @@ async function inspect(repo, staging) {
   const baseDate = publicationDate(manifest.date, zenodo.publication_date, cff['date-released'],
     [preferred.year, preferred.month && String(preferred.month).padStart(2, '0')].filter(Boolean).join('-'));
   const links = [{ label: 'Repository', url: repo.html_url }];
-  const base = { authors, doi: safeDOI, zenodoDoi: archiveDOI, links, repo: repo.name, date: baseDate };
+  const base = { authors, doi: safeDOI, zenodoDoi: archiveDOI, links, repo: repo.name, repoCreatedAt: repo.created_at, date: baseDate };
   const reports = [...files.keys()].filter((path) => /^[a-z0-9][a-z0-9-]*\/report\.md$/i.test(path));
   const pdfFiles = [...files.keys()].filter((path) => /^(?:paper\/|manuscript\/)?[^/]+\.pdf$/i.test(path));
   const pdfPath = find(manifest.pdf, conventionalPDF, pdfFiles.length === 1 ? pdfFiles[0] : '');
@@ -219,7 +219,7 @@ async function inspect(repo, staging) {
     abstract: authorAbstract || htmlText(firstText(zenodo.description, manifest.description)) || toText(repo.description),
     abstractLabel: authorAbstract ? 'Abstract' : 'Research summary',
     indexed: academicStatuses.has(status) && Boolean(date && authorAbstract && searchable),
-    featured: Boolean(notes[repo.name]?.featured), ai: disclosure, verification, license,
+    ai: disclosure, verification, license,
     version: firstText(manifest.version, cff.version, zenodo.version),
     venue: status === 'published' ? firstText(manifest.venue, preferred.journal, preferred['collection-title']) : '',
     venueType: preferred['collection-title'] && !preferred.journal ? 'conference' : 'journal',
@@ -248,8 +248,6 @@ try {
   }
   if (!papers.length) throw new Error('The catalog is empty');
   if (new Set(papers.map((paper) => paper.slug)).size !== papers.length) throw new Error('Duplicate paper paths');
-  papers.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
-    b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
   // A failed remote read leaves the previously generated catalog available.
   await rm(join(generated, 'pdfs'), { recursive: true, force: true });

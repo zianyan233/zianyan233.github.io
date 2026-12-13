@@ -1,6 +1,5 @@
 {
   "truthful-nonexcludable-cake-sharing": {
-    "featured": true,
     "ai": "AI tools assisted the research, implementation, and drafting.",
     "verification": "Lean 4 checks the baseline construction, the T3 strict-incentive impossibilities, the T4 universal egalitarian upper bound, and the position-oblivious impossibility without Pareto optimality. Other results are presented as mathematical proofs with exact finite checks and replayed refutation certificates for the stated test families.",
     "reviewedCommit": "a28a9a16aa27d91f9ee2a2728b66e54455ec2c22"

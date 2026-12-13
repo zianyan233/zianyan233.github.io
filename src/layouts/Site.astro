@@ -42,7 +42,7 @@ const displayTitle = section === 'home' ? title : `${title} | ${author}`;
         </a>
         <nav aria-label="Main navigation">
           <a href="/" aria-current={section === 'home' ? 'page' : undefined}>Home</a>
-          <a href="/research/" aria-current={Astro.url.pathname === '/research/' ? 'page' : section === 'research' ? 'true' : undefined}>Research</a>
+          <a href={section === 'home' ? '#research' : '/research/'} aria-current={Astro.url.pathname === '/research/' ? 'page' : section === 'research' ? 'true' : undefined}>Research</a>
           <a href={github} class="external" rel="me">GitHub</a>
         </nav>
       </div>

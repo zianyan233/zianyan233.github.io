@@ -48,6 +48,20 @@ for (const [path, doc] of html) {
   }
 }
 
+const homepage = html.get(join(root, 'index.html'));
+const links = [...homepage.matchAll(/<h3>\s*<a href="([^"]+)"/g)].map(match => match[1]);
+const byPath = new Map(papers.map(paper => [`/papers/${paper.slug}/`, paper]));
+assert.equal(links.length, papers.length, 'Homepage must list all research');
+assert.deepEqual(new Set(links), new Set(byPath.keys()), 'Missing or duplicate homepage record');
+for (let i = 1; i < links.length; i++) {
+  const prev = byPath.get(links[i - 1]);
+  const next = byPath.get(links[i]);
+  assert(prev.date >= next.date, `Homepage date order: ${next.slug}`);
+  if (prev.date === next.date) {
+    assert((prev.repoCreatedAt ?? '') >= (next.repoCreatedAt ?? ''), `Same-day order: ${next.slug}`);
+  }
+}
+console.log(`Verified ${links.length} homepage records, newest first.`);
 const archive = html.get(join(root, 'research/index.html'));
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 let pdfCount = 0;
