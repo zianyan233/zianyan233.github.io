@@ -22,7 +22,6 @@ export interface Paper {
   verification?: string;
   license?: string;
   origins?: { label: string; url: string }[];
-  resolvedProblems?: { id: string; category: string; venue: string; question: string }[];
   venue?: string;
   venueType?: 'journal' | 'conference';
   links: { label: string; url: string }[];

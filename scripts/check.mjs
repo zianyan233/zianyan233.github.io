@@ -139,17 +139,8 @@ if (process.argv.includes('--external')) {
   if (broken) process.exitCode = 1;
 }
 
-const counted = homepage.match(/<section data-total="(\d+)" class="tally"[^>]*>(.*?)<\/section>/s);
-assert(counted && archive.includes(counted[0]), 'Source counts missing or inconsistent');
-const rows = [...counted[2].matchAll(/<details data-count="(\d+)"[^>]*>(.*?)<\/details>/gs)];
-const included = [];
-for (const [, n, row] of rows) {
-  const targets = [...row.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
-  const numbers = [...row.matchAll(/<b [^>]*>(\d+)<\/b>/g)].map(m=>Number(m[1]));
-  assert.deepEqual(numbers,[targets.length, Number(n)]);
-  assert.equal([...row.matchAll(/<small data-answer/g)].length, Number(n));
-  included.push(...targets);
-}
-assert.deepEqual(included.sort(), [...byPath.keys()].sort(), 'Every work must appear exactly once');
-assert.equal(rows.reduce((n, row) => n + Number(row[1]), 0), Number(counted[1]));
-console.log(`Verified ${included.length} works and ${counted[1]} reported solutions across ${rows.length} sources.`);
+const tally = homepage.match(/<section class="tally"[^>]*>(.*?)<\/section>/s)?.[0];
+assert(tally && archive.includes(tally), 'Missing or mismatched source totals');
+const counts = [...tally.matchAll(/<dd\b[^>]*>(\d+)<\/dd>/g)].map(m => Number(m[1]));
+assert.equal(counts.reduce((a,b) => a+b,0), papers.length);
+console.log(`Verified ${papers.length} works across ${counts.length} primary sources.`);

@@ -131,11 +131,6 @@ async function inspect(repo, staging) {
       if (URL.canParse(url)) origins.push({ label: label.trim(), url });
     }
   }
-  // Count only explicit claims with a stable question ID, never infer from venue or PDF.
-  const resolvedProblems = (Array.isArray(manifest.resolvedProblems) ? manifest.resolvedProblems : [])
-    .filter(entry => entry?.status === 'solved' && ['Journals', 'Conferences', 'Seminars', 'Other sources'].includes(entry.category)
-      && [entry.id, entry.venue, entry.question].every(value => toText(value)))
-    .map(({id, category, venue, question}) => ({id: id.trim(), category, venue: venue.trim(), question: question.trim()}));
   const preferred = cff['preferred-citation'] ?? {};
   const doi = firstText(manifest.doi, preferred.doi, manifest.zenodoDoi, cff.doi,
     zenodo.doi, readme.match(/https:\/\/doi\.org\/(10\.5281\/zenodo\.\d+)/i)?.[1])
@@ -232,7 +227,7 @@ async function inspect(repo, staging) {
     artifacts.length ? 'The repository provides the artifacts below. Consult the source for the exact statements and checks.' : '');
   const paperLicense = find(`${manuscriptDirectory}/LICENSE`, 'LICENSE-PAPER', 'LICENSE-MANUSCRIPT');
   return [{
-    ...base, origins, resolvedProblems, title, status, date, pdf, searchable, slug: repo.name,
+    ...base, origins, title, status, date, pdf, searchable, slug: repo.name,
     abstract: authorAbstract || htmlText(firstText(zenodo.description, manifest.description)) || toText(repo.description),
     abstractLabel: authorAbstract ? 'Abstract' : 'Research summary',
     indexed: academicStatuses.has(status) && Boolean(date && authorAbstract && searchable),
