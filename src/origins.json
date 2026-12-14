@@ -403,6 +403,16 @@
       "url": "https://www.ijcai.org/proceedings/2026/0060.pdf"
     }
   ],
+  "sharp-competitive-information-disclosure": [
+    {
+      "label": "STOC 2026 · Banerjee, Munagala, Shen and Wang",
+      "url": "https://doi.org/10.1145/3798129.3800840"
+    },
+    {
+      "label": "Authors’ accepted manuscript · arXiv:2504.10459v3, §6, p. 19",
+      "url": "https://arxiv.org/pdf/2504.10459v3#page=21"
+    }
+  ],
   "sidestep-hamiltonian-linear-radius": [
     {
       "label": "ESA 2026 · Question 1",
