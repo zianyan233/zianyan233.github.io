@@ -1,68 +1,93 @@
 ---
-import { papers, paperURL } from '../catalog';
+import { papers, paperURL, type Paper } from '../catalog';
 import reviewed from '../resolutions.json';
 
-type Claim = { category: string; venue: string; question: string; id?: string };
-const index: Record<string, Claim[]> = reviewed;
+type Entry = { category: string; venue: string; question?: string; scope?: string; id?: string };
+type Work = { paper: Paper; questions: string[]; scope: string };
+const index: Record<string, Entry[]> = reviewed;
 const seen = new Set<string>();
-const categories = ['Conferences', 'Journals', 'Seminars'];
-const groups = categories.map(category => {
-  const venues = new Map<string, { question: string; url: string }[]>();
-  for (const paper of papers) {
-    if (!paper.origins?.length || !['preprint', 'published'].includes(paper.status)) continue;
-    for (const claim of index[paper.slug] ?? paper.resolvedProblems ?? []) {
-      if (claim.category !== category) continue;
-      const key = claim.id ?? claim.question;
+const buckets = new Map<string, Map<string, Work[]>>();
+const categories = ['Conferences', 'Journals', 'Seminars', 'Other sources'];
+for (const paper of papers) {
+  const entries: Entry[] = index[paper.slug] ?? paper.resolvedProblems ?? [];
+  const source = paper.origins?.[0]?.label ?? '';
+  const fallback = source.match(/arXiv|MathOverflow|OEIS|Erdős Problem/i)?.[0];
+  const category = entries[0]?.category ?? 'Other sources';
+  const venue = entries[0]?.venue ?? (fallback === 'Erdős Problem' ? 'Erdős Problems' : fallback) ?? 'Pending classification';
+  const questions: string[] = [];
+  if (paper.origins?.length && paper.status !== 'partial') {
+    for (const entry of entries) {
+      if (!entry.question) continue;
+      const key = entry.id ?? entry.question;
       if (seen.has(key)) continue;
       seen.add(key);
-      const list = venues.get(claim.venue) ?? [];
-      list.push({question: claim.question, url: paperURL(paper)});
-      venues.set(claim.venue, list);
+      questions.push(entry.question);
     }
   }
-  const rows = [...venues].sort(([a,x],[b,y]) => y.length-x.length || a.localeCompare(b,'en'));
-  return {category, rows, count: rows.reduce((n, [, items]) => n + items.length, 0)};
+  const venues = buckets.get(category) ?? new Map<string, Work[]>();
+  const list = venues.get(venue) ?? [];
+  list.push({paper, questions, scope: entries[0]?.scope ?? (paper.status === 'partial' ? 'Partial result' : entries.length ? 'Counted with another record' : 'Solution status unclassified')});
+  venues.set(venue,list);
+  buckets.set(category,venues);
+}
+const groups = categories.map(category => {
+  const rows = [...(buckets.get(category) ?? [])].map(([venue,works]) => ({
+    venue, works, count: works.reduce((n,w) => n + w.questions.length,0)
+  })).sort((a,b) => b.count-a.count || b.works.length-a.works.length || a.venue.localeCompare(b.venue,'en'));
+  return {category, rows, count: rows.reduce((n,r) => n+r.count,0), total: rows.reduce((n,r)=>n+r.works.length,0)};
 });
 ---
-{seen.size > 0 && <section data-total={seen.size} class="tally" id="problem-sources" aria-labelledby="tally-title">
-  <h3 id="tally-title">Reported solutions by source</h3>
-  <p><strong>{seen.size} distinct questions</strong> reported solved in the manuscripts. Each counts once under its primary source. Partial results are excluded.</p>
+<section data-total={seen.size} class="tally" id="problem-sources" aria-labelledby="tally-title">
+  <h3 id="tally-title">Research by problem source</h3>
+  <p><strong>{papers.length} works</strong> · <strong>{seen.size} questions reported solved</strong>. Each work appears once under its primary source. The solved column counts distinct questions, including refutations. Expand a row to see the scope of each result.</p>
   <div class="columns">
-    {groups.filter(g => g.count).map(({category,rows,count}) =>
+    {[[groups[0]],groups.slice(1)].map(column => <div>
+    {column.filter(g=>g.total).map(({category,rows,count,total}) =>
       <div class="group">
-        <h4>{category} <span>{count}</span></h4>
-        {rows.map(([venue,items]) => <details data-count={items.length}>
-          <summary><span>{venue}</span><b>{items.length}</b></summary>
-          <ol>{items.map(item => <li><a href={item.url}>{item.question}</a></li>)}</ol>
+        <h4>{category} <span>Works</span><span>Solved</span></h4>
+        {rows.map(({venue,works,count}) => <details data-count={count}>
+          <summary><span>{venue}</span><b aria-label={works.length+' works'}>{works.length}</b><b aria-label={count+' solved'}>{count}</b></summary>
+          <ol>{works.map(({paper,questions,scope}) => <li>
+            <a href={paperURL(paper)}>{paper.title}</a>
+            {questions.length ? questions.map(q=><small data-answer>Reported solved · {q}</small>) : <small>{scope}</small>}
+            {!!paper.origins?.length && <small>{paper.origins.map(o=>o.label).join(' / ')}</small>}
+          </li>)}</ol>
         </details>)}
+        <div class="sum">Total <b>{total}</b><b>{count}</b></div>
       </div>)}
+    </div>)}
   </div>
-</section>}
+</section>
 <style>
 .tally{border-top:1px solid var(--rule);padding:1.45rem 0 1.7rem}
 .tally strong{color:var(--ink);font-weight:500}
 .tally h3{font-size:clamp(1.35rem,2.4vw,1.8rem)}
-.tally p{font-size:.91rem;line-height:1.5;color:var(--muted);margin:.45rem 0 1.4rem;max-width:82ch}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:1rem 6%;align-items:start}
-.group:first-child{grid-row:span 2}
-h4,summary{display:flex;align-items:baseline;gap:.6rem}
-h4{margin:0;padding:0 0 .6rem;color:var(--clay);font:normal .78rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
-h4 span,b{margin-left:auto;font:normal .92rem var(--mono);letter-spacing:0}
-summary{list-style:none;cursor:pointer;padding:.42rem 0;font-size:.97rem;line-height:1.45}
+.tally p{font-size:.91rem;line-height:1.5;color:var(--muted);margin:.45rem 0 1.4rem;max-width:80ch}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem 6%;align-items:start}
+.group+.group{margin-top:1.7rem}
+h4,summary,.sum{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem 3.2rem;align-items:baseline;gap:.55rem}
+h4{margin:0;padding:0 0 .6rem;color:var(--clay);font:normal .78rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+h4 span,b{text-align:right;letter-spacing:0}
+b{font:normal .92rem var(--mono)}
+h4 span{color:var(--muted);font-size:.71rem}
+.sum{border-top:1px solid var(--rule);padding-top:.55rem;color:var(--muted);font-size:.9rem}
+.sum b{color:var(--ink)}
+summary{list-style:none;cursor:pointer;padding:.46rem 0;font-size:.97rem;line-height:1.45}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"";width:.39rem;height:.39rem;border-right:1.5px solid var(--clay);border-bottom:1.5px solid var(--clay);transform:rotate(-45deg) translateY(-.1rem);flex:none;align-self:center}
-details[open] summary::before{transform:rotate(45deg) translateY(-.12rem)}
+summary span{position:relative;padding-left:1.05rem;overflow-wrap:anywhere}
+summary span::before{content:"";position:absolute;left:.05rem;top:.5em;width:.39rem;height:.39rem;border-right:1.5px solid var(--clay);border-bottom:1.5px solid var(--clay);transform:rotate(-45deg)}
+details[open] summary span::before{transform:rotate(45deg)}
 summary:hover,details[open] summary{color:var(--accent)}
 summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-ol{margin:0 0 .8rem;padding-left:2.2rem;color:var(--faint);font-size:.91rem}
-li{padding:.22rem 0}
-li a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule)}
-li a:hover{color:var(--ink)}
-@media(max-width:44rem){
+ol{margin:0 0 .8rem;padding-left:2.2rem;color:var(--faint);font-size:.93rem;overflow-wrap:anywhere}
+li{padding:.45rem 0}
+li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule)}
+li a:hover{color:var(--accent)}
+small{display:block;line-height:1.45;margin-top:.2rem;font-size:.82rem}
+small[data-answer]{color:var(--muted)}
+@media(max-width:48rem){
  .columns{display:block}
- .group+.group{margin-top:1.1rem}
+ .columns>div+div{margin-top:1.5rem}
  summary{padding:.57rem 0}
- .group:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.65rem}
- .group:first-child h4,.group:first-child details[open]{grid-column:1/-1}
 }
 </style>

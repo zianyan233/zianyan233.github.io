@@ -133,7 +133,7 @@ async function inspect(repo, staging) {
   }
   // Count only explicit claims with a stable question ID, never infer from venue or PDF.
   const resolvedProblems = (Array.isArray(manifest.resolvedProblems) ? manifest.resolvedProblems : [])
-    .filter(entry => entry?.status === 'solved' && ['Journals', 'Conferences', 'Seminars'].includes(entry.category)
+    .filter(entry => entry?.status === 'solved' && ['Journals', 'Conferences', 'Seminars', 'Other sources'].includes(entry.category)
       && [entry.id, entry.venue, entry.question].every(value => toText(value)))
     .map(({id, category, venue, question}) => ({id: id.trim(), category, venue: venue.trim(), question: question.trim()}));
   const preferred = cff['preferred-citation'] ?? {};

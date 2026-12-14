@@ -25,6 +25,13 @@
       "question": "Charging station placement with three bounded parameters"
     }
   ],
+  "banach-sphere-homeomorphism-lean4": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#157725 · Lean formalization of a classical theorem"
+    }
+  ],
   "borda-policy-aggregation": [
     {
       "category": "Conferences",
@@ -53,11 +60,46 @@
       "question": "Random access in a pivot Gray code for labelled trees"
     }
   ],
+  "chordal-arborescence-pivot-gray-code": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "question": "Pivot Gray codes for arbitrary roots in chordal graphs"
+    }
+  ],
+  "chores-efx-3agent": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Three agents and nine chores · independent verification"
+    }
+  ],
+  "circle-facility-location": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved bounds · general optimum open"
+    }
+  ],
   "colour-refinement-constant-gap": [
     {
       "category": "Conferences",
       "venue": "SODA",
       "question": "A constant additive gap for colour refinement"
+    }
+  ],
+  "commutative-monus-tiling": [
+    {
+      "category": "Seminars",
+      "venue": "Dagstuhl Seminars",
+      "scope": "25081 · Commutative variant of monus embeddability"
+    }
+  ],
+  "comparison-based-mms-distortion": [
+    {
+      "category": "Conferences",
+      "venue": "SODA",
+      "scope": "Specific ranking classes and bounds"
     }
   ],
   "credit-fairness-without-anonymity": [
@@ -81,6 +123,13 @@
       "question": "The three-arrival conjecture for prophet inequalities with buyback"
     }
   ],
+  "dfa-intersection-tight-space": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Tight space bounds · fixed-k time remains open"
+    }
+  ],
   "dicey-matching-pennies-parity": [
     {
       "category": "Conferences",
@@ -100,11 +149,53 @@
       "question": "25201 · Parameterizing by the number of small disks"
     }
   ],
+  "efkx-ef1-fair-allocation": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Allocation guarantees and tight examples"
+    }
+  ],
+  "epmms-fair-allocation": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved approximation guarantees"
+    }
+  ],
+  "erdos-132-planar-distances": [
+    {
+      "category": "Other sources",
+      "venue": "Erdős Problems",
+      "scope": "#132 · finite cases"
+    }
+  ],
+  "erdos23-local-balance": [
+    {
+      "category": "Other sources",
+      "venue": "Erdős Problems",
+      "scope": "#23 · weighted three-colour case"
+    }
+  ],
   "erm-cantor-obstruction": [
     {
       "category": "Conferences",
       "venue": "NeurIPS",
       "question": "A qualitative characterization of universal ERM learning"
+    }
+  ],
+  "euclidean-lp-facility-location": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Exact two-agent result and bounds for larger populations"
+    }
+  ],
+  "exact-myerson-cap-bidding": [
+    {
+      "category": "Conferences",
+      "venue": "ACM EC",
+      "scope": "Follow-up on strategic robustness"
     }
   ],
   "factorial-graphs-without-sparse-signed-tree-models": [
@@ -146,7 +237,31 @@
     {
       "category": "Conferences",
       "venue": "IJCAI",
-      "question": "Finding Pareto partitions under three tie parameters"
+      "question": "Finding Pareto partitions by maximum tie size"
+    },
+    {
+      "category": "Conferences",
+      "venue": "IJCAI",
+      "question": "Finding Pareto partitions by number of agents with non-strict lists"
+    },
+    {
+      "category": "Conferences",
+      "venue": "IJCAI",
+      "question": "Finding Pareto partitions by total number of tied coalitions"
+    }
+  ],
+  "hotelling-downs-query-complexity": [
+    {
+      "category": "Conferences",
+      "venue": "ACM EC",
+      "scope": "Follow-up on query complexity"
+    }
+  ],
+  "icalp53-dicoloring-conditional-notes": [
+    {
+      "category": "Conferences",
+      "venue": "ICALP",
+      "scope": "Conditional approaches · vertex exponent unresolved"
     }
   ],
   "identifying-improvement-voting": [
@@ -205,6 +320,69 @@
       "question": "Approximation at superconstant treewidth"
     }
   ],
+  "mms-inapproximability-bounds": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved impossibility bounds"
+    }
+  ],
+  "mo-open-problems-notes/greedy-a401735": [
+    {
+      "category": "Other sources",
+      "venue": "OEIS",
+      "scope": "A401735 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/mo-165093": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#165093 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/mo-242112": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#242112 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/mo-401753": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#401753 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/mo-423115": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#423115 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/mo-456293": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "Earlier note on #456293 · counted with the full preprint"
+    }
+  ],
+  "mo-open-problems-notes/mo-513849": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "scope": "#513849 · partial result"
+    }
+  ],
+  "mo-open-problems-notes/ssw-rainbow-king": [
+    {
+      "category": "Journals",
+      "venue": "Journal of Combinatorial Theory, Series B",
+      "scope": "Finite search · general problem open"
+    }
+  ],
   "monotone-polynomial-fixed-points": [
     {
       "category": "Seminars",
@@ -212,11 +390,25 @@
       "question": "25372 · Fixed points of monotone polynomial compositions"
     }
   ],
+  "monus-embedding-undecidability": [
+    {
+      "category": "Seminars",
+      "venue": "Dagstuhl Seminars",
+      "scope": "25081 · Decision variants of monus embeddability"
+    }
+  ],
   "monus-semiring-embedding": [
     {
       "category": "Seminars",
       "venue": "Dagstuhl Seminars",
       "question": "25081 · Characterizing embeddings into semirings with monus"
+    }
+  ],
+  "multi-selection-pandora-orders": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Structural bounds"
     }
   ],
   "neighborly-graph-metrizability": [
@@ -240,11 +432,67 @@
       "question": "Progressivity of the raw arithmetic orbit limit"
     }
   ],
+  "odd-cycle-ramsey-multiplicity": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Extension of prior multiplicity results"
+    }
+  ],
+  "online-ic-matching": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Finite markets and special cases"
+    }
+  ],
+  "online-mms-advice-bounds": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved bounds and a sharp removal threshold"
+    }
+  ],
+  "online-parallel-scheduling": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved competitive lower bound"
+    }
+  ],
+  "online-voting-distortion": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Exact distortion for fixed parameters"
+    }
+  ],
+  "pairwise-independent-prophet": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Improved bounds · general constants open"
+    }
+  ],
+  "pandora-disappearing-boxes": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "question": "Disappearing boxes and the proposed policy guarantee (Conjecture 21)"
+    }
+  ],
   "pareto-cofinality-pomdps": [
     {
       "category": "Conferences",
       "venue": "LICS",
       "question": "Pareto cofinality of achievable payoffs in POMDPs"
+    }
+  ],
+  "prophet-conservative-prediction": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Exact threshold-policy ratio · broader models open"
     }
   ],
   "pseudo-mallows-center-out": [
@@ -268,6 +516,20 @@
       "question": "The doubly exponential population cut-off"
     }
   ],
+  "random-walk-green-metric-refutation": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "question": "The random walk Green’s function metric conjecture (#456293)"
+    }
+  ],
+  "semple-steel-six-states": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Six-state threshold · special case"
+    }
+  ],
   "shapley-strong-stability": [
     {
       "category": "Conferences",
@@ -280,6 +542,13 @@
       "category": "Conferences",
       "venue": "STOC",
       "question": "The optimal welfare bound for independent qualities"
+    }
+  ],
+  "sidestep-hamiltonian-linear-radius": [
+    {
+      "category": "Conferences",
+      "venue": "ESA",
+      "scope": "Linear hardness scale · optimal constant open"
     }
   ],
   "stackelberg-hidden-parities": [
@@ -303,11 +572,53 @@
       "question": "A bijection for marked permutation factorizations (Problem 5.24)"
     }
   ],
+  "symmetric-nash-tightness": [
+    {
+      "category": "Conferences",
+      "venue": "SODA",
+      "scope": "Tightness for a specific algorithm"
+    }
+  ],
   "three-visits-distinct-deadlines": [
     {
       "category": "Conferences",
       "venue": "ICALP",
       "question": "Three visits with distinct deadlines (Conjecture 62)"
+    }
+  ],
+  "triply-exponential-cq-bases": [
+    {
+      "category": "Journals",
+      "venue": "Journal of the ACM",
+      "scope": "Sharp basis-size bounds"
+    }
+  ],
+  "truthful-calibration-threshold": [
+    {
+      "category": "Conferences",
+      "venue": "SODA",
+      "scope": "Sharp threshold in the source model"
+    }
+  ],
+  "truthful-mms-approximation": [
+    {
+      "category": "Other sources",
+      "venue": "arXiv",
+      "scope": "Upper bounds · attainment remains open"
+    }
+  ],
+  "truthful-nonexcludable-cake-sharing": [
+    {
+      "category": "Other sources",
+      "venue": "MathOverflow",
+      "question": "Truthful cake sharing for two agents (#386375)"
+    }
+  ],
+  "typed-smti-bottom-exception-hardness": [
+    {
+      "category": "Seminars",
+      "venue": "Dagstuhl Seminars",
+      "scope": "25342 · Bottom-of-list branch only"
     }
   ],
   "ulam-k-median-single-exponential": [
@@ -367,6 +678,13 @@
       "category": "Seminars",
       "venue": "Dagstuhl Seminars",
       "question": "25131 · Computing a reduction index from its graph"
+    }
+  ],
+  "xos-fixed-median-price-query-lower-bound": [
+    {
+      "category": "Conferences",
+      "venue": "FOCS",
+      "scope": "Single-vector interpretation only"
     }
   ]
 }
