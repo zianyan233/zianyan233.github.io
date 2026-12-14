@@ -11,6 +11,12 @@
       "url": "https://www.ijcai.org/proceedings/2026/0379.pdf"
     }
   ],
+  "analytic-symmetric-group-kp": [
+    {
+      "label": "JAMS (to appear) · Karp–Purbhoo, §5.5, Problem 5.26, arXiv v2 p. 68",
+      "url": "https://arxiv.org/pdf/2309.04645v2#page=68"
+    }
+  ],
   "anonymous-charging-station-hardness": [
     {
       "label": "IJCAI 2026 · §7",
@@ -49,6 +55,22 @@
     {
       "label": "SODA 2027 (forthcoming)",
       "url": "https://arxiv.org/abs/2609.08687"
+    }
+  ],
+  "constrained-correlated-equilibria-constant-hardness": [
+    {
+      "label": "NeurIPS 2025 · Bernasconi–Castiglioni–Celli–Farina, §3.2, p. 8",
+      "url": "https://arxiv.org/pdf/2506.01899v2#page=8"
+    }
+  ],
+  "convex-flip-distance-subtwo": [
+    {
+      "label": "FOCS 2026 · Joseph Dorfer, §2, p. 5",
+      "url": "https://arxiv.org/pdf/2602.22874v2#page=5"
+    },
+    {
+      "label": "FOCS 2026 · Accepted-papers list",
+      "url": "https://focs.computer.org/2026/accepted-papers/"
     }
   ],
   "credit-fairness-without-anonymity": [
@@ -265,6 +287,16 @@
       "url": "https://doi.org/10.1016/0095-8956(82)90047-8"
     }
   ],
+  "modular-deficient-places": [
+    {
+      "label": "JAMS · Calegari–Dimitrov–Tang, §7.4.8, p. 695",
+      "url": "https://math.uchicago.edu/~fcale/papers/UDC.pdf#page=69"
+    },
+    {
+      "label": "Journal of the American Mathematical Society · Source paper",
+      "url": "https://doi.org/10.1090/jams/1053"
+    }
+  ],
   "monotone-polynomial-fixed-points": [
     {
       "label": "Dagstuhl Seminar 25372 · §5.5",
@@ -291,6 +323,16 @@
     {
       "label": "STOC 2023 · Fu, Li and Liu",
       "url": "https://doi.org/10.1145/3564246.3585229"
+    }
+  ],
+  "nctd-treewidth-fpt": [
+    {
+      "label": "ICLR 2026 · Bhore–Khazaliya–Mc Inerney, §5, p. 10",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b47c9f5cdfaad52e14f6d6fbb4553719-Paper-Conference.pdf#page=10"
+    },
+    {
+      "label": "Source paper, author version v2 · §5, PDF p. 15",
+      "url": "https://arxiv.org/pdf/2602.00657v2#page=15"
     }
   ],
   "neighborly-graph-metrizability": [
@@ -391,6 +433,12 @@
       "url": "https://mathoverflow.net/questions/456293"
     }
   ],
+  "scott-sokal-clique-duality": [
+    {
+      "label": "Acta Mathematica · Scott–Sokal, §7.1 remarks (1)–(2), pp. 376–377",
+      "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6797-11511_2014_Article_121.pdf#page=54"
+    }
+  ],
   "semple-steel-six-states": [
     {
       "label": "Electronic Journal of Combinatorics 2024 · Theorem 1",
@@ -421,6 +469,12 @@
     {
       "label": "ESA 2026 · Question 1",
       "url": "https://doi.org/10.4230/LIPIcs.ESA.2026.73"
+    }
+  ],
+  "smoothed-online-current-prefix": [
+    {
+      "label": "NeurIPS 2024 · Raman–Subedi–Tewari, §2.1, pp. 3–4",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7ddf0b49a46f57b8d7835e942c45f7fe-Paper-Conference.pdf#page=3"
     }
   ],
   "sublinear-buffers-temporal-ef1": [
