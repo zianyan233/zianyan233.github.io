@@ -29,3 +29,9 @@ In the repository’s Pages settings, select **GitHub Actions** as the source an
 ### Problem sources
 
 The homepage, archive and detail pages link to the work that posed the problem or supplied the benchmark. These labels never set publication status or Scholar venue metadata. Reviewed sources in `src/origins.json` are keyed by full record slug. For a new repository the sync also accepts a `problemSources` array of objects with `label` and HTTPS `url` in paper.json or academic-paper.json, or a separate README line per source such as `Problem source: [Conference year · Question 2](https://example.org/paper)`. Entries without explicit provenance are reported in the build log and left unlabeled.
+
+### Reported solutions by source
+
+The list counts distinct questions for which a manuscript reports a resolution, including counterexamples. It does not assess proof correctness, novelty or publication status. Count independently stated questions separately, group alternative parameterizations of one question, and choose one primary source when a problem appears in multiple venues. Exclude mere benchmarks, partial progress and conditional research directions.
+
+The reviewed mapping in `src/resolutions.json` takes precedence per slug. New paper manifests can supply `problemSources` and `resolvedProblems`. Each resolved entry requires `status` set to `solved`, a stable cross-repository `id` (use the exact existing question text for legacy entries without an ID), `category` (Conferences, Journals or Seminars), `venue` and a short `question`. Reuse the same ID for follow-ups. Only papers with a problem source and preprint or published status qualify.

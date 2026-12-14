@@ -138,3 +138,25 @@ if (process.argv.includes('--external')) {
   console.log(`External links: ${confirmed} reachable, ${uncertain} inconclusive, ${broken} broken.`);
   if (broken) process.exitCode = 1;
 }
+
+const counted = homepage.match(/<section data-total="(\d+)" class="tally"[^>]*>(.*?)<\/section>/s);
+const reviewed = JSON.parse(await readFile('src/resolutions.json', 'utf8'));
+const expected = new Set();
+for (const paper of papers) {
+  if (!['preprint', 'published'].includes(paper.status) || !(origins[paper.slug] ?? paper.origins)?.length) continue;
+  for (const claim of reviewed[paper.slug] ?? paper.resolvedProblems ?? []) {
+    expected.add(claim.id ?? claim.question);
+  }
+}
+if (expected.size) {
+  assert(counted && archive.includes(counted[0]), 'Source counts missing or inconsistent');
+  const rows = [...counted[2].matchAll(/<details data-count="(\d+)"[^>]*>(.*?)<\/details>/gs)];
+  for (const [, n, row] of rows) {
+    const targets = [...row.matchAll(/<a href="([^"]+)"/g)];
+    assert.equal(targets.length, Number(n));
+    assert(targets.every(([, path]) => byPath.has(path)));
+  }
+  assert.equal(rows.reduce((n, row) => n + Number(row[1]), 0), expected.size);
+  assert.equal(Number(counted[1]), expected.size);
+  console.log(`Verified ${expected.size} reported solutions across ${rows.length} sources.`);
+}

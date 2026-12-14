@@ -1,4 +1,5 @@
 ---
+import ProblemCounts from "../components/ProblemCounts.astro";
 import Site from '../layouts/Site.astro';
 import PaperRow from '../components/PaperRow.astro';
 import { groups, papers } from '../catalog';
@@ -10,6 +11,7 @@ const categories = groups.map((group) => ({ ...group, records: papers.filter((pa
     <h1>Research</h1>
     <p>Papers and notes on fair division, mechanism design, online algorithms, and discrete mathematics. Each Lean 4 link opens the verification scope and source files.</p>
   </header>
+  <ProblemCounts />
   <nav class="jump-links" aria-label="Research categories">
     {categories.map((category) => <a href={`#${category.id}`}>{category.title} <span>{category.records.length}</span></a>)}
   </nav>

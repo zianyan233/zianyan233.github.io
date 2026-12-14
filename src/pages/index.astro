@@ -1,4 +1,5 @@
 ---
+import ProblemCounts from "../components/ProblemCounts.astro";
 import Site from '../layouts/Site.astro';
 import PaperRow from '../components/PaperRow.astro';
 import { author, orcid, papers, groups } from '../catalog';
@@ -26,6 +27,7 @@ const source = 'https://github.com/zianyan233/truthful-nonexcludable-cake-sharin
       <h2 id="research">Research</h2>
       <div class="counts">{counts.map(g => <a href={'/research/#'+g.id}>{g.count} {(g.count===1 ? g.title.slice(0,-1) : g.title).toLowerCase()}</a>)}</div>
     </div>
+    <ProblemCounts />
     <ul class="paper-list">
       {papers.map((paper) => <PaperRow paper={paper} />)}
     </ul>

@@ -1,0 +1,68 @@
+---
+import { papers, paperURL } from '../catalog';
+import reviewed from '../resolutions.json';
+
+type Claim = { category: string; venue: string; question: string; id?: string };
+const index: Record<string, Claim[]> = reviewed;
+const seen = new Set<string>();
+const categories = ['Conferences', 'Journals', 'Seminars'];
+const groups = categories.map(category => {
+  const venues = new Map<string, { question: string; url: string }[]>();
+  for (const paper of papers) {
+    if (!paper.origins?.length || !['preprint', 'published'].includes(paper.status)) continue;
+    for (const claim of index[paper.slug] ?? paper.resolvedProblems ?? []) {
+      if (claim.category !== category) continue;
+      const key = claim.id ?? claim.question;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const list = venues.get(claim.venue) ?? [];
+      list.push({question: claim.question, url: paperURL(paper)});
+      venues.set(claim.venue, list);
+    }
+  }
+  const rows = [...venues].sort(([a,x],[b,y]) => y.length-x.length || a.localeCompare(b,'en'));
+  return {category, rows, count: rows.reduce((n, [, items]) => n + items.length, 0)};
+});
+---
+{seen.size > 0 && <section data-total={seen.size} class="tally" id="problem-sources" aria-labelledby="tally-title">
+  <h3 id="tally-title">Reported solutions by source</h3>
+  <p><strong>{seen.size} distinct questions</strong> reported solved in the manuscripts. Each counts once under its primary source. Partial results are excluded.</p>
+  <div class="columns">
+    {groups.filter(g => g.count).map(({category,rows,count}) =>
+      <div class="group">
+        <h4>{category} <span>{count}</span></h4>
+        {rows.map(([venue,items]) => <details data-count={items.length}>
+          <summary><span>{venue}</span><b>{items.length}</b></summary>
+          <ol>{items.map(item => <li><a href={item.url}>{item.question}</a></li>)}</ol>
+        </details>)}
+      </div>)}
+  </div>
+</section>}
+<style>
+.tally{border-top:1px solid var(--rule);padding:1.45rem 0 1.7rem}
+.tally strong{color:var(--ink);font-weight:500}
+.tally h3{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.tally p{font-size:.91rem;line-height:1.5;color:var(--muted);margin:.45rem 0 1.4rem;max-width:82ch}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:1rem 6%;align-items:start}
+.group:first-child{grid-row:span 2}
+h4,summary{display:flex;align-items:baseline;gap:.6rem}
+h4{margin:0;padding:0 0 .6rem;color:var(--clay);font:normal .78rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+h4 span,b{margin-left:auto;font:normal .92rem var(--mono);letter-spacing:0}
+summary{list-style:none;cursor:pointer;padding:.42rem 0;font-size:.97rem;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:.39rem;height:.39rem;border-right:1.5px solid var(--clay);border-bottom:1.5px solid var(--clay);transform:rotate(-45deg) translateY(-.1rem);flex:none;align-self:center}
+details[open] summary::before{transform:rotate(45deg) translateY(-.12rem)}
+summary:hover,details[open] summary{color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ol{margin:0 0 .8rem;padding-left:2.2rem;color:var(--faint);font-size:.91rem}
+li{padding:.22rem 0}
+li a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule)}
+li a:hover{color:var(--ink)}
+@media(max-width:44rem){
+ .columns{display:block}
+ .group+.group{margin-top:1.1rem}
+ summary{padding:.57rem 0}
+ .group:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.65rem}
+ .group:first-child h4,.group:first-child details[open]{grid-column:1/-1}
+}
+</style>
