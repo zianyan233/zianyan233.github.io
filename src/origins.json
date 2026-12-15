@@ -391,6 +391,12 @@
       "url": "https://doi.org/10.1145/3564246.3585229"
     }
   ],
+  "multi-sender-persuasion-conp-hardness": [
+    {
+      "label": "ICML 2024 · Hossain et al., §3.1, p. 5, equilibrium verification conjecture",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hossain24c/hossain24c.pdf#page=5"
+    }
+  ],
   "nctd-treewidth-fpt": [
     {
       "label": "ICLR 2026 · Bhore–Khazaliya–Mc Inerney, §5, p. 10",
