@@ -217,6 +217,12 @@
       "url": "https://arxiv.org/abs/2507.11681"
     }
   ],
+  "gaussian-projections-max-tsp": [
+    {
+      "label": "ICML 2025 · Gao et al., Appendix E, p. 21 (PMLR p. 18383), conjecture preceding Theorem E.1",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/gao25e/gao25e.pdf#page=21"
+    }
+  ],
   "graph-sandwich-csp-undecidable": [
     {
       "label": "SODA 2026 · Bodirsky–Guzmán-Pro, full version §10, second question",
@@ -685,6 +691,12 @@
     {
       "label": "Dagstuhl Seminar 25131 · §4.5",
       "url": "https://doi.org/10.4230/DagRep.15.3.125"
+    }
+  ],
+  "wronski-plucker-inequalities": [
+    {
+      "label": "JAMS Early View · Karp–Purbhoo, §5.6, Problem 5.28 (authors’ v2, p. 69)",
+      "url": "https://arxiv.org/pdf/2309.04645v2#page=69"
     }
   ],
   "xos-fixed-median-price-query-lower-bound": [

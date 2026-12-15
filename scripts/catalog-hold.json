@@ -9,7 +9,6 @@
   "exponential-sums-online-learning",
   "extensional-snp-connected-counterexample",
   "fixed-reference-tds-pq-equivalence",
-  "gaussian-projections-max-tsp",
   "global-sdd-inapproximability",
   "harmonic-games-sublinear-ftrl-plus",
   "identity-testing-functional-comparison",
@@ -26,6 +25,5 @@
   "sortition-fair-greedy-distortion-separation",
   "subquadratic-directed-mincut-queries",
   "transductive-online-domain-lower-bound",
-  "vc-good-pairs-trace-partition",
-  "wronski-plucker-inequalities"
+  "vc-good-pairs-trace-partition"
 ]

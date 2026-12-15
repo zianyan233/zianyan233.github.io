@@ -38,6 +38,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
+      - name: Enforce explicit catalog admissions and release order
+        env:
+          CI: "true"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -I -B scripts/site_admission.py check
+          --baseline scripts/deployed-catalog-reference.json
+          --baseline-sha256 4227b9667acd5d75009055d6aa2dc8f6e1538a5159e9955f155af7f039afdc8b
+          --admit scripts/catalog-admissions.json
       - name: Validate pages, citations, PDFs, and links
         run: npm run check -- --external
       - name: Package static Pages site

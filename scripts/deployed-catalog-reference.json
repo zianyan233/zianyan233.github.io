@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "site": "https://wangyuanhongde.com/",
+  "deployedCommit": "76cd3a7f7cbfb0e5c06e17c90fcac3bf68877d32",
+  "workflowRun": 49489247305,
+  "capturedAt": "2026-12-15T07:43:24Z",
+  "homeSHA256": "fb17e83c37d325754b4ebf43a5bc46b0d53cdce90ba51555fa8a0a9e66b17e04",
+  "researchSHA256": "39209bf8852d0df5eca9e13b6d8c97a887911a1321bf47a65a8fdf1cac3a6f88",
+  "entries": [
+    {
+      "slug": "multi-sender-persuasion-conp-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "singular-self-affine-projected-pressure",
+      "status": "preprint"
+    },
+    {
+      "slug": "m-bounded-language-identification",
+      "status": "preprint"
+    },
+    {
+      "slug": "trace-palette-unbounded-lower-bound",
+      "status": "preprint"
+    },
+    {
+      "slug": "self-uniformising-cofinal-selector",
+      "status": "preprint"
+    },
+    {
+      "slug": "directed-low-rank-mso",
+      "status": "preprint"
+    },
+    {
+      "slug": "greenfeld-tao-non-weakly-periodic-tiling",
+      "status": "preprint"
+    },
+    {
+      "slug": "derandomized-monotone-local-search",
+      "status": "preprint"
+    },
+    {
+      "slug": "two-register-irrational-parikh",
+      "status": "preprint"
+    },
+    {
+      "slug": "finite-state-strong-dimension-extraction",
+      "status": "preprint"
+    },
+    {
+      "slug": "one-sided-folner-product-sets",
+      "status": "preprint"
+    },
+    {
+      "slug": "regret-matching-equilibrium-selection",
+      "status": "preprint"
+    },
+    {
+      "slug": "ac-pfc-quota-threshold",
+      "status": "preprint"
+    },
+    {
+      "slug": "graph-sandwich-csp-undecidable",
+      "status": "preprint"
+    },
+    {
+      "slug": "nonspecial-product-decidable-equivalence",
+      "status": "preprint"
+    },
+    {
+      "slug": "tournament-inversions-arc-connectivity",
+      "status": "preprint"
+    },
+    {
+      "slug": "exact-planar-dag-covers",
+      "status": "preprint"
+    },
+    {
+      "slug": "amenable-infinite-ordered-products",
+      "status": "partial"
+    },
+    {
+      "slug": "common-entropy-conditional-quantiles",
+      "status": "preprint"
+    },
+    {
+      "slug": "exact-axiomatic-diversity",
+      "status": "preprint"
+    },
+    {
+      "slug": "analytic-symmetric-group-kp",
+      "status": "preprint"
+    },
+    {
+      "slug": "scott-sokal-clique-duality",
+      "status": "preprint"
+    },
+    {
+      "slug": "smoothed-online-current-prefix",
+      "status": "preprint"
+    },
+    {
+      "slug": "constrained-correlated-equilibria-constant-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "convex-flip-distance-subtwo",
+      "status": "preprint"
+    },
+    {
+      "slug": "modular-deficient-places",
+      "status": "preprint"
+    },
+    {
+      "slug": "nctd-treewidth-fpt",
+      "status": "preprint"
+    },
+    {
+      "slug": "dihedral-two-order-sumset-counterexample",
+      "status": "preprint"
+    },
+    {
+      "slug": "greenfeld-tao-recognizable-substitution",
+      "status": "preprint"
+    },
+    {
+      "slug": "projective-plane-local-testing",
+      "status": "preprint"
+    },
+    {
+      "slug": "triangle-local-regularizer",
+      "status": "preprint"
+    },
+    {
+      "slug": "superatom-tableaux-intersection",
+      "status": "preprint"
+    },
+    {
+      "slug": "nonprogressive-orbit-limit",
+      "status": "preprint"
+    },
+    {
+      "slug": "colour-refinement-constant-gap",
+      "status": "preprint"
+    },
+    {
+      "slug": "sharp-competitive-information-disclosure",
+      "status": "preprint"
+    },
+    {
+      "slug": "calibrated-pacing-selection",
+      "status": "preprint"
+    },
+    {
+      "slug": "identifying-improvement-voting",
+      "status": "preprint"
+    },
+    {
+      "slug": "borda-policy-aggregation",
+      "status": "preprint"
+    },
+    {
+      "slug": "noncentroid-core-auditing",
+      "status": "preprint"
+    },
+    {
+      "slug": "supported-permutation-bijection",
+      "status": "preprint"
+    },
+    {
+      "slug": "icalp53-dicoloring-conditional-notes",
+      "status": "preprint"
+    },
+    {
+      "slug": "hartz-column-row-counterexample",
+      "status": "preprint"
+    },
+    {
+      "slug": "psl2-nielsen-noncongruence",
+      "status": "preprint"
+    },
+    {
+      "slug": "dfa-intersection-tight-space",
+      "status": "preprint"
+    },
+    {
+      "slug": "bounded-memory-sq-counterexample",
+      "status": "preprint"
+    },
+    {
+      "slug": "erm-cantor-obstruction",
+      "status": "preprint"
+    },
+    {
+      "slug": "triply-exponential-cq-bases",
+      "status": "preprint"
+    },
+    {
+      "slug": "unique-tree-cq-size",
+      "status": "preprint"
+    },
+    {
+      "slug": "chordal-arborescence-pivot-gray-code",
+      "status": "preprint"
+    },
+    {
+      "slug": "fixed-schema-cq-fitting",
+      "status": "preprint"
+    },
+    {
+      "slug": "cayley-pivot-random-access",
+      "status": "preprint"
+    },
+    {
+      "slug": "unknown-base-iid-graph-balancing",
+      "status": "preprint"
+    },
+    {
+      "slug": "stackelberg-hidden-parities",
+      "status": "preprint"
+    },
+    {
+      "slug": "uniform-list-generation-hierarchy",
+      "status": "preprint"
+    },
+    {
+      "slug": "aaai-position-fair-allocation",
+      "status": "preprint"
+    },
+    {
+      "slug": "hedonic-pareto-large-ties",
+      "status": "preprint"
+    },
+    {
+      "slug": "linear-payment-ratio-contracts",
+      "status": "preprint"
+    },
+    {
+      "slug": "factorial-graphs-without-sparse-signed-tree-models",
+      "status": "preprint"
+    },
+    {
+      "slug": "integer-loops-unbounded-cycle-length",
+      "status": "preprint"
+    },
+    {
+      "slug": "mim-width-add-one",
+      "status": "preprint"
+    },
+    {
+      "slug": "mmisr-logarithmic-treewidth",
+      "status": "preprint"
+    },
+    {
+      "slug": "interval-dicoloring-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "anonymous-charging-station-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "ulam-k-median-single-exponential",
+      "status": "preprint"
+    },
+    {
+      "slug": "pareto-cofinality-pomdps",
+      "status": "preprint"
+    },
+    {
+      "slug": "alpha-stable-welfare-threshold",
+      "status": "preprint"
+    },
+    {
+      "slug": "matroid-bamboo-linear-period",
+      "status": "preprint"
+    },
+    {
+      "slug": "shapley-strong-stability",
+      "status": "preprint"
+    },
+    {
+      "slug": "integrability-pomdp-payoff-sets",
+      "status": "preprint"
+    },
+    {
+      "slug": "random-population-cutoff",
+      "status": "preprint"
+    },
+    {
+      "slug": "sublinear-buffers-temporal-ef1",
+      "status": "preprint"
+    },
+    {
+      "slug": "unbounded-bamboo-heights-two-systems",
+      "status": "preprint"
+    },
+    {
+      "slug": "commutative-monus-tiling",
+      "status": "preprint"
+    },
+    {
+      "slug": "neighborly-graph-metrizability",
+      "status": "preprint"
+    },
+    {
+      "slug": "dicey-matching-pennies-parity",
+      "status": "preprint"
+    },
+    {
+      "slug": "fixed-visits-distinct-deadlines",
+      "status": "preprint"
+    },
+    {
+      "slug": "credit-fairness-without-anonymity",
+      "status": "preprint"
+    },
+    {
+      "slug": "h3-free-induced-disjoint-paths",
+      "status": "preprint"
+    },
+    {
+      "slug": "three-visits-distinct-deadlines",
+      "status": "preprint"
+    },
+    {
+      "slug": "monus-embedding-undecidability",
+      "status": "preprint"
+    },
+    {
+      "slug": "unary-pfa-no-finite-syntactic-presentation",
+      "status": "preprint"
+    },
+    {
+      "slug": "pseudo-mallows-center-out",
+      "status": "preprint"
+    },
+    {
+      "slug": "monus-semiring-embedding",
+      "status": "preprint"
+    },
+    {
+      "slug": "double-disks-ptas-parameterized-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "weihrauch-index-set-separation",
+      "status": "preprint"
+    },
+    {
+      "slug": "typed-smti-bottom-exception-hardness",
+      "status": "preprint"
+    },
+    {
+      "slug": "xos-fixed-median-price-query-lower-bound",
+      "status": "preprint"
+    },
+    {
+      "slug": "dagstuhl-atoms-chordal-vertex-deletion",
+      "status": "preprint"
+    },
+    {
+      "slug": "semple-steel-six-states",
+      "status": "preprint"
+    },
+    {
+      "slug": "sidestep-hamiltonian-linear-radius",
+      "status": "preprint"
+    },
+    {
+      "slug": "erdos23-local-balance",
+      "status": "preprint"
+    },
+    {
+      "slug": "monotone-polynomial-fixed-points",
+      "status": "preprint"
+    },
+    {
+      "slug": "chores-efx-3agent",
+      "status": "preprint"
+    },
+    {
+      "slug": "multi-selection-pandora-orders",
+      "status": "preprint"
+    },
+    {
+      "slug": "online-mms-advice-bounds",
+      "status": "preprint"
+    },
+    {
+      "slug": "comparison-based-mms-distortion",
+      "status": "preprint"
+    },
+    {
+      "slug": "hotelling-downs-query-complexity",
+      "status": "preprint"
+    },
+    {
+      "slug": "exact-myerson-cap-bidding",
+      "status": "preprint"
+    },
+    {
+      "slug": "odd-cycle-ramsey-multiplicity",
+      "status": "preprint"
+    },
+    {
+      "slug": "deterministic-buyback-prophet",
+      "status": "preprint"
+    },
+    {
+      "slug": "symmetric-nash-tightness",
+      "status": "preprint"
+    },
+    {
+      "slug": "erdos-132-planar-distances",
+      "status": "preprint"
+    },
+    {
+      "slug": "pandora-disappearing-boxes",
+      "status": "preprint"
+    },
+    {
+      "slug": "mms-inapproximability-bounds",
+      "status": "preprint"
+    },
+    {
+      "slug": "truthful-calibration-threshold",
+      "status": "preprint"
+    },
+    {
+      "slug": "random-walk-green-metric-refutation",
+      "status": "preprint"
+    },
+    {
+      "slug": "banach-sphere-homeomorphism-lean4",
+      "status": "preprint"
+    },
+    {
+      "slug": "efkx-ef1-fair-allocation",
+      "status": "preprint"
+    },
+    {
+      "slug": "online-ic-matching",
+      "status": "preprint"
+    },
+    {
+      "slug": "epmms-fair-allocation",
+      "status": "preprint"
+    },
+    {
+      "slug": "online-parallel-scheduling",
+      "status": "preprint"
+    },
+    {
+      "slug": "truthful-mms-approximation",
+      "status": "preprint"
+    },
+    {
+      "slug": "online-voting-distortion",
+      "status": "preprint"
+    },
+    {
+      "slug": "pairwise-independent-prophet",
+      "status": "preprint"
+    },
+    {
+      "slug": "circle-facility-location",
+      "status": "preprint"
+    },
+    {
+      "slug": "mo-open-problems-notes/greedy-a401735",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-242112",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-401753",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-513849",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-165093",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-423115",
+      "status": "partial"
+    },
+    {
+      "slug": "mo-open-problems-notes/mo-456293",
+      "status": "note"
+    },
+    {
+      "slug": "mo-open-problems-notes/ssw-rainbow-king",
+      "status": "partial"
+    },
+    {
+      "slug": "truthful-nonexcludable-cake-sharing",
+      "status": "preprint"
+    },
+    {
+      "slug": "prophet-conservative-prediction",
+      "status": "preprint"
+    },
+    {
+      "slug": "euclidean-lp-facility-location",
+      "status": "preprint"
+    }
+  ],
+  "publicationTimes": {
+    "ac-pfc-quota-threshold": "2026-12-15T05:09:48Z",
+    "derandomized-monotone-local-search": "2026-12-15T05:59:11Z",
+    "directed-low-rank-mso": "2026-12-15T06:14:16Z",
+    "exact-planar-dag-covers": "2026-12-15T04:37:29Z",
+    "finite-state-strong-dimension-extraction": "2026-12-15T05:44:37Z",
+    "graph-sandwich-csp-undecidable": "2026-12-15T05:02:47Z",
+    "greenfeld-tao-non-weakly-periodic-tiling": "2026-12-15T06:07:00Z",
+    "m-bounded-language-identification": "2026-12-15T06:36:34Z",
+    "multi-sender-persuasion-conp-hardness": "2026-12-15T06:56:52Z",
+    "nonspecial-product-decidable-equivalence": "2026-12-15T04:54:47Z",
+    "one-sided-folner-product-sets": "2026-12-15T05:37:34Z",
+    "regret-matching-equilibrium-selection": "2026-12-15T05:25:01Z",
+    "self-uniformising-cofinal-selector": "2026-12-15T06:21:07Z",
+    "singular-self-affine-projected-pressure": "2026-12-15T06:45:49Z",
+    "tournament-inversions-arc-connectivity": "2026-12-15T04:47:26Z",
+    "trace-palette-unbounded-lower-bound": "2026-12-15T06:28:22Z",
+    "two-register-irrational-parikh": "2026-12-15T05:51:50Z"
+  }
+}
