@@ -1,4 +1,5 @@
 [
+  "amenable-infinite-ordered-products",
   "binary-semiautomata-sq-hardness",
   "cmso-fragment-separation-without-dp",
   "continuous-ergodic-decomposition-characterization",
@@ -29,7 +30,6 @@
   "product-natarajan-dimension-exact",
   "random-hall-paige-counting",
   "realizable-cpac-scpac-equivalence",
-  "regret-matching-equilibrium-selection",
   "relatively-smart-zero-slack",
   "self-uniformising-cofinal-selector",
   "singular-self-affine-projected-pressure",

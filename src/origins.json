@@ -469,6 +469,12 @@
       "url": "https://mathoverflow.net/questions/456293"
     }
   ],
+  "regret-matching-equilibrium-selection": [
+    {
+      "label": "ICML 2025 · Ju et al., §3.2, Conjecture 3.1",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/ju25b/ju25b.pdf#page=4"
+    }
+  ],
   "scott-sokal-clique-duality": [
     {
       "label": "Acta Mathematica · Scott–Sokal, §7.1 remarks (1)–(2), pp. 376–377",
