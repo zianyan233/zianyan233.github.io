@@ -589,6 +589,12 @@
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.52/LIPIcs.MFCS.2026.52.html#Thmtheorem17"
     }
   ],
+  "trace-palette-unbounded-lower-bound": [
+    {
+      "label": "COLT 2026 · Moses Charikar, Jon Kleinberg and Chirag Pabbaraju, §5, p. 13, second open problem",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/charikar26b/charikar26b.pdf#page=13"
+    }
+  ],
   "truthful-calibration-threshold": [
     {
       "label": "SODA 2027 (forthcoming)",

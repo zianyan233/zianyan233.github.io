@@ -106,6 +106,7 @@
   "symmetric-nash-tightness": "SODA",
   "three-visits-distinct-deadlines": "ICALP",
   "tournament-inversions-arc-connectivity": "MFCS",
+  "trace-palette-unbounded-lower-bound": "COLT",
   "triangle-local-regularizer": "COLT",
   "triply-exponential-cq-bases": "Journal of the ACM",
   "truthful-calibration-threshold": "SODA",
