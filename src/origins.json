@@ -189,6 +189,12 @@
       "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.40"
     }
   ],
+  "finite-state-strong-dimension-extraction": [
+    {
+      "label": "LICS 2026 · Subin Pulari and Akhil S, §5, p. 78:24, strong-dimension extraction question",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.78/LIPIcs.LICS.2026.78.pdf#page=24"
+    }
+  ],
   "fixed-visits-distinct-deadlines": [
     {
       "label": "ICALP 2026 · Article 122",
