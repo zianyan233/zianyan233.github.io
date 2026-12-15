@@ -131,6 +131,12 @@
       "url": "https://doi.org/10.4230/LIPIcs.LICS.2026.23"
     }
   ],
+  "directed-low-rank-mso": [
+    {
+      "label": "LICS 2026 · Bojańczyk et al., Low Rank MSO, §7, Question 28, p. 22:19",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.22/LIPIcs.LICS.2026.22.pdf#page=19"
+    }
+  ],
   "double-disks-ptas-parameterized-hardness": [
     {
       "label": "Dagstuhl Seminar 25201 · §5.1",
