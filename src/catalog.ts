@@ -1,4 +1,5 @@
 import sources from './origins.json';
+import releaseTimes from './publication-times.json';
 import records from '../.generated/papers.json';
 
 type Status = 'published' | 'preprint' | 'partial' | 'note';
@@ -28,11 +29,17 @@ export interface Paper {
 }
 
 // ISO dates keep their original precision. A month-only date follows its dated entries.
-// Repository creation breaks ties without changing the manuscript's citation date.
+// Verified release timestamps control display order, without changing citation dates.
+// For older entries with no verified release, use their date and repository tie-breaker.
+const publishedAt: Record<string, string | undefined> = releaseTimes;
+function displayOrder(paper: Paper) {
+  return publishedAt[paper.slug] || (paper.repoCreatedAt?.startsWith(paper.date + 'T') ? paper.repoCreatedAt : paper.date);
+}
 const curated: Record<string, Paper['origins']> = sources;
 export const papers = (records as Paper[]).map(paper => ({
   ...paper, origins: curated[paper.slug] ?? paper.origins
 })).sort((a, b) =>
+  displayOrder(b).localeCompare(displayOrder(a)) ||
   b.date.localeCompare(a.date) ||
   (b.repoCreatedAt ?? '').localeCompare(a.repoCreatedAt ?? '') ||
   a.title.localeCompare(b.title, 'en')
