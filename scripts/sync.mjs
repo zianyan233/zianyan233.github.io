@@ -12,6 +12,7 @@ const api = 'https://api.github.com';
 const academicStatuses = new Set(['preprint', 'published']);
 const statuses = new Set([...academicStatuses, 'note', 'partial']);
 const notes = JSON.parse(await readFile(new URL('./source-notes.json', import.meta.url)));
+const catalogHold = new Set(JSON.parse(await readFile(new URL('./catalog-hold.json', import.meta.url))));
 const generated = resolve('.generated');
 const encodedPath = (path) => path.split('/').map(encodeURIComponent).join('/');
 const toText = (value) => typeof value === 'string' ? value.trim() : '';
@@ -248,7 +249,7 @@ try {
   const repositories = [];
   for (let page = 1;; page++) {
     const batch = await github(`/users/${owner}/repos?type=owner&per_page=100&page=${page}`);
-    repositories.push(...batch.filter((repo) => !repo.private && !repo.fork && repo.name !== `${owner}.github.io`));
+    repositories.push(...batch.filter((repo) => !repo.private && !repo.fork && repo.name !== `${owner}.github.io` && !catalogHold.has(repo.name)));
     if (batch.length < 100) break;
   }
   const papers = [];

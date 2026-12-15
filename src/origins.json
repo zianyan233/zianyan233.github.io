@@ -165,6 +165,12 @@
       "url": "https://arxiv.org/abs/2602.12253"
     }
   ],
+  "exact-planar-dag-covers": [
+    {
+      "label": "ESA 2026 · Bhore et al., §7, item 4",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.94/LIPIcs.ESA.2026.94.html#S7"
+    }
+  ],
   "factorial-graphs-without-sparse-signed-tree-models": [
     {
       "label": "ICALP 2026 · Question 6",
