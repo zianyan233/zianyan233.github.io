@@ -275,6 +275,12 @@
       "url": "https://www.ijcai.org/proceedings/2026/0376.pdf"
     }
   ],
+  "m-bounded-language-identification": [
+    {
+      "label": "COLT 2026 · Mehrotra, Velegkas, Yu and Zhou, Appendix D.1, p. 46, before Theorem 37",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/mehrotra26a/mehrotra26a.pdf#page=46"
+    }
+  ],
   "matroid-bamboo-linear-period": [
     {
       "label": "ICALP 2026 · Open Problem 1",

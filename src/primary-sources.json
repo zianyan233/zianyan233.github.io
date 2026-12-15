@@ -54,6 +54,7 @@
   "integrability-pomdp-payoff-sets": "LICS",
   "interval-dicoloring-hardness": "ICALP",
   "linear-payment-ratio-contracts": "IJCAI",
+  "m-bounded-language-identification": "COLT",
   "matroid-bamboo-linear-period": "ICALP",
   "mim-width-add-one": "ICALP",
   "mmisr-logarithmic-treewidth": "ICALP",
