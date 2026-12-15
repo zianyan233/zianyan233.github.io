@@ -103,6 +103,12 @@
       "url": "https://doi.org/10.4230/DagRep.15.1.105"
     }
   ],
+  "derandomized-monotone-local-search": [
+    {
+      "label": "SODA 2026 · Doron-Arad, Kulik and Shachnai, full version §6, “Monotone Local Search”, p. 31 (PDF p. 33)",
+      "url": "https://arxiv.org/pdf/2412.02217v2#page=33"
+    }
+  ],
   "descending-optimal-prophet": [
     {
       "label": "Dagstuhl Seminar 25471 · §4.1",
