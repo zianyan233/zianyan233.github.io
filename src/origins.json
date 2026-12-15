@@ -517,6 +517,12 @@
       "url": "https://arxiv.org/abs/2507.11681"
     }
   ],
+  "tournament-inversions-arc-connectivity": [
+    {
+      "label": "MFCS 2026 · Hörsch–Picasarri-Arrieta, §3, Question 17",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.52/LIPIcs.MFCS.2026.52.html#Thmtheorem17"
+    }
+  ],
   "truthful-calibration-threshold": [
     {
       "label": "SODA 2027 (forthcoming)",
