@@ -587,6 +587,12 @@
       "url": "https://doi.org/10.1609/aaai.v36i5.20408"
     }
   ],
+  "two-register-irrational-parikh": [
+    {
+      "label": "LICS 2026 · Yoav Danieli, §7, p. 35:24, rationality with two registers",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.35/LIPIcs.LICS.2026.35.pdf#page=24"
+    }
+  ],
   "typed-smti-bottom-exception-hardness": [
     {
       "label": "Dagstuhl Seminar 25342 · §4.6",
