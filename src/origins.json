@@ -45,6 +45,12 @@
       "url": "https://arxiv.org/abs/2609.12792"
     }
   ],
+  "common-entropy-conditional-quantiles": [
+    {
+      "label": "NeurIPS 2020 · Kocaoglu et al., §3, Conjecture 1, p. 6",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf#page=6"
+    }
+  ],
   "commutative-monus-tiling": [
     {
       "label": "Dagstuhl Seminar 25081 · §4.3",
@@ -145,6 +151,12 @@
     {
       "label": "arXiv:2609.18152",
       "url": "https://arxiv.org/abs/2609.18152"
+    }
+  ],
+  "exact-axiomatic-diversity": [
+    {
+      "label": "ICML 2025 · Mironov–Prokhorenkova, §6, p. 8",
+      "url": "https://arxiv.org/pdf/2410.14556#page=8"
     }
   ],
   "exact-myerson-cap-bidding": [
