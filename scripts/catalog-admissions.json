@@ -40,5 +40,26 @@
     "publishedAt": "2026-12-16T02:08:54Z",
     "githubReleaseId": 484156789,
     "tag": "v1.0.1"
+  },
+  {
+    "slug": "subquadratic-directed-mincut-queries",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:13:28Z",
+    "githubReleaseId": 484160664,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "kernelshap-iq-precision-matrix",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:14:23Z",
+    "githubReleaseId": 484161467,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "cmso-fragment-separation-without-dp",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:14:52Z",
+    "githubReleaseId": 484161927,
+    "tag": "v1.0.0"
   }
 ]

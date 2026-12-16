@@ -57,6 +57,12 @@
       "url": "https://arxiv.org/abs/2609.12792"
     }
   ],
+  "cmso-fragment-separation-without-dp": [
+    {
+      "label": "LICS 2026 · Sau et al., §11, item 2 (p. 80:23), functional equivalence without dp",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.80/LIPIcs.LICS.2026.80.pdf#page=23"
+    }
+  ],
   "common-entropy-conditional-quantiles": [
     {
       "label": "NeurIPS 2020 · Kocaoglu et al., §3, Conjecture 1, p. 6",
@@ -285,6 +291,12 @@
     {
       "label": "ICALP 2026 · Question 2",
       "url": "https://doi.org/10.4230/LIPIcs.ICALP.2026.53"
+    }
+  ],
+  "kernelshap-iq-precision-matrix": [
+    {
+      "label": "ICML 2024 · Fumagalli et al., §3.2, p. 6, Conjecture 3.8",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/fumagalli24a/fumagalli24a.pdf#page=6"
     }
   ],
   "linear-payment-ratio-contracts": [
@@ -607,6 +619,12 @@
     {
       "label": "NeurIPS 2026 · §6",
       "url": "https://arxiv.org/abs/2607.01159"
+    }
+  ],
+  "subquadratic-directed-mincut-queries": [
+    {
+      "label": "arXiv:2607.26630v2 · Bals, Tinca and Nazari, §10 (p. 25)",
+      "url": "https://arxiv.org/pdf/2607.26630v2#page=25"
     }
   ],
   "symmetric-nash-tightness": [

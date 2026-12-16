@@ -1,6 +1,5 @@
 [
   "binary-semiautomata-sq-hardness",
-  "cmso-fragment-separation-without-dp",
   "continuous-ergodic-decomposition-characterization",
   "direct-sum-list-pac-exact",
   "directed-landscape-smooth-shift-singularity",
@@ -10,7 +9,6 @@
   "global-sdd-inapproximability",
   "harmonic-games-sublinear-ftrl-plus",
   "identity-testing-functional-comparison",
-  "kernelshap-iq-precision-matrix",
   "mean-selection-4d-three-examples",
   "non-ferromagnetic-clique-maximizing-model",
   "oddomorphism-planarity-hanani-tutte",
@@ -20,6 +18,5 @@
   "realizable-cpac-scpac-equivalence",
   "relatively-smart-zero-slack",
   "sortition-fair-greedy-distortion-separation",
-  "subquadratic-directed-mincut-queries",
   "transductive-online-domain-lower-bound"
 ]
