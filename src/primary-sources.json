@@ -38,6 +38,7 @@
   "exact-axiomatic-diversity": "ICML",
   "exact-myerson-cap-bidding": "ACM EC",
   "exact-planar-dag-covers": "ESA",
+  "extensional-snp-connected-counterexample": "LICS",
   "factorial-graphs-without-sparse-signed-tree-models": "ICALP",
   "finite-state-strong-dimension-extraction": "LICS",
   "fixed-schema-cq-fitting": "Journal of the ACM",

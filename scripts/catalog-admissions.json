@@ -19,5 +19,12 @@
     "publishedAt": "2026-12-16T01:31:08Z",
     "githubReleaseId": 484128453,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "extensional-snp-connected-counterexample",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T01:34:21Z",
+    "githubReleaseId": 484130960,
+    "tag": "v1.0.0"
   }
 ]

@@ -201,6 +201,12 @@
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.94/LIPIcs.ESA.2026.94.html#S7"
     }
   ],
+  "extensional-snp-connected-counterexample": [
+    {
+      "label": "LICS 2026 · Bodirsky and Guzmán-Pro, §8, open problem 5, p. 20:24",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.20/LIPIcs.LICS.2026.20.pdf#page=24"
+    }
+  ],
   "factorial-graphs-without-sparse-signed-tree-models": [
     {
       "label": "ICALP 2026 · Question 6",
