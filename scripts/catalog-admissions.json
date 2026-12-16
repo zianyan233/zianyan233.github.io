@@ -103,5 +103,12 @@
     "publishedAt": "2026-12-16T02:38:16Z",
     "githubReleaseId": 484180082,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "oddomorphism-planarity-hanani-tutte",
+    "status": "preprint",
+    "publishedAt": "2026-12-15T07:30:55Z",
+    "githubReleaseId": 482829158,
+    "tag": "v1.0.0"
   }
 ]

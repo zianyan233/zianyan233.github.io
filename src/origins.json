@@ -487,6 +487,12 @@
       "url": "https://arxiv.org/abs/2609.07285"
     }
   ],
+  "oddomorphism-planarity-hanani-tutte": [
+    {
+      "label": "LICS 2026 · Neuen and Seppelt, §7, p. 75:24, request for a graph-theoretic proof of Lemma 2.7(a)",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.75/LIPIcs.LICS.2026.75.pdf#page=24"
+    }
+  ],
   "one-sided-folner-product-sets": [
     {
       "url": "https://par.nsf.gov/servlets/purl/10501685#page=44",
