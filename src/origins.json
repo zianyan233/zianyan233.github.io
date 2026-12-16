@@ -131,6 +131,12 @@
       "url": "https://doi.org/10.4230/LIPIcs.LICS.2026.23"
     }
   ],
+  "dimension-free-grid-sampling": [
+    {
+      "label": "Inventiones mathematicae · Becker, Klein, Slote, Volberg and Zhang, §2 Question 1, printed p. 475 (PDF p. 7)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00222-024-01306-9.pdf#page=7"
+    }
+  ],
   "directed-low-rank-mso": [
     {
       "label": "LICS 2026 · Bojańczyk et al., Low Rank MSO, §7, Question 28, p. 22:19",

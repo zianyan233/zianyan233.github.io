@@ -12,5 +12,12 @@
     "publishedAt": "2026-12-15T11:47:14Z",
     "githubReleaseId": 483138878,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dimension-free-grid-sampling",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T01:31:08Z",
+    "githubReleaseId": 484128453,
+    "tag": "v1.0.0"
   }
 ]
