@@ -213,6 +213,12 @@
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.94/LIPIcs.ESA.2026.94.html#S7"
     }
   ],
+  "exponential-sums-online-learning": [
+    {
+      "label": "COLT 2026 · Xie, §5, exponential sums (PDF p. 13)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=13"
+    }
+  ],
   "extensional-snp-connected-counterexample": [
     {
       "label": "LICS 2026 · Bodirsky and Guzmán-Pro, §8, open problem 5, p. 20:24",

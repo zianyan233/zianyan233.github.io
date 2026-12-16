@@ -124,5 +124,12 @@
     "publishedAt": "2026-12-16T09:01:27Z",
     "githubReleaseId": 484509187,
     "tag": "v2.0.0"
+  },
+  {
+    "slug": "exponential-sums-online-learning",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T08:25:48Z",
+    "githubReleaseId": 484469259,
+    "tag": "v1.0.0"
   }
 ]
