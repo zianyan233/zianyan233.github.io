@@ -117,5 +117,12 @@
     "publishedAt": "2026-12-16T08:07:25Z",
     "githubReleaseId": 484449990,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "transductive-online-domain-lower-bound",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T09:01:27Z",
+    "githubReleaseId": 484509187,
+    "tag": "v2.0.0"
   }
 ]

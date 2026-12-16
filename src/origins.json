@@ -703,6 +703,12 @@
       "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/charikar26b/charikar26b.pdf#page=13"
     }
   ],
+  "transductive-online-domain-lower-bound": [
+    {
+      "label": "NeurIPS 2025 · Chase, Hanneke, Moran and Shafer, §3 item 2, p. 10",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10"
+    }
+  ],
   "truthful-calibration-threshold": [
     {
       "label": "SODA 2027 (forthcoming)",

@@ -9,6 +9,5 @@
   "oligomorphic-infinite-descent",
   "polynomial-regret-envy-free-bandits",
   "product-natarajan-dimension-exact",
-  "realizable-cpac-scpac-equivalence",
-  "transductive-online-domain-lower-bound"
+  "realizable-cpac-scpac-equivalence"
 ]
