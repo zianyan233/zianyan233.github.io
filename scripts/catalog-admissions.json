@@ -61,5 +61,47 @@
     "publishedAt": "2026-12-16T02:14:52Z",
     "githubReleaseId": 484161927,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "binary-semiautomata-sq-hardness",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:36:03Z",
+    "githubReleaseId": 484178452,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "global-sdd-inapproximability",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:37:25Z",
+    "githubReleaseId": 484179496,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "fixed-reference-tds-pq-equivalence",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:38:05Z",
+    "githubReleaseId": 484179956,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "non-ferromagnetic-clique-maximizing-model",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:38:09Z",
+    "githubReleaseId": 484180000,
+    "tag": "v0.1.0"
+  },
+  {
+    "slug": "sortition-fair-greedy-distortion-separation",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:38:13Z",
+    "githubReleaseId": 484180055,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "relatively-smart-zero-slack",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:38:16Z",
+    "githubReleaseId": 484180082,
+    "tag": "v1.0.0"
   }
 ]

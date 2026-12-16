@@ -41,6 +41,12 @@
       "url": "https://mathoverflow.net/questions/157725"
     }
   ],
+  "binary-semiautomata-sq-hardness": [
+    {
+      "label": "COLT 2026 · George Giapitzakis, Kimon Fountoulakis, Eshaan Nichani and Jason D. Lee, §7, p. 12, minimal alphabet size",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/giapitzakis26a/giapitzakis26a.pdf#page=12"
+    }
+  ],
   "chores-efx-3agent": [
     {
       "label": "SAGT 2023 / Theoretical Computer Science 2025",
@@ -225,6 +231,12 @@
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.78/LIPIcs.LICS.2026.78.pdf#page=24"
     }
   ],
+  "fixed-reference-tds-pq-equivalence": [
+    {
+      "label": "COLT 2026 · Klivans et al., Discussion, fixed-reference PQ/TDS, p. 4034 (PDF p. 13)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/patel26a/patel26a.pdf#page=13"
+    }
+  ],
   "fixed-visits-distinct-deadlines": [
     {
       "label": "ICALP 2026 · Article 122",
@@ -239,6 +251,12 @@
     {
       "label": "ICML 2025 · Gao et al., Appendix E, p. 21 (PMLR p. 18383), conjecture preceding Theorem E.1",
       "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/gao25e/gao25e.pdf#page=21"
+    }
+  ],
+  "global-sdd-inapproximability": [
+    {
+      "label": "COLT 2026 · Ye, Amin and Özdağlar, §7, global SDD approximation, p. 6935 (PDF p. 12)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/ye26a/ye26a.pdf#page=12"
     }
   ],
   "graph-sandwich-csp-undecidable": [
@@ -447,6 +465,12 @@
       "url": "https://publications.mfo.de/handle/mfo/4435"
     }
   ],
+  "non-ferromagnetic-clique-maximizing-model": [
+    {
+      "label": "Inventiones mathematicae 2020 · Sah–Sawhney–Stoner–Zhao, §1.4, converse after Theorem 1.14",
+      "url": "https://arxiv.org/pdf/1809.09462v3#page=6"
+    }
+  ],
   "nonspecial-product-decidable-equivalence": [
     {
       "label": "LICS 2026 · Lorenzo Clemente, §6, first non-special product challenge",
@@ -559,6 +583,12 @@
       "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/ju25b/ju25b.pdf#page=4"
     }
   ],
+  "relatively-smart-zero-slack": [
+    {
+      "label": "COLT 2026 · Dughmi–Pour, §2, Definition 2.5, footnote 4 (PDF p. 6)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/dughmi26a/dughmi26a.pdf#page=6"
+    }
+  ],
   "scott-sokal-clique-duality": [
     {
       "label": "Acta Mathematica · Scott–Sokal, §7.1 remarks (1)–(2), pp. 376–377",
@@ -613,6 +643,12 @@
     {
       "label": "NeurIPS 2024 · Raman–Subedi–Tewari, §2.1, pp. 3–4",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7ddf0b49a46f57b8d7835e942c45f7fe-Paper-Conference.pdf#page=3"
+    }
+  ],
+  "sortition-fair-greedy-distortion-separation": [
+    {
+      "label": "ICML 2024 · Ioannis Caragiannis, Evi Micha and Jannik Peters, §8, p. 9, ex-ante comparison",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/caragiannis24a/caragiannis24a.pdf#page=9"
     }
   ],
   "sublinear-buffers-temporal-ef1": [

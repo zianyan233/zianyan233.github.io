@@ -1,22 +1,16 @@
 [
-  "binary-semiautomata-sq-hardness",
   "continuous-ergodic-decomposition-characterization",
   "direct-sum-list-pac-exact",
   "directed-landscape-smooth-shift-singularity",
   "even-paz-rat-degree-counterexample",
   "exponential-sums-online-learning",
-  "fixed-reference-tds-pq-equivalence",
-  "global-sdd-inapproximability",
   "harmonic-games-sublinear-ftrl-plus",
   "identity-testing-functional-comparison",
   "mean-selection-4d-three-examples",
-  "non-ferromagnetic-clique-maximizing-model",
   "oddomorphism-planarity-hanani-tutte",
   "oligomorphic-infinite-descent",
   "polynomial-regret-envy-free-bandits",
   "product-natarajan-dimension-exact",
   "realizable-cpac-scpac-equivalence",
-  "relatively-smart-zero-slack",
-  "sortition-fair-greedy-distortion-separation",
   "transductive-online-domain-lower-bound"
 ]
