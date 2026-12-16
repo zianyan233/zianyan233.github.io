@@ -26,5 +26,12 @@
     "publishedAt": "2026-12-16T01:34:21Z",
     "githubReleaseId": 484130960,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "random-hall-paige-counting",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:03:57Z",
+    "githubReleaseId": 484153052,
+    "tag": "v1.0.0"
   }
 ]
