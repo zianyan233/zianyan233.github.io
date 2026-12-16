@@ -281,6 +281,12 @@
       "url": "https://doi.org/10.4230/LIPIcs.ISAAC.2024.47"
     }
   ],
+  "harmonic-games-sublinear-ftrl-plus": [
+    {
+      "label": "NeurIPS 2024 · Legacci, Mertikopoulos, Papadimitriou, Piliouras and Pradelski, §5, p. 10, linear-rate conjecture",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/df5a8051be8bf4eaaabceb67c6d48332-Paper-Conference.pdf#page=10"
+    }
+  ],
   "hedonic-pareto-large-ties": [
     {
       "label": "IJCAI 2026 · §4",
