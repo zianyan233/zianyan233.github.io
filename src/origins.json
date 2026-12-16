@@ -699,6 +699,12 @@
       "url": "https://proceedings.mlr.press/v336/charikar26a.html"
     }
   ],
+  "vc-good-pairs-trace-partition": [
+    {
+      "label": "LICS 2026 · Medrano Martín del Campo, §10, Question 5 (p. 72:16)",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.72/LIPIcs.LICS.2026.72.pdf#page=16"
+    }
+  ],
   "vertex-cover-counting-barriers": [
     {
       "label": "Dagstuhl Seminar 25041 · §4.4",

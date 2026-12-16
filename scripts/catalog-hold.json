@@ -21,6 +21,5 @@
   "relatively-smart-zero-slack",
   "sortition-fair-greedy-distortion-separation",
   "subquadratic-directed-mincut-queries",
-  "transductive-online-domain-lower-bound",
-  "vc-good-pairs-trace-partition"
+  "transductive-online-domain-lower-bound"
 ]

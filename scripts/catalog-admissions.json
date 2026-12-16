@@ -33,5 +33,12 @@
     "publishedAt": "2026-12-16T02:03:57Z",
     "githubReleaseId": 484153052,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "vc-good-pairs-trace-partition",
+    "status": "preprint",
+    "publishedAt": "2026-12-16T02:08:54Z",
+    "githubReleaseId": 484156789,
+    "tag": "v1.0.1"
   }
 ]
