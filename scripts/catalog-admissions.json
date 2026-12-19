@@ -131,5 +131,12 @@
     "publishedAt": "2026-12-16T08:25:48Z",
     "githubReleaseId": 484469259,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "oligomorphic-infinite-descent",
+    "status": "preprint",
+    "publishedAt": "2026-12-19T04:49:17Z",
+    "githubReleaseId": 488785553,
+    "tag": "v1.0.1"
   }
 ]
