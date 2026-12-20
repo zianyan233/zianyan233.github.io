@@ -138,5 +138,12 @@
     "publishedAt": "2026-12-19T04:49:17Z",
     "githubReleaseId": 488785553,
     "tag": "v1.0.1"
+  },
+  {
+    "slug": "acta-a5-heisenberg-word-balls",
+    "status": "preprint",
+    "publishedAt": "2026-12-20T09:05:42Z",
+    "githubReleaseId": 489858898,
+    "tag": "v1.0.0"
   }
 ]
