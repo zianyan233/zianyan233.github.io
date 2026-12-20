@@ -1,0 +1,19 @@
+# Anti-Anthropic/Claude crawler policy (strict mode)
+# Based on losdwind/no-claude-crawlers & the-shop/mitnc
+User-agent: *
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
