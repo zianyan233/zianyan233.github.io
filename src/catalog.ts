@@ -1,5 +1,7 @@
 import sources from './origins.json';
-import releaseTimes from './publication-times.json';
+import legacyReleaseTimes from './publication-times.json';
+import admissions from '../scripts/catalog-admissions.json';
+import { resolvePublicationTimes } from '../scripts/publication-order.mjs';
 import records from '../.generated/papers.json';
 
 type Status = 'published' | 'preprint' | 'partial' | 'note';
@@ -31,7 +33,7 @@ export interface Paper {
 // ISO dates keep their original precision. A month-only date follows its dated entries.
 // Verified release timestamps control display order, without changing citation dates.
 // For older entries with no verified release, use their date and repository tie-breaker.
-const publishedAt: Record<string, string | undefined> = releaseTimes;
+const publishedAt: Record<string, string | undefined> = resolvePublicationTimes(legacyReleaseTimes, admissions);
 function displayOrder(paper: Paper) {
   return publishedAt[paper.slug] || (paper.repoCreatedAt?.startsWith(paper.date + 'T') ? paper.repoCreatedAt : paper.date);
 }

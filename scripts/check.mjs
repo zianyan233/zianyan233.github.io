@@ -1,3 +1,4 @@
+import { resolvePublicationTimes } from './publication-order.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { readFile, stat, readdir } from 'node:fs/promises';
@@ -53,7 +54,10 @@ const links = [...homepage.matchAll(/<h3>\s*<a href="([^"]+)"/g)].map(match => m
 const byPath = new Map(papers.map(paper => [`/papers/${paper.slug}/`, paper]));
 assert.equal(links.length, papers.length, 'Homepage must list all research');
 assert.deepEqual(new Set(links), new Set(byPath.keys()), 'Missing or duplicate homepage record');
-const publications = JSON.parse(await readFile('src/publication-times.json', 'utf8'));
+const publications = resolvePublicationTimes(
+  JSON.parse(await readFile('src/publication-times.json', 'utf8')),
+  JSON.parse(await readFile('scripts/catalog-admissions.json', 'utf8')),
+);
 for (const [slug, timestamp] of Object.entries(publications)) {
   assert(byPath.has(`/papers/${slug}/`), `Unknown publication timestamp slug: ${slug}`);
   assert(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(timestamp) &&

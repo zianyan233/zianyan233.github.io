@@ -22,6 +22,10 @@ The sync skips forks and private repositories. It reads `CITATION.cff`, `.zenodo
 
 For conventional repositories, `paper/main.tex` and `paper/main.pdf` can be discovered automatically. An optional `paper.json` or `academic-paper.json` can supply `title`, `authors` (each with `name` or CFF-style name fields), `date` (ISO format), `status` (`preprint`, `published`, `note`, or `partial`), `venue`, `abstract` (complete author-written text), `tex`, `pdf`, `doi`, `zenodoDoi`, `license`, `version`, `aiDisclosure`, and `verification`. Manuscript pages receive Google Scholar citation tags when the title, author, date, complete abstract, and an eligible searchable PDF are present. Status and verification annotations describe evidence in the source repositories. Reviewed AI and verification summaries are pinned to the source commit, so a changed manuscript uses its current source disclosure and artifacts.
 
+### Admit a new release
+
+After publishing the GitHub release, add one entry to `scripts/catalog-admissions.json` with the slug, status, exact GitHub `published_at`, release ID and tag. Do not add a second entry to `src/publication-times.json`: that file preserves legacy timestamps. The site and validation share the admission timestamp for sorting, and CI still verifies the exact public release with GitHub before deploying. A conflict with any existing legacy timestamp fails the build. Use `snapshot --admit` with the deployed admission file when advancing the baseline.
+
 ## Production domain
 
 In the repository’s Pages settings, select **GitHub Actions** as the source and set the custom domain to `wangyuanhongde.com`. Then point the DNS-only apex A records to GitHub Pages and the DNS-only `www` CNAME to `zianyan233.github.io`. Enable **Enforce HTTPS** once GitHub issues the certificate. The domain verification TXT record, when configured, is maintained separately from these traffic records.

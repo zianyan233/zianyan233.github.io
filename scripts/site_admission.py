@@ -224,6 +224,16 @@ def timestamps(raw, what):
     return {slug(k, what): utc(v, f"{what}/{k}") for k, v in raw.items()}
 
 
+def effective_publication_times(legacy_path, admitted, what):
+    out = timestamps(json_file(legacy_path), what)
+    for name, item in admitted.items():
+        stamp = utc(item.get("publishedAt"), f"{name} admission publishedAt")
+        require(name not in out or out[name] == stamp,
+                f"{name}: legacy and admission release timestamps conflict")
+        out[name] = stamp
+    return out
+
+
 def page_file(path, kind):
     return Pages(Path(path).read_text(encoding="utf-8"), kind)
 
@@ -245,7 +255,8 @@ def snapshot(args):
     home, research = observed(args.home, args.research)
     h = home.by_slug()
     require(h, "refuse to snapshot an empty deployment")
-    release = timestamps(json_file(args.publication_times), "baseline release timestamps")
+    admitted = pairs(json_file(args.admit), "snapshot admissions") if args.admit else {}
+    release = effective_publication_times(args.publication_times, admitted, "baseline release timestamps")
     require(release.keys() <= h.keys(),
             "prior publication-times names a record not visible in deployed pages")
     require(COMMIT.fullmatch(args.deployed_commit), "expected full verified site commit")
@@ -322,7 +333,7 @@ def check_release(name, claim, candidate, stamp, offline):
     repo = name.partition("/")[0]
     require(candidate.get("repo") == repo, f"{name}: scan repo disagrees with slug")
     claim_time = utc(claim["publishedAt"], f"{name} admission publishedAt")
-    require(claim_time == stamp, f"{name}: publication-times does not match admission timestamp")
+    require(claim_time == stamp, f"{name}: effective timestamp does not match admission timestamp")
     evidence = get_release(repo, rid, offline)
     api = f"https://api.github.com/repos/{OWNER}/{repo}/releases/{rid}"
     web = f"https://github.com/{OWNER}/{repo}/releases/tag/{tag}"
@@ -332,7 +343,7 @@ def check_release(name, claim, candidate, stamp, offline):
     require(evidence.get("draft") is False and evidence.get("prerelease") is False,
             f"{name}: verified release must be a public, non-prerelease record")
     require(utc(evidence.get("published_at"), f"{name} GitHub published_at") == stamp,
-            f"{name}: verified GitHub published_at differs from publication-times")
+            f"{name}: verified GitHub published_at differs from effective release timestamp")
 
 
 SORT = r"""
@@ -403,7 +414,7 @@ def run(args):
     base, old, before_times = read_baseline(args.baseline, args.baseline_sha256)
     admitted = pairs(json_file(args.admit), "explicit admissions")
     candidate = pairs(json_file(args.catalog), "candidate built catalog")
-    current = timestamps(json_file(args.publication_times), "candidate publication timestamps")
+    current = effective_publication_times(args.publication_times, admitted, "legacy publication timestamps")
     require(current.keys() <= candidate.keys(), "timestamp provided for a record absent from candidate")
     reused = admitted.keys() & old.keys()
     require(not reused, f"already deployed slugs cannot be evidence for admissions: {sorted(reused)}")
@@ -466,6 +477,7 @@ def main():
     make.add_argument("--home", required=True)
     make.add_argument("--research", required=True)
     make.add_argument("--publication-times", required=True)
+    make.add_argument("--admit", help="optional admissions used by this deployed snapshot")
     make.add_argument("--captured-at", required=True)
     make.add_argument("--deployed-commit", required=True)
     make.add_argument("--workflow-run", required=True, type=int)
