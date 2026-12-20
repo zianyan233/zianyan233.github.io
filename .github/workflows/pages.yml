@@ -49,10 +49,22 @@ jobs:
           --admit scripts/catalog-admissions.json
       - name: Validate pages, citations, PDFs, and links
         run: npm run check -- --external
+      - name: Verify public crawler policy and hidden output
+        shell: bash
+        run: |
+          cmp public/robots.txt dist/robots.txt
+          cmp public/.well-known/tdmrep.json dist/.well-known/tdmrep.json
+          hidden="$(find dist -name '.*' -print)"
+          if [[ "$hidden" != "dist/.well-known" ]] || [[ -L dist/.well-known || -L dist/.well-known/tdmrep.json ]] ||
+             [[ "$(find dist/.well-known -mindepth 1 -print)" != "dist/.well-known/tdmrep.json" ]]; then
+            echo "::error::Unexpected hidden output in the Pages artifact"
+            exit 1
+          fi
       - name: Package static Pages site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
+          include-hidden-files: true
 
   deploy:
     needs: build
