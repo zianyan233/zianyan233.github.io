@@ -1,3 +1,4 @@
+import { groupProblemSources } from './problem-sources.mjs';
 import { resolvePublicationTimes } from './publication-order.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -152,6 +153,36 @@ if (process.argv.includes('--external')) {
 
 const tally = homepage.match(/<section class="tally"[^>]*>(.*?)<\/section>/s)?.[0];
 assert(tally && archive.includes(tally), 'Missing or mismatched source totals');
-const counts = [...tally.matchAll(/<dd\b[^>]*>(\d+)<\/dd>/g)].map(m => Number(m[1]));
+const explicit = JSON.parse(await readFile('src/primary-sources.json', 'utf8'));
+const renderedGroups = [...tally.matchAll(/<h4\b[^>]*>([^<]+)<\/h4>\s*<dl\b[^>]*>(.*?)<\/dl>/gs)].map(([, title, body]) => ({
+  title: decodeHTML(title),
+  items: [...body.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>\s*<dd\b[^>]*>(\d+)<\/dd>/g)]
+    .map(([, label, count]) => [decodeHTML(label), Number(count)]),
+}));
+assert.deepEqual(renderedGroups, groupProblemSources(
+  papers.map(paper => ({ ...paper, origins: origins[paper.slug] ?? paper.origins })), explicit
+).filter(({ items }) => items.length), 'Source totals must use the expected categories and counts');
+
+const fixture = [
+  { slug: 'explicit-alias' },
+  { slug: 'explicit-title' },
+  { slug: 'explicit-conference' },
+  { slug: 'fallback-alias', origins: [{ label: 'JAMS (2024), Question 8.6' }] },
+  { slug: 'fallback-title', origins: [{ label: 'Inventiones mathematicae (2026), Question 8.2' }] },
+  { slug: 'acta-a5-heisenberg-word-balls' },
+];
+assert.deepEqual(groupProblemSources(fixture, {
+  'explicit-alias': 'jAmS',
+  'explicit-title': 'Inventiones Mathematicae',
+  'explicit-conference': 'mfcs',
+  'acta-a5-heisenberg-word-balls': explicit['acta-a5-heisenberg-word-balls'],
+}), [
+  { title: 'Conferences', items: [['MFCS', 1]] },
+  { title: 'Journals', items: [
+    ['Inventiones mathematicae', 2], ['Journal of the American Mathematical Society', 2], ['Acta Mathematica', 1],
+  ] },
+  { title: 'Other sources', items: [] },
+], 'Original-source aliases, case variants, and category regressions');
+const counts = renderedGroups.flatMap(({ items }) => items.map(([,count]) => count));
 assert.equal(counts.reduce((a,b) => a+b,0), papers.length);
 console.log(`Verified ${papers.length} works across ${counts.length} primary sources.`);

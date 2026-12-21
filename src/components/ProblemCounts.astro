@@ -1,31 +1,9 @@
 ---
-import { papers, type Paper } from '../catalog';
+import { papers } from '../catalog';
+import { groupProblemSources } from '../../scripts/problem-sources.mjs';
 import mapping from '../primary-sources.json';
 
-const primary: Record<string,string> = mapping;
-const conferences = ['ICALP','IJCAI','NeurIPS','ICML','LICS','SODA','STOC','AAAI','COLT','FOCS','ICLR','ISAAC','ACM EC','ESA','SAGT','PODS','ITCS','STACS','AISTATS','UAI','CVPR','ICCV','ECCV','ACL','KDD','SIGMOD','VLDB','WWW','WINE'];
-const journals = ['Journal of the ACM','Acta Mathematica','Annals of Mathematics','Discrete & Computational Geometry','Inventiones mathematicae','Journal of the American Mathematical Society','SIAM Journal on Computing','Journal of Combinatorial Theory, Series B','Theoretical Computer Science','Revista de la Unión Matemática Argentina','Electronic Journal of Combinatorics'];
-const aliases = new Map([['JACM','Journal of the ACM'],['SICOMP','SIAM Journal on Computing'],['JAMS','Journal of the American Mathematical Society'],['Dagstuhl','Dagstuhl Seminars'],['Erdős Problem','Erdős Problems']]);
-function source(paper: Paper) {
-  if (primary[paper.slug]) return primary[paper.slug];
-  for (const {label} of paper.origins ?? []) {
-    const name = [...journals,...conferences,...aliases.keys(),'MathOverflow','OEIS','arXiv'].find(s =>
-      new RegExp('(?:^|[^a-zA-Z])'+s+'(?:$|[^a-zA-Z])','i').test(label));
-    if (name) return aliases.get(name) ?? name;
-  }
-  return paper.origins?.[0]?.label || 'Unspecified';
-}
-const counts = new Map<string,number>();
-for (const paper of papers) {
-  const venue = source(paper);
-  counts.set(venue,(counts.get(venue) ?? 0)+1);
-}
-const rows = [...counts].sort(([a,x],[b,y])=>y-x || a.localeCompare(b,'en'));
-const groups = [
-  {title:'Conferences', items:rows.filter(([v])=>conferences.includes(v))},
-  {title:'Journals', items:rows.filter(([v])=>journals.includes(v))},
-  {title:'Other sources', items:rows.filter(([v])=>!journals.includes(v) && !conferences.includes(v))}
-];
+const groups = groupProblemSources(papers, mapping);
 ---
 <section class="tally" id="problem-sources" aria-labelledby="tally-title">
   <h3 id="tally-title">Works by primary source <span>{papers.length}</span></h3>
