@@ -18,6 +18,8 @@ const displayTitle = section === 'home' ? title : `${title} | ${author}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#262624" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content={new URL('/robots.txt', Astro.site).toString()} />
     <title>{displayTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
