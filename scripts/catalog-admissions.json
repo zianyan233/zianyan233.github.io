@@ -152,5 +152,12 @@
     "publishedAt": "2026-12-23T06:11:55Z",
     "githubReleaseId": 494099314,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "hare-vavra-padic-decimation",
+    "status": "preprint",
+    "publishedAt": "2026-12-23T07:57:48Z",
+    "githubReleaseId": 494212331,
+    "tag": "v1.0.0"
   }
 ]

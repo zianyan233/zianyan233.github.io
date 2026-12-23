@@ -293,6 +293,16 @@
       "url": "https://doi.org/10.4230/LIPIcs.ISAAC.2024.47"
     }
   ],
+  "hare-vavra-padic-decimation": [
+    {
+      "label": "Journal of Fractal Geometry 2024 · Hare and Vávra, §8, pp. 284–285",
+      "url": "https://ems.press/content/serial-article-files/48830?nt=1"
+    },
+    {
+      "label": "DOI: 10.4171/JFG/154",
+      "url": "https://doi.org/10.4171/JFG/154"
+    }
+  ],
   "harmonic-games-sublinear-ftrl-plus": [
     {
       "label": "NeurIPS 2024 · Legacci, Mertikopoulos, Papadimitriou, Piliouras and Pradelski, §5, p. 10, linear-rate conjecture",
