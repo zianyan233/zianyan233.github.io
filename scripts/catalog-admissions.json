@@ -145,5 +145,12 @@
     "publishedAt": "2026-12-20T09:05:42Z",
     "githubReleaseId": 489858898,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "cui-ma-padic-cantor-waring",
+    "status": "preprint",
+    "publishedAt": "2026-12-23T06:11:55Z",
+    "githubReleaseId": 494099314,
+    "tag": "v1.0.0"
   }
 ]
