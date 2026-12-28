@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { readPinnedBlob, verifyLfsPDF, admittedCatalog } from './pinned-blob.mjs';
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile, readFile, rename, rm, mkdtemp } from 'node:fs/promises';
 import { resolve, dirname, basename, join } from 'node:path';
@@ -13,6 +13,9 @@ const academicStatuses = new Set(['preprint', 'published']);
 const statuses = new Set([...academicStatuses, 'note', 'partial']);
 const notes = JSON.parse(await readFile(new URL('./source-notes.json', import.meta.url)));
 const catalogHold = new Set(JSON.parse(await readFile(new URL('./catalog-hold.json', import.meta.url))));
+const reference = JSON.parse(await readFile(new URL('./deployed-catalog-reference.json', import.meta.url)));
+const admissions = JSON.parse(await readFile(new URL('./catalog-admissions.json', import.meta.url)));
+const allowedCatalog = admittedCatalog(reference, admissions, catalogHold);
 const generated = resolve('.generated');
 const encodedPath = (path) => path.split('/').map(encodeURIComponent).join('/');
 const toText = (value) => typeof value === 'string' ? value.trim() : '';
@@ -99,12 +102,16 @@ async function inspect(repo, staging) {
   const find = (...names) => names.find((name) => files.has(name));
   const raw = (path) => `https://raw.githubusercontent.com/${repo.full_name}/${commit}/${encodedPath(path)}`;
   const blob = (path) => `${repo.html_url}/blob/${commit}/${encodedPath(path)}`;
+  async function pinned(path) {
+    return readPinnedBlob({
+      label: `${repo.name}/${path}`, expected: files.get(path),
+      readRaw: () => request(raw(path)),
+      readBlob: sha => github(`/repos/${repo.full_name}/git/blobs/${sha}`),
+    });
+  }
   async function read(path) {
     if (!path || !files.has(path)) return '';
-    const body = await request(raw(path));
-    const sha = createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
-    if (sha !== files.get(path).sha) throw new Error(`GitHub blob checksum changed: ${repo.name}/${path}`);
-    return body.toString();
+    return (await pinned(path)).toString();
   }
 
   const cffPath = find('CITATION.cff', 'citation.cff');
@@ -197,9 +204,10 @@ async function inspect(repo, staging) {
     if (files.get(pdfPath).size > 20_000_000) {
       links.unshift({ label: 'Source PDF', url: raw(pdfPath) });
     } else {
-      let data = await request(raw(pdfPath));
+      let data = await pinned(pdfPath);
       if (data.subarray(0, 40).toString().startsWith('version https://git-lfs.github.com/')) {
-        data = await request(`https://media.githubusercontent.com/media/${repo.full_name}/${commit}/${encodedPath(pdfPath)}`);
+        const pointer = data;
+        data = verifyLfsPDF(pointer, await request(`https://media.githubusercontent.com/media/${repo.full_name}/${commit}/${encodedPath(pdfPath)}`), `${repo.name}/${pdfPath}`);
       }
       if (data.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Unreadable PDF: ${repo.name}/${pdfPath}`);
       const output = join(staging, repo.name, 'paper.pdf');
@@ -249,7 +257,7 @@ try {
   const repositories = [];
   for (let page = 1;; page++) {
     const batch = await github(`/users/${owner}/repos?type=owner&per_page=100&page=${page}`);
-    repositories.push(...batch.filter((repo) => !repo.private && !repo.fork && repo.name !== `${owner}.github.io` && !catalogHold.has(repo.name)));
+    repositories.push(...batch.filter((repo) => !repo.private && !repo.fork && repo.name !== `${owner}.github.io` && !catalogHold.has(repo.name) && allowedCatalog.repos.has(repo.name)));
     if (batch.length < 100) break;
   }
   const papers = [];
@@ -257,9 +265,12 @@ try {
     const results = await Promise.allSettled(repositories.slice(i, i + 5).map((repo) => inspect(repo, staging)));
     const errors = results.filter((result) => result.status === 'rejected');
     if (errors.length) throw new AggregateError(errors.map((error) => error.reason), 'Repository sync failed');
-    papers.push(...results.flatMap((result) => result.value));
+    papers.push(...results.flatMap((result) => result.value).filter((paper) => allowedCatalog.names.has(paper.slug)));
   }
   if (!papers.length) throw new Error('The catalog is empty');
+  const observed = new Set(papers.map(paper => paper.slug));
+  const missing = [...allowedCatalog.names].filter(name => !observed.has(name));
+  if (missing.length) throw new Error(`Admitted catalog entries missing: ${missing.join(', ')}`);
   if (new Set(papers.map((paper) => paper.slug)).size !== papers.length) throw new Error('Duplicate paper paths');
 
   // A failed remote read leaves the previously generated catalog available.

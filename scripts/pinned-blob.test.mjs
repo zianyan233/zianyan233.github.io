@@ -1,0 +1,12 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { gitBlobSHA, readPinnedBlob, verifyLfsPDF, admittedCatalog } from './pinned-blob.mjs';
+const bytes = Buffer.from('%PDF-1.7\nexample\n');
+const expected = {sha:gitBlobSHA(bytes), size:bytes.length};
+const blob = {sha:expected.sha,encoding:'base64',content:bytes.toString('base64')};
+test('valid raw exact object needs no second request',async()=>assert.deepEqual(await readPinnedBlob({label:'test',expected,readRaw:async()=>bytes,readBlob:async()=>assert.fail('unneeded')}),bytes));
+for (const [name,raw] of [['raw substitution',async()=>Buffer.from('bad')],['raw 503',async()=>{throw new Error('503')} ]]) test(name+' retrieves exact immutable object',async()=>assert.deepEqual(await readPinnedBlob({label:name,expected,readRaw:raw,readBlob:async()=>blob}),bytes));
+test('incorrect fallback content fails closed',async()=>assert.rejects(readPinnedBlob({label:'test',expected,readRaw:async()=>Buffer.from('bad'),readBlob:async()=>({...blob,content:Buffer.from('bad').toString('base64')})}),/checksum/));
+test('LFS content checked by exact digest and size',()=>{const ptr=Buffer.from(`version https://git-lfs.github.com/spec/v1\noid sha256:${createHash('sha256').update(bytes).digest('hex')}\nsize ${bytes.length}\n`);assert.deepEqual(verifyLfsPDF(ptr,bytes,'test'),bytes);assert.throws(()=>verifyLfsPDF(ptr,Buffer.from('bad'),'test'),/checksum/)});
+test('admissions select deployed and explicitly admitted records only',()=>{const out=admittedCatalog({entries:[{slug:'notes/p1'},{slug:'prior'}]},[{slug:'new'}],new Set(['other']));assert.deepEqual([...out.repos],['notes','prior','new']);assert.deepEqual([...out.names],['notes/p1','prior','new']);assert.throws(()=>admittedCatalog({entries:[{slug:'prior'}]},[{slug:'prior'}],new Set()),/duplicate/);assert.throws(()=>admittedCatalog({entries:[{slug:'prior'}]},[],new Set(['prior'])),/held/)});
