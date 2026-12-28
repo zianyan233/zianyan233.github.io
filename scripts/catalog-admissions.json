@@ -166,5 +166,75 @@
     "publishedAt": "2026-12-28T02:00:16Z",
     "githubReleaseId": 500235919,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "graph-sandwich-tractability",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T02:04:25Z",
+    "githubReleaseId": 500239158,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "regret-matching-linear-last-iterate",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T03:21:56Z",
+    "githubReleaseId": 500299634,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "record-surplus-auctions-online-supply-welfare",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T04:00:08Z",
+    "githubReleaseId": 500329115,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "connected-cake-rat-degree-two",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T04:14:18Z",
+    "githubReleaseId": 500340082,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "iid-prophet-quantile-gap-two-windows",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T04:22:23Z",
+    "githubReleaseId": 500346311,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "consent-voting-participation-maximal-rat-degree",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T04:25:54Z",
+    "githubReleaseId": 500348821,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "stable-matching-cycle-rat-bounds",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T04:35:24Z",
+    "githubReleaseId": 500355922,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "poisson-best-or-worst-cutoffs",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:02:36Z",
+    "githubReleaseId": 500376116,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "binary-safe-manipulation-of-envy-cycle-elimination",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:12:55Z",
+    "githubReleaseId": 500383980,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "static-prophet-unequal-budgets",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:13:26Z",
+    "githubReleaseId": 500384398,
+    "tag": "v1.0.0"
   }
 ]
