@@ -292,5 +292,12 @@
     "publishedAt": "2026-12-28T05:37:32Z",
     "githubReleaseId": 500403531,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "robbins-rank-dyadic-decision-series",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:53:44Z",
+    "githubReleaseId": 500416471,
+    "tag": "v1.0.0"
   }
 ]
