@@ -159,5 +159,12 @@
     "publishedAt": "2026-12-23T07:57:48Z",
     "githubReleaseId": 494212331,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "oligomorphic-ascending-chain",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T02:00:16Z",
+    "githubReleaseId": 500235919,
+    "tag": "v1.0.0"
   }
 ]
