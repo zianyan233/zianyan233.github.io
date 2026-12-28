@@ -271,5 +271,26 @@
     "publishedAt": "2026-12-28T05:23:35Z",
     "githubReleaseId": 500392481,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "returning-secretary-threshold-convergence",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:25:07Z",
+    "githubReleaseId": 500393675,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "greedy-online-matching-with-sublinear-excess",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:37:01Z",
+    "githubReleaseId": 500403121,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "exact-rat-degrees-condorcet-voting",
+    "status": "preprint",
+    "publishedAt": "2026-12-28T05:37:32Z",
+    "githubReleaseId": 500403531,
+    "tag": "v1.0.0"
   }
 ]
