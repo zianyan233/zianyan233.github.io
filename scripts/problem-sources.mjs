@@ -1,21 +1,34 @@
-const conferences = ['ICALP','IJCAI','NeurIPS','ICML','LICS','SODA','STOC','AAAI','COLT','FOCS','ICLR','ISAAC','ACM EC','ESA','SAGT','PODS','ITCS','STACS','AISTATS','UAI','CVPR','ICCV','ECCV','ACL','KDD','SIGMOD','VLDB','WWW','WINE','MFCS'];
-const journals = ['Journal of the ACM','Acta Mathematica','Annals of Mathematics','Discrete & Computational Geometry','Inventiones mathematicae','Journal of the American Mathematical Society','SIAM Journal on Computing','Journal of Combinatorial Theory, Series B','Theoretical Computer Science','Revista de la Unión Matemática Argentina','Electronic Journal of Combinatorics','Science China Mathematics','Journal of Fractal Geometry'];
-const aliases = [['JACM','Journal of the ACM'],['SICOMP','SIAM Journal on Computing'],['JAMS','Journal of the American Mathematical Society'],['Dagstuhl','Dagstuhl Seminars'],['Erdős Problem','Erdős Problems']];
+const conferences = ['ICALP','IJCAI','NeurIPS','ICML','LICS','SODA','STOC','AAAI','COLT','FOCS','ICLR','ISAAC','ACM EC','ESA','SAGT','PODS','ITCS','STACS','AISTATS','UAI','CVPR','ICCV','ECCV','ACL','KDD','SIGMOD','VLDB','WWW','WINE','MFCS','AAMAS'];
+const journals = ['Journal of the ACM','Acta Mathematica','Annals of Mathematics','Discrete & Computational Geometry','Inventiones mathematicae','Journal of the American Mathematical Society','SIAM Journal on Computing','Journal of Combinatorial Theory, Series B','Theoretical Computer Science','Revista de la Unión Matemática Argentina','Electronic Journal of Combinatorics','Science China Mathematics','Journal of Fractal Geometry','Random Structures & Algorithms','Journal of Applied Probability','Discrete Applied Mathematics','Journal of Combinatorial Optimization'];
+const aliases = [['JACM','Journal of the ACM'],['SICOMP','SIAM Journal on Computing'],['JAMS','Journal of the American Mathematical Society'],['Dagstuhl','Dagstuhl Seminars'],['Erdős Problem','Erdős Problems'],['Random Structures and Algorithms','Random Structures & Algorithms'],['EC','ACM EC']];
 const fold = (value) => value.trim().toLowerCase();
 const known = [...journals, ...conferences, 'Dagstuhl Seminars', 'Erdős Problems', 'MathOverflow', 'OEIS', 'arXiv'];
 const canonical = new Map([...known.map(name => [fold(name), name]), ...aliases.map(([alias, name]) => [fold(alias), name])]);
-const detectable = [...known, ...aliases.map(([alias]) => alias)].map(name =>
+const otherSources = ['Dagstuhl Seminars', 'Erdős Problems', 'MathOverflow', 'OEIS', 'arXiv'];
+const venueNames = [...journals, ...conferences, ...aliases.filter(([alias, name]) =>
+  alias !== 'EC' && !otherSources.includes(name)).map(([alias]) => alias)];
+const detectable = [...venueNames, ...otherSources, ...aliases.filter(([, name]) =>
+  otherSources.includes(name)).map(([alias]) => alias)].map(name =>
   [new RegExp('(?:^|[^a-zA-Z])' + RegExp.escape(name) + '(?:$|[^a-zA-Z])', 'i'), canonical.get(fold(name))]
 );
+const detect = (label) => {
+  // Bare EC is ambiguous; a year-qualified EC source is the ACM conference.
+  if (/(?:^|[^a-zA-Z])EC\s+20\d{2}(?:$|[^0-9])/i.test(label)) return 'ACM EC';
+  return detectable.find(([pattern]) => pattern.test(label))?.[1];
+};
 
 export function primarySource(paper, explicit) {
   const mapped = explicit[paper.slug]?.trim();
-  if (mapped) return canonical.get(fold(mapped)) ?? mapped;
-  for (const { label } of paper.origins ?? []) {
-    const match = detectable.find(([pattern]) => pattern.test(label));
-    if (match) return match[1];
+  if (mapped) {
+    const venue = canonical.get(fold(mapped)) ?? detect(mapped);
+    if (venue) return venue;
   }
-  return paper.origins?.[0]?.label || 'Unspecified';
+  for (const { label } of paper.origins ?? []) {
+    const venue = detect(label);
+    if (venue) return venue;
+  }
+  // The tally is a venue index, not a bibliography; full citations stay on paper pages.
+  return paper.origins?.length || mapped ? 'Other (unclassified)' : 'Unspecified';
 }
 
 export function groupProblemSources(papers, explicit) {

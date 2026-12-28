@@ -183,6 +183,23 @@ assert.deepEqual(groupProblemSources(fixture, {
   ] },
   { title: 'Other sources', items: [] },
 ], 'Original-source aliases, case variants, and category regressions');
+const compactFixture = [
+  { slug: 'aamas' },
+  { slug: 'ec', origins: [{ label: 'Hartman et al., EC 2025, Question 6.1' }] },
+  { slug: 'rsa', origins: [{ label: 'Garrod and Morris, Random Structures and Algorithms 43 (2013), Conjecture 1.3' }] },
+  { slug: 'jap', origins: [{ label: 'Bruss and Ferguson, Journal of Applied Probability 30 (1993)' }] },
+  { slug: 'dam', origins: [{ label: 'Bayon et al., Discrete Applied Mathematics 320 (2022)' }] },
+  { slug: 'jco', origins: [{ label: 'Bayon et al., Journal of Combinatorial Optimization 38 (2019)' }] },
+  { slug: 'unknown', origins: [{ label: 'A long bibliography entry whose primary venue is not yet classified' }] },
+];
+assert.deepEqual(groupProblemSources(compactFixture, { aamas: 'AAMAS' }), [
+  { title: 'Conferences', items: [['AAMAS', 1], ['ACM EC', 1]] },
+  { title: 'Journals', items: [
+    ['Discrete Applied Mathematics', 1], ['Journal of Applied Probability', 1],
+    ['Journal of Combinatorial Optimization', 1], ['Random Structures & Algorithms', 1],
+  ] },
+  { title: 'Other sources', items: [['Other (unclassified)', 1]] },
+], 'Conference and journal citations belong in compact venue categories');
 const counts = renderedGroups.flatMap(({ items }) => items.map(([,count]) => count));
 assert.equal(counts.reduce((a,b) => a+b,0), papers.length);
 console.log(`Verified ${papers.length} works across ${counts.length} primary sources.`);
