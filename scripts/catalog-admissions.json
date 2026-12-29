@@ -334,5 +334,26 @@
     "publishedAt": "2026-12-29T04:03:52Z",
     "githubReleaseId": 501843780,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-graded-path-threshold-spectrum",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:02:42Z",
+    "githubReleaseId": 501842857,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "standard-sdp-correlation-clustering-below-two",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:03:26Z",
+    "githubReleaseId": 501843435,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-eill-rank-two",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:04:10Z",
+    "githubReleaseId": 501843992,
+    "tag": "v1.0.0"
   }
 ]
