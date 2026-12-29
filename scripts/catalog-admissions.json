@@ -579,5 +579,12 @@
     "publishedAt": "2026-12-29T09:20:58Z",
     "githubReleaseId": 502139591,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-ftrl-signal-filter",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T09:36:10Z",
+    "githubReleaseId": 502157104,
+    "tag": "v1.0.0"
   }
 ]
