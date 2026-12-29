@@ -719,6 +719,24 @@
       "url": "https://arxiv.org/abs/2507.11681"
     }
   ],
+  "tocl-near-far-binary-thresholds": [
+    {
+      "label": "Kutz, Wolter, Sturm, Suzuki and Zakharyaschev · ACM TOCL 4(2), 260–294 (2003), Section 6, Question (3), author version p. 32",
+      "url": "https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32"
+    },
+    {
+      "label": "Logics of metric spaces · journal DOI",
+      "url": "https://doi.org/10.1145/635499.635504"
+    },
+    {
+      "label": "Kurucz, Wolter and Zakharyaschev · Modal logics for metric spaces: open problems, Problem 1",
+      "url": "https://titan.dcs.bbk.ac.uk/~michael/dov.pdf#page=5"
+    },
+    {
+      "label": "Kontchakov et al. · Spatial logic + temporal logic = ?, Theorems 1.10 and 1.11",
+      "url": "https://titan.dcs.bbk.ac.uk/~michael/KK-chapter.pdf#page=27"
+    }
+  ],
   "tournament-inversions-arc-connectivity": [
     {
       "label": "MFCS 2026 · Hörsch–Picasarri-Arrieta, §3, Question 17",
