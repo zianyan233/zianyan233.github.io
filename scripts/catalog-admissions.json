@@ -299,5 +299,26 @@
     "publishedAt": "2026-12-28T05:53:44Z",
     "githubReleaseId": 500416471,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-one-variable-prefix-averages",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T02:45:52Z",
+    "githubReleaseId": 501778941,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "jams-infinite-initial-sumsets",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T02:46:24Z",
+    "githubReleaseId": 501779457,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-euclidean-tree-cover-d",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T02:46:37Z",
+    "githubReleaseId": 501779695,
+    "tag": "v1.0.0"
   }
 ]
