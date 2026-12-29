@@ -390,5 +390,19 @@
     "publishedAt": "2026-12-29T04:28:47Z",
     "githubReleaseId": 501863744,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-24062-upward-fan",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:29:08Z",
+    "githubReleaseId": 501864035,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-trivial-ill-one-variable",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:29:31Z",
+    "githubReleaseId": 501864376,
+    "tag": "v1.0.0"
   }
 ]
