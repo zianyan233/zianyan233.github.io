@@ -1,6 +1,6 @@
 const conferences = ['ICALP','IJCAI','NeurIPS','ICML','LICS','SODA','STOC','AAAI','COLT','FOCS','ICLR','ISAAC','ACM EC','ESA','SAGT','PODS','ITCS','STACS','AISTATS','UAI','CVPR','ICCV','ECCV','ACL','KDD','SIGMOD','VLDB','WWW','WINE','MFCS','AAMAS'];
-const journals = ['ACM Transactions on Computational Logic','Journal of the ACM','Acta Mathematica','Annals of Mathematics','Discrete & Computational Geometry','Inventiones mathematicae','Journal of the American Mathematical Society','SIAM Journal on Computing','Journal of Combinatorial Theory, Series B','Theoretical Computer Science','Revista de la Unión Matemática Argentina','Electronic Journal of Combinatorics','Science China Mathematics','Journal of Fractal Geometry','Random Structures & Algorithms','Journal of Applied Probability','Discrete Applied Mathematics','Journal of Combinatorial Optimization'];
-const aliases = [['ACM TOCL','ACM Transactions on Computational Logic'],['TOCL','ACM Transactions on Computational Logic'],['JACM','Journal of the ACM'],['SICOMP','SIAM Journal on Computing'],['JAMS','Journal of the American Mathematical Society'],['Dagstuhl','Dagstuhl Seminars'],['Erdős Problem','Erdős Problems'],['Random Structures and Algorithms','Random Structures & Algorithms'],['EC','ACM EC']];
+const journals = ['ACM Transactions on Computational Logic','Journal of the ACM','Acta Mathematica','Annals of Mathematics','Discrete & Computational Geometry','Inventiones mathematicae','Journal of the American Mathematical Society','SIAM Journal on Computing','Journal of Combinatorial Theory, Series B','Theoretical Computer Science','Revista de la Unión Matemática Argentina','Electronic Journal of Combinatorics','Science China Mathematics','Journal of Fractal Geometry','Random Structures & Algorithms','Journal of Applied Probability','Discrete Applied Mathematics','Journal of Combinatorial Optimization','Games and Economic Behavior','Journal of Economic Theory','American Economic Review','Review of Economic Studies','Mathematical Social Sciences','Theoretical Economics'];
+const aliases = [['ACM TOCL','ACM Transactions on Computational Logic'],['TOCL','ACM Transactions on Computational Logic'],['JACM','Journal of the ACM'],['SICOMP','SIAM Journal on Computing'],['JAMS','Journal of the American Mathematical Society'],['Dagstuhl','Dagstuhl Seminars'],['Erdős Problem','Erdős Problems'],['Random Structures and Algorithms','Random Structures & Algorithms'],['EC','ACM EC'],['GEB','Games and Economic Behavior'],['JET','Journal of Economic Theory'],['AER','American Economic Review'],['ReStud','Review of Economic Studies'],['MSS','Mathematical Social Sciences']];
 const fold = (value) => value.trim().toLowerCase();
 const known = [...journals, ...conferences, 'Dagstuhl Seminars', 'Erdős Problems', 'MathOverflow', 'OEIS', 'arXiv'];
 const canonical = new Map([...known.map(name => [fold(name), name]), ...aliases.map(([alias, name]) => [fold(alias), name])]);
@@ -43,4 +43,20 @@ export function groupProblemSources(papers, explicit) {
     { title: 'Journals', items: rows.filter(([v]) => journals.includes(v)) },
     { title: 'Other sources', items: rows.filter(([v]) => !journals.includes(v) && !conferences.includes(v)) },
   ];
+}
+
+// A source link is selected by exact reviewed URL, never by a loose match to a
+// related work or merely a venue name. A stale mapping cannot invent a link.
+// New records use their first stated source until individually curated.
+export function selectProblemOrigin(paper, reviewed) {
+  const refs = paper.origins ?? [];
+  if (!refs.length) return undefined;
+  const choice = reviewed[paper.slug];
+  const index = choice ? refs.findIndex(ref => ref.url === choice.url) : -1;
+  const i = index >= 0 ? index : 0;
+  return {
+    primary: refs[i],
+    shortLabel: index >= 0 ? choice.label : refs[i].label,
+    additional: refs.filter((_, j) => i !== j),
+  };
 }

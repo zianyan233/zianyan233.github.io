@@ -607,5 +607,12 @@
     "publishedAt": "2026-12-29T10:42:58Z",
     "githubReleaseId": 502235087,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "aer-endowed-assignment-price-levels",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T10:43:20Z",
+    "githubReleaseId": 502235513,
+    "tag": "v1.0.0"
   }
 ]

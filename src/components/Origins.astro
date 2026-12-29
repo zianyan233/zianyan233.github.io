@@ -1,10 +1,25 @@
 ---
 import type { Paper } from '../catalog';
-const { paper } = Astro.props as { paper: Paper };
+import { selectProblemOrigin } from '../../scripts/problem-sources.mjs';
+import reviewed from '../primary-origin-links.json';
+const { paper, compact = false } = Astro.props as { paper: Paper; compact?: boolean };
+const selection = selectProblemOrigin(paper, reviewed);
 ---
-{paper.origins?.length ? (
-  <p class="origins">
-    <span>{paper.origins.length === 1 ? 'Problem source' : 'Problem sources'}</span>
-    {paper.origins.map(({ label, url }) => <a href={url}>{label}</a>)}
-  </p>
-) : null}
+{selection && (
+  <>
+    <p class:list={["origins", compact ? "origins--compact" : "origins--primary"]}>
+      <span>Problem source</span>
+      <a href={selection.primary.url}
+         title={compact ? selection.primary.label : undefined}
+         aria-label={compact ? `${selection.shortLabel}: ${selection.primary.label}` : undefined}>
+        {compact ? selection.shortLabel : selection.primary.label}
+      </a>
+    </p>
+    {!compact && selection.additional.length > 0 && (
+      <p class="origins origins--additional">
+        <span>Additional references</span>
+        {selection.additional.map(({ label, url }) => <a href={url}>{label}</a>)}
+      </p>
+    )}
+  </>
+)}

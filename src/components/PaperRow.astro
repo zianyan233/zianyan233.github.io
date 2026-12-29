@@ -12,7 +12,7 @@ const lean = paper.links.some(link => link.label.endsWith('.lean'));
   </div>
   <div class="row-title">
     <h3><a href={url}>{paper.title}</a></h3>
-    <Origins paper={paper} />
+    <Origins paper={paper} compact />
   </div>
   <div class="row-links">
     {paper.pdf && <a href={url + paper.pdf} aria-label={`PDF of ${paper.title}`}>PDF</a>}

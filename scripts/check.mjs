@@ -1,4 +1,4 @@
-import { groupProblemSources } from './problem-sources.mjs';
+import { groupProblemSources, selectProblemOrigin } from './problem-sources.mjs';
 import { resolvePublicationTimes } from './publication-order.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -77,6 +77,16 @@ console.log(`Verified ${links.length} homepage records, newest first.`);
 const archive = html.get(join(root, 'research/index.html'));
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 const origins = JSON.parse(await readFile('src/origins.json', 'utf8'));
+const reviewed = JSON.parse(await readFile('src/primary-origin-links.json', 'utf8'));
+const rowMap = (page) => new Map([...page.matchAll(/<li class="paper-row"[^>]*>(.*?)<\/li>/gs)]
+  .map(([, row]) => [attr(row.match(/<h3>\s*<a\b[^>]*>/)?.[0] ?? '', 'href'), row]));
+const listRows = [rowMap(homepage), rowMap(archive)];
+const originBlock = (doc, kind) => doc.match(new RegExp(`<p class="origins origins--${kind}"[^>]*>(.*?)<\/p>`, 's'))?.[1];
+const sourceLinks = (block = '') => [...block.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)].map(([, tag, label]) => ({
+  url: attr(tag, 'href'), label: decodeHTML(label).trim(), title: attr(tag, 'title'), accessible: attr(tag, 'aria-label'),
+}));
+const citations = links => links.map(({ url, label }) => ({ url, label }));
+assert(listRows.every(rows => rows.size === papers.length), 'Missing or duplicate research list row');
 let sourced = 0;
 let pdfCount = 0;
 let scholarCount = 0;
@@ -89,10 +99,29 @@ for (const paper of papers) {
   else console.warn('No explicit problem source:', paper.slug);
   for (const ref of refs) {
     assert(ref.label && new URL(ref.url).protocol === 'https:');
-    for (const page of [homepage, archive, doc]) {
-      assert(decodeHTML(page).includes(`href="${ref.url}">${ref.label}</a>`), `Missing source: ${paper.slug}`);
+  }
+  const selected = selectProblemOrigin({ ...paper, origins: refs }, reviewed);
+  if (reviewed[paper.slug]) {
+    assert(refs.some(ref => ref.url === reviewed[paper.slug].url), `Stale reviewed source: ${paper.slug}`);
+    assert(reviewed[paper.slug].label && reviewed[paper.slug].label.length <= 60, `Invalid compact source label: ${paper.slug}`);
+  }
+  for (const rows of listRows) {
+    const row = rows.get(address);
+    assert(row, `Missing list row: ${paper.slug}`);
+    const block = originBlock(row, 'compact');
+    const links = sourceLinks(block);
+    assert.deepEqual(citations(links), selected ? [{ url: selected.primary.url, label: selected.shortLabel }] : [],
+      `List must show exactly the primary problem source: ${paper.slug}`);
+    assert(!originBlock(row, 'primary') && !originBlock(row, 'additional'), `Additional citations on list: ${paper.slug}`);
+    if (selected) {
+      assert.equal(links[0].title, selected.primary.label);
+      assert.equal(links[0].accessible, `${selected.shortLabel}: ${selected.primary.label}`);
     }
   }
+  assert.deepEqual(citations(sourceLinks(originBlock(doc, 'primary'))), selected ? [selected.primary] : [],
+    `Missing or altered primary source on detail: ${paper.slug}`);
+  assert.deepEqual(citations(sourceLinks(originBlock(doc, 'additional'))), selected ? selected.additional : [],
+    `Missing or altered additional sources on detail: ${paper.slug}`);
   if (paper.status !== 'published') {
     assert(!meta(doc, 'citation_conference_title').length && !meta(doc, 'citation_journal_title').length);
   }
@@ -200,6 +229,17 @@ assert.deepEqual(groupProblemSources(compactFixture, { aamas: 'AAMAS' }), [
   ] },
   { title: 'Other sources', items: [['Other (unclassified)', 1]] },
 ], 'Conference and journal citations belong in compact venue categories');
+assert.deepEqual(groupProblemSources([
+  { slug: 'geb' }, { slug: 'jet' }, { slug: 'aer' }, { slug: 'restud' }, { slug: 'mss' }, { slug: 'te' },
+], { geb: 'GEB', jet: 'Journal of Economic Theory', aer: 'AER', restud: 'ReStud', mss: 'MSS', te: 'Theoretical Economics' }), [
+  { title: 'Conferences', items: [] },
+  { title: 'Journals', items: [
+    ['American Economic Review', 1], ['Games and Economic Behavior', 1],
+    ['Journal of Economic Theory', 1], ['Mathematical Social Sciences', 1],
+    ['Review of Economic Studies', 1], ['Theoretical Economics', 1],
+  ] },
+  { title: 'Other sources', items: [] },
+], 'Economic journal taxonomy');
 const counts = renderedGroups.flatMap(({ items }) => items.map(([,count]) => count));
 assert.equal(counts.reduce((a,b) => a+b,0), papers.length);
 console.log(`Verified ${papers.length} works across ${counts.length} primary sources.`);
