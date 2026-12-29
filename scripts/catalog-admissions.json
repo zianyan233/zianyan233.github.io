@@ -635,5 +635,12 @@
     "publishedAt": "2026-12-29T11:07:44Z",
     "githubReleaseId": 502263671,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "restud-bilateral-offer-replay",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T11:08:03Z",
+    "githubReleaseId": 502264070,
+    "tag": "v1.0.0"
   }
 ]
