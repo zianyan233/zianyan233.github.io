@@ -320,5 +320,19 @@
     "publishedAt": "2026-12-29T02:46:37Z",
     "githubReleaseId": 501779695,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-two-directions-one-witness",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:03:05Z",
+    "githubReleaseId": 501843133,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "baranski-relative-dimension-gap",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:03:52Z",
+    "githubReleaseId": 501843780,
+    "tag": "v1.0.0"
   }
 ]
