@@ -95,6 +95,10 @@
     "url": "https://ieee-focs.org/FOCS-2014-Papers/6517a021.pdf#page=3",
     "label": "FOCS 2014 · Open Problem 3"
   },
+  "geb-many-to-many-deletion-normal-form": {
+    "url": "https://arxiv.org/pdf/2106.12977v4#page=26",
+    "label": "GEB 2023 · §5, p.541"
+  },
   "geb-random-stable-midpoints": {
     "url": "https://arxiv.org/pdf/2002.08156#page=18",
     "label": "GEB 2022 · §6, p.18"
