@@ -432,5 +432,54 @@
     "publishedAt": "2026-12-29T04:53:59Z",
     "githubReleaseId": 501884614,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-iid-facility-location-beyond-two",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:47:41Z",
+    "githubReleaseId": 501879356,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-near-far-binary-thresholds",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:55:34Z",
+    "githubReleaseId": 501885883,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-quota-reserve-cutoffs",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:58:06Z",
+    "githubReleaseId": 501887898,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "m22-cubic-saddle",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T05:03:05Z",
+    "githubReleaseId": 501892094,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-piecewise-fifo-cyclic-limit",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T05:03:07Z",
+    "githubReleaseId": 501892138,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "focs-common-base-price-bands",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T05:12:50Z",
+    "githubReleaseId": 501900104,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "wine-private-price-beyond-bayes-nash",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T05:48:21Z",
+    "githubReleaseId": 501929369,
+    "tag": "v1.0.0"
   }
 ]
