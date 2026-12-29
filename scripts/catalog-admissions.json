@@ -614,5 +614,19 @@
     "publishedAt": "2026-12-29T10:43:20Z",
     "githubReleaseId": 502235513,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-22481-fixed-k-community-recognition",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T10:52:49Z",
+    "githubReleaseId": 502246439,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-unbounded-mean-based-fingerprints",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T11:07:22Z",
+    "githubReleaseId": 502263255,
+    "tag": "v1.0.0"
   }
 ]

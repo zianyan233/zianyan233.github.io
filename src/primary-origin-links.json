@@ -35,6 +35,10 @@
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume05/issue03/15111/DagRep.5.3.41/DagRep.5.3.41.pdf#page=19",
     "label": "Dagstuhl 15111 · Problem 1"
   },
+  "dagstuhl-22481-fixed-k-community-recognition": {
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume12/issue11/22481/DagRep.12.11.109/DagRep.12.11.109.pdf#page=14",
+    "label": "Dagstuhl 22481 · §4.4, p.122"
+  },
   "dagstuhl-24062-upward-fan": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume14/issue02/24062/DagRep.14.2.71/DagRep.14.2.71.pdf#page=23",
     "label": "Dagstuhl 24062 · Question 1"
@@ -78,6 +82,10 @@
   "ec-swap-regret-explicit-tables": {
     "url": "https://arxiv.org/pdf/2402.08637#page=4",
     "label": "EC 2024 · Question, p.3"
+  },
+  "ec-unbounded-mean-based-fingerprints": {
+    "url": "https://arxiv.org/pdf/2402.09549v1#page=23",
+    "label": "EC 2024 · §5.2, p.23"
   },
   "fixed-visits-distinct-deadlines": {
     "url": "https://arxiv.org/abs/2507.11681",

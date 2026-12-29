@@ -154,15 +154,20 @@ class Pages(HTMLParser):
             self.row["status"].append(attrs.get("data-status"))
         if tag == "p" and "origins" in classes:
             if self.row is not None or self.kind == "detail":
-                origins = []
+                origins = {"classes": classes, "labels": [], "links": []}
                 (self.row["origins"] if self.row is not None else self.detail_origins).append(origins)
                 frame["origins"] = origins
+        if tag == "span" and self.active("origins") is not None:
+            chunks = []
+            self.active("origins")["labels"].append(chunks)
+            frame["origin_label"] = chunks
         if tag == "a":
             href = attrs.get("href")
             origins = self.active("origins")
             if origins is not None:
-                target = [href, []]
-                origins.append(target)
+                target = {"url": href, "text": [], "title": attrs.get("title"),
+                          "aria_label": attrs.get("aria-label")}
+                origins["links"].append(target)
                 frame["origin_anchor"] = target
             if self.row is not None and self.active("title_h"):
                 match = PAPER_PATH.fullmatch(href or "")
@@ -177,7 +182,10 @@ class Pages(HTMLParser):
     def handle_data(self, data):
         target = self.active("origin_anchor")
         if target is not None:
-            target[1].append(data)
+            target["text"].append(data)
+        label = self.active("origin_label")
+        if label is not None:
+            label.append(data)
 
     def handle_endtag(self, tag):
         if tag in VOID:
@@ -377,13 +385,32 @@ def check_catalog_dates(catalog):
                 f"{name}: empty display title")
 
 
+def origin_block(classes, label, refs):
+    """An exact structural block independent of the rendering implementation."""
+    return {
+        "classes": {"origins", f"origins--{classes}"},
+        "labels": [label],
+        "links": refs,
+    }
+
+
 def text_origins(raw):
-    return [[(href, clean_text("".join(chunks))) for href, chunks in block] for block in raw]
+    return [{
+        "classes": block["classes"],
+        "labels": [clean_text("".join(parts)) for parts in block["labels"]],
+        "links": [(a["url"], clean_text("".join(a["text"])),
+                   clean_text(a["title"]) if a["title"] is not None else None,
+                   clean_text(a["aria_label"]) if a["aria_label"] is not None else None)
+                  for a in block["links"]],
+    } for block in raw]
 
 
-def check_sources(name, catalog, origin_overrides, home, research, dist):
+def check_sources(name, catalog, origin_overrides, reviewed, home, research, dist, *, required=True):
     raw = origin_overrides.get(name, catalog[name].get("origins"))
-    require(isinstance(raw, list) and raw, f"{name}: new rows require an explicit Problem Source")
+    if raw is None and not required:
+        raw = []
+    require(isinstance(raw, list) and (raw or not required),
+            f"{name}: new rows require an explicit Problem Source")
     sources = []
     for ref in raw:
         require(isinstance(ref, dict) and isinstance(ref.get("url"), str)
@@ -391,10 +418,40 @@ def check_sources(name, catalog, origin_overrides, home, research, dist):
                 and clean_text(ref["label"]), f"{name}: malformed Problem Source")
         sources.append((ref["url"], clean_text(ref["label"])))
     require(len(sources) == len(set(sources)), f"{name}: duplicate Problem Source metadata")
+
+    choice = reviewed.get(name)
+    primary_idx = 0
+    if name in reviewed:
+        require(isinstance(choice, dict) and set(choice) == {"url", "label"}
+                and isinstance(choice["url"], str) and safe_source(choice["url"])
+                and isinstance(choice["label"], str) and clean_text(choice["label"])
+                and len(choice["label"]) <= 60,
+                f"{name}: malformed reviewed primary source")
+        positions = [i for i, (url, _) in enumerate(sources) if url == choice["url"]]
+        require(positions, f"{name}: reviewed primary source URL is stale")
+        primary_idx = positions[0]
+
+    expected_list, expected_detail = [], []
+    if sources:
+        primary = sources[primary_idx]
+        short = clean_text(choice["label"]) if choice else primary[1]
+        expected_list = [origin_block("compact", "Problem source", [
+            (primary[0], short, primary[1], f"{short}: {primary[1]}"),
+        ])]
+        expected_detail = [origin_block("primary", "Problem source", [
+            (*primary, None, None),
+        ])]
+        additional = sources[:primary_idx] + sources[primary_idx+1:]
+        if additional:
+            expected_detail.append(origin_block("additional", "Additional references",
+                                                [(*ref, None, None) for ref in additional]))
     detail = page_file(Path(dist) / "papers" / name / "index.html", "detail")
-    for where, seen in (("home row", home["origins"]), ("Research row", research["origins"]),
-                        ("detail", detail.detail_origins)):
-        require(text_origins(seen) == [sources], f"{name}: exact Problem Source missing in {where}")
+    for where, seen, expected in (
+        ("home row", home["origins"], expected_list),
+        ("Research row", research["origins"], expected_list),
+        ("detail", detail.detail_origins, expected_detail),
+    ):
+        require(text_origins(seen) == expected, f"{name}: exact Problem Source mismatch in {where}")
 
 
 def mismatch(label, actual, expected):
@@ -458,8 +515,11 @@ def run(args):
                     f"{name}: release sorting inadvertently changed the displayed citation date on Research")
     origins = json_file(args.origins)
     require(isinstance(origins, dict), "curated Problem Source overrides must be an object")
-    for name in admitted:
-        check_sources(name, candidate, origins, h[name], r[name], args.dist)
+    reviewed = json_file(args.primary_origins)
+    require(isinstance(reviewed, dict), "reviewed primary source overrides must be an object")
+    for name in candidate:
+        check_sources(name, candidate, origins, reviewed, h[name], r[name], args.dist,
+                      required=name in admitted)
     print(f"PASS Pages admission: {len(old)} preserved + {len(admitted)} explicitly admitted;"
           f" exact homepage and all Research sections match; baseline run {base['workflowRun']}.")
     for name in (s for s in order if s in admitted):
@@ -488,6 +548,7 @@ def main():
     verify.add_argument("--catalog", default=".generated/papers.json")
     verify.add_argument("--publication-times", default="src/publication-times.json")
     verify.add_argument("--origins", default="src/origins.json")
+    verify.add_argument("--primary-origins", default="src/primary-origin-links.json")
     verify.add_argument("--dist", default="dist")
     verify.add_argument("--receipt-dir", help="offline independent-fixture replay only; blocked in CI")
     args = p.parse_args()
