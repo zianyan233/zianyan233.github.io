@@ -523,5 +523,12 @@
     "publishedAt": "2026-12-29T06:42:01Z",
     "githubReleaseId": 501974849,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "te-dynamic-matching-block-repair",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T06:51:15Z",
+    "githubReleaseId": 501982899,
+    "tag": "v1.0.0"
   }
 ]
