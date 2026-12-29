@@ -151,6 +151,10 @@
     "url": "https://math.uchicago.edu/~fcale/papers/UDC.pdf#page=69",
     "label": "JAMS · §7.4.8, p.695"
   },
+  "mss-odd-ring-empty-core": {
+    "url": "https://www.sciencedirect.com/science/article/pii/S0165489698000481",
+    "label": "MSS 1999 · p.58"
+  },
   "nctd-treewidth-fpt": {
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b47c9f5cdfaad52e14f6d6fbb4553719-Paper-Conference.pdf#page=10",
     "label": "ICLR 2026 · §5, p.10"
