@@ -69,6 +69,7 @@
   "fixed-visits-distinct-deadlines": "SODA",
   "focs-common-base-price-bands": "FOCS",
   "gaussian-projections-max-tsp": "ICML",
+  "geb-random-stable-midpoints": "Games and Economic Behavior",
   "geb-worker-quasi-stable-ceiling-meet": "Games and Economic Behavior",
   "global-sdd-inapproximability": "COLT",
   "graph-sandwich-csp-undecidable": "SODA",

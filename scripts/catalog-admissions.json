@@ -586,5 +586,12 @@
     "publishedAt": "2026-12-29T09:36:10Z",
     "githubReleaseId": 502157104,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "geb-random-stable-midpoints",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T10:06:04Z",
+    "githubReleaseId": 502191440,
+    "tag": "v1.0.0"
   }
 ]
