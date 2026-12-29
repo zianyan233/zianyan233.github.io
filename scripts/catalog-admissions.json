@@ -383,5 +383,12 @@
     "publishedAt": "2026-12-29T04:28:16Z",
     "githubReleaseId": 501863378,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "acta-complete-monotonicity-double-zero",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:28:47Z",
+    "githubReleaseId": 501863744,
+    "tag": "v1.0.0"
   }
 ]
