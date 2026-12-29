@@ -544,5 +544,12 @@
     "publishedAt": "2026-12-29T07:31:28Z",
     "githubReleaseId": 502021146,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-parabolic-no-regret-menu",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T07:51:12Z",
+    "githubReleaseId": 502039915,
+    "tag": "v1.0.0"
   }
 ]
