@@ -656,5 +656,19 @@
     "publishedAt": "2026-12-29T11:32:39Z",
     "githubReleaseId": 502291768,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-data-words-excursion-palette",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T11:33:06Z",
+    "githubReleaseId": 502292315,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-19271-precoloring-multiplicity",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T11:40:41Z",
+    "githubReleaseId": 502300817,
+    "tag": "v1.0.0"
   }
 ]

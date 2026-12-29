@@ -35,6 +35,10 @@
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume05/issue03/15111/DagRep.5.3.41/DagRep.5.3.41.pdf#page=19",
     "label": "Dagstuhl 15111 · Problem 1"
   },
+  "dagstuhl-19271-precoloring-multiplicity": {
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue06/19271/DagRep.9.6.125/DagRep.9.6.125.pdf#page=17",
+    "label": "Dagstuhl 19271 · §4.6, Problem 1"
+  },
   "dagstuhl-22481-fixed-k-community-recognition": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume12/issue11/22481/DagRep.12.11.109/DagRep.12.11.109.pdf#page=14",
     "label": "Dagstuhl 22481 · §4.4, p.122"
@@ -226,6 +230,10 @@
   "te-dynamic-matching-block-repair": {
     "url": "https://econtheory.org/ojs/index.php/te/article/viewFile/4187/33808/982#page=17",
     "label": "Theoretical Economics 2022 · §4"
+  },
+  "tocl-data-words-excursion-palette": {
+    "url": "https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22",
+    "label": "TOCL 2011 · §10, p.22"
   },
   "tocl-eill-rank-two": {
     "url": "https://www.cs.utexas.edu/~tocl/a/TOCL-2011-0020.R1.pdf#page=21",
