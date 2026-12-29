@@ -425,5 +425,12 @@
     "publishedAt": "2026-12-29T04:37:48Z",
     "githubReleaseId": 501871154,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-biclique-isolates-exact-cut",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:53:59Z",
+    "githubReleaseId": 501884614,
+    "tag": "v1.0.0"
   }
 ]
