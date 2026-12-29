@@ -593,5 +593,12 @@
     "publishedAt": "2026-12-29T10:06:04Z",
     "githubReleaseId": 502191440,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-swap-regret-explicit-tables",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T10:16:05Z",
+    "githubReleaseId": 502204191,
+    "tag": "v1.0.0"
   }
 ]
