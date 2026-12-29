@@ -362,5 +362,26 @@
     "publishedAt": "2026-12-29T04:13:49Z",
     "githubReleaseId": 501851614,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-isometric-ramsey-l1",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:14:10Z",
+    "githubReleaseId": 501851888,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-stochastic-online-sorting-slack",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:15:33Z",
+    "githubReleaseId": 501853000,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "stoc-mrf-metric-facility-location",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:28:16Z",
+    "githubReleaseId": 501863378,
+    "tag": "v1.0.0"
   }
 ]
