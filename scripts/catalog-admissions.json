@@ -516,5 +516,12 @@
     "publishedAt": "2026-12-29T04:47:50Z",
     "githubReleaseId": 501879472,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "ec-profile-correlation-circuits",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T06:42:01Z",
+    "githubReleaseId": 501974849,
+    "tag": "v1.0.0"
   }
 ]
