@@ -509,5 +509,12 @@
     "publishedAt": "2026-12-29T06:19:11Z",
     "githubReleaseId": 501954982,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-15111-ordered-nearest-neighbor-rounding",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T04:47:50Z",
+    "githubReleaseId": 501879472,
+    "tag": "v1.0.0"
   }
 ]
