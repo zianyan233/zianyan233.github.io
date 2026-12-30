@@ -1,4 +1,8 @@
 {
+  "acta-a5-heisenberg-word-balls": {
+    "url": "https://intlpress.com/site/pub/files/_fulltext/journals/acta/2022/0229/0001/ACTA-2022-0229-0001-a002.pdf#page=141",
+    "label": "Acta Mathematica 2022 · Q. A.5, p.195"
+  },
   "acta-complete-monotonicity-double-zero": {
     "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6797-11511_2014_Article_121.pdf#page=22",
     "label": "Acta Mathematica 2014 · Ex. 2.6"
@@ -15,6 +19,10 @@
     "url": "https://d-nb.info/1132306523/34#page=47",
     "label": "Inventiones 2017 · Q. 9.2"
   },
+  "binary-safe-manipulation-of-envy-cycle-elimination": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 5.2, p.11"
+  },
   "calibrated-pacing-selection": {
     "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/badanidiyuru26a/badanidiyuru26a.pdf#page=18",
     "label": "ICML 2026 · Q. 5, p.18"
@@ -22,6 +30,14 @@
   "colour-refinement-constant-gap": {
     "url": "https://arxiv.org/pdf/2510.20802v1#page=39",
     "label": "SODA 2026 · §8, pp.39–40"
+  },
+  "connected-cake-rat-degree-two": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 6.1, p.17"
+  },
+  "consent-voting-participation-maximal-rat-degree": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 7.1, p.22"
   },
   "convex-flip-distance-subtwo": {
     "url": "https://arxiv.org/pdf/2602.22874v2#page=5",
@@ -91,6 +107,14 @@
     "url": "https://arxiv.org/pdf/2402.09549v1#page=23",
     "label": "EC 2024 · §5.2, p.23"
   },
+  "efone-proposal-verification-rat-degree": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 5.1, p.10"
+  },
+  "exact-rat-degrees-condorcet-voting": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 7.2, p.22"
+  },
   "fixed-visits-distinct-deadlines": {
     "url": "https://arxiv.org/abs/2507.11681",
     "label": "SODA 2026"
@@ -111,6 +135,14 @@
     "url": "https://arxiv.org/pdf/2103.16330v4#page=20",
     "label": "GEB 2022 · §6, p.20"
   },
+  "graph-sandwich-tractability": {
+    "url": "https://arxiv.org/html/2510.09128v2#S10",
+    "label": "SODA 2026 · §10, third question"
+  },
+  "greedy-online-matching-with-sublinear-excess": {
+    "url": "https://arxiv.org/pdf/2210.03166v3#page=30",
+    "label": "EC 2023 · App. A.4, p.28"
+  },
   "greenfeld-tao-recognizable-substitution": {
     "url": "https://arxiv.org/pdf/2211.15847v3#page=48",
     "label": "Annals 2024 · Q. 10.9"
@@ -123,9 +155,17 @@
     "url": "https://ems.press/content/serial-article-files/48830?nt=1",
     "label": "J. Fractal Geometry 2024 · §8"
   },
+  "hidden-cap-unknown-poset-secretary-gap": {
+    "url": "https://arxiv.org/pdf/1107.1379v2",
+    "label": "Random Struct. Alg. 2013 · Conj. 1.3, p.2"
+  },
   "identifying-improvement-voting": {
     "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/micha25a/micha25a.pdf#page=9",
     "label": "ICML 2025 · §7, p.9"
+  },
+  "iid-prophet-quantile-gap-two-windows": {
+    "url": "https://arxiv.org/pdf/2408.07616v2",
+    "label": "SODA 2025 · §5.2, Eq. (5.7), p.15"
   },
   "inventiones-sft-linear-quadratic-gap": {
     "url": "https://arxiv.org/pdf/0902.0223#page=16",
@@ -159,6 +199,10 @@
     "url": "https://arxiv.org/pdf/math/0607446#page=9",
     "label": "JAMS 2007 · §1, p.107"
   },
+  "mnw-positive-set-rat-degree": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 5.12, p.14"
+  },
   "modular-deficient-places": {
     "url": "https://math.uchicago.edu/~fcale/papers/UDC.pdf#page=69",
     "label": "JAMS · §7.4.8, p.695"
@@ -179,13 +223,37 @@
     "url": "https://link.springer.com/content/pdf/10.1007/s00222-025-01371-8.pdf#page=11",
     "label": "Inventiones 2026 · §4.1, p.11"
   },
+  "oligomorphic-ascending-chain": {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.82/LIPIcs.LICS.2026.82.pdf#page=25",
+    "label": "LICS 2026 · §9, first question, p.82:25"
+  },
+  "poisson-best-or-worst-cutoffs": {
+    "url": "https://arxiv.org/pdf/1809.06390",
+    "label": "J. Comb. Optim. 2019 · Conj. 1, p.109"
+  },
   "projective-plane-local-testing": {
     "url": "https://math.huji.ac.il/~alexlub/PAPERS/Good%20Locally%20Testable%20Codes.pdf#page=38",
     "label": "Annals 2026 · Q. 5.6"
   },
+  "record-surplus-auctions-online-supply-welfare": {
+    "url": "https://pages.cs.wisc.edu/~balu2901/papers/2018/impossibilities_online.pdf",
+    "label": "SODA 2018 · §4, p.19"
+  },
+  "regret-matching-linear-last-iterate": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7c20cba1f6aeeb219f9f9cbdde5c7382-Paper-Conference.pdf#page=10",
+    "label": "ICLR 2025 · §7, p.10"
+  },
   "restud-bilateral-offer-replay": {
     "url": "https://static1.squarespace.com/static/551c608ce4b0f5016a1edc0f/t/5dbc5dd190b63125db5af3d8/1572625875307/Many-to-One%2BStrategy-Proof%2BMatching%2B20191026.pdf#page=96",
     "label": "ReStud 2021 · App. D.2, n.80"
+  },
+  "returning-secretary-threshold-convergence": {
+    "url": "https://www.unioviedo.es/bayon/inves/81.pdf",
+    "label": "Discrete Appl. Math. 2022 · Problem (2), p.34"
+  },
+  "robbins-rank-dyadic-decision-series": {
+    "url": "https://www.math.ucla.edu/~tom/papers/exprank.pdf",
+    "label": "J. Appl. Probab. 1993 · Eqs. (1.1)–(1.2), pp.1–2"
   },
   "sharp-competitive-information-disclosure": {
     "url": "https://arxiv.org/pdf/2504.10459v3#page=21",
@@ -211,9 +279,17 @@
     "url": "https://arxiv.org/pdf/2508.07823#page=25",
     "label": "SODA 2026 · §8, p.25"
   },
+  "stable-matching-cycle-rat-bounds": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 8.1, p.28"
+  },
   "standard-sdp-correlation-clustering-below-two": {
     "url": "https://doi.org/10.1145/3618260.3649749",
     "label": "STOC 2024 · Question between Thms. 1–2"
+  },
+  "static-prophet-unequal-budgets": {
+    "url": "https://arxiv.org/pdf/2408.07616v2#page=18",
+    "label": "SODA 2025 · §6, p.18"
   },
   "stoc-directed-one-below-gallai-milgram": {
     "url": "https://arxiv.org/pdf/2403.05943v4#page=32",
@@ -266,6 +342,14 @@
   "triangle-local-regularizer": {
     "url": "https://proceedings.mlr.press/v247/asilis24b/asilis24b.pdf#page=4",
     "label": "COLT 2024 · Open Problem 2"
+  },
+  "two-clock-secretary-separation": {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.86/LIPIcs.ITCS.2026.86.pdf",
+    "label": "ITCS 2026 · §1.3, p.86:7"
+  },
+  "volatile-priority-round-robin-rat-degree": {
+    "url": "https://arxiv.org/pdf/2502.18805v3",
+    "label": "EC 2025 · Q. 5.17, p.16"
   },
   "wine-private-price-beyond-bayes-nash": {
     "url": "https://www.cs.tau.ac.il/~mfeldman/papers/FLNa16.pdf#page=3",
