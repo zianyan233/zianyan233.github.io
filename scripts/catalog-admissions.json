@@ -936,5 +936,12 @@
     "publishedAt": "2026-12-31T16:27:59Z",
     "githubReleaseId": 505589745,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "near-balanced-grid-forests",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T17:25:23Z",
+    "githubReleaseId": 505646835,
+    "tag": "v1.0.0"
   }
 ]

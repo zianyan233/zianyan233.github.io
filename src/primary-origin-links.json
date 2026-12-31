@@ -299,6 +299,10 @@
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b47c9f5cdfaad52e14f6d6fbb4553719-Paper-Conference.pdf#page=10",
     "label": "ICLR 2026 · §5, p.10"
   },
+  "near-balanced-grid-forests": {
+    "url": "https://arxiv.org/pdf/2509.15137v2#page=42",
+    "label": "SODA 2026 · §6, Conjecture 1, p.42"
+  },
   "neurips-mean-based-region-revisit": {
     "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf#page=8",
     "label": "NeurIPS 2019 · Conj. 10"
