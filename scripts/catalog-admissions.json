@@ -775,5 +775,26 @@
     "publishedAt": "2026-12-31T12:43:05Z",
     "githubReleaseId": 505350319,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-11081-long-armed-reflections",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:43:34Z",
+    "githubReleaseId": 505350768,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "stoc-strict-cuts-capped-mass",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:44:10Z",
+    "githubReleaseId": 505351330,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-lorentzian-triangle-cover",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:48:17Z",
+    "githubReleaseId": 505355628,
+    "tag": "v1.0.0"
   }
 ]
