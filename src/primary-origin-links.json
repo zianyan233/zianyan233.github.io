@@ -59,6 +59,10 @@
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume12/issue11/22481/DagRep.12.11.109/DagRep.12.11.109.pdf#page=14",
     "label": "Dagstuhl 22481 · §4.4, p.122"
   },
+  "dagstuhl-23121-pressing-visibility-clocks": {
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/DagRep.13.3.49/DagRep.13.3.49.pdf#page=23",
+    "label": "Dagstuhl 23121 · §4.8, p.71"
+  },
   "dagstuhl-24062-upward-fan": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume14/issue02/24062/DagRep.14.2.71/DagRep.14.2.71.pdf#page=23",
     "label": "Dagstuhl 24062 · Question 1"
@@ -291,6 +295,10 @@
     "url": "https://arxiv.org/pdf/2207.08783v2#page=23",
     "label": "SODA 2023 · §7, p.23"
   },
+  "soda-sharp-lightness-three-to-five": {
+    "url": "https://doi.org/10.1137/1.9781611978322.146",
+    "label": "SODA 2025 · abstract, p.4327"
+  },
   "soda-stochastic-online-sorting-slack": {
     "url": "https://arxiv.org/pdf/2508.07823#page=25",
     "label": "SODA 2026 · §8, p.25"
@@ -326,6 +334,10 @@
   "tocl-data-words-excursion-palette": {
     "url": "https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22",
     "label": "TOCL 2011 · §10, p.22"
+  },
+  "tocl-dyck-cutoff-profiles": {
+    "url": "https://www.cs.utexas.edu/~tocl/a/TOCL-2010-0009.pdf#page=33",
+    "label": "TOCL 2012 · §7, p.33, second question"
   },
   "tocl-eill-rank-two": {
     "url": "https://www.cs.utexas.edu/~tocl/a/TOCL-2011-0020.R1.pdf#page=21",

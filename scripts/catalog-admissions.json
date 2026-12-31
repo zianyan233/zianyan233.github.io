@@ -705,5 +705,26 @@
     "publishedAt": "2026-12-31T12:23:27Z",
     "githubReleaseId": 505330660,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-dyck-cutoff-profiles",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:27:28Z",
+    "githubReleaseId": 505334750,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-23121-pressing-visibility-clocks",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:28:46Z",
+    "githubReleaseId": 505335978,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-sharp-lightness-three-to-five",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:29:50Z",
+    "githubReleaseId": 505337096,
+    "tag": "v1.0.0"
   }
 ]
