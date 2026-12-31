@@ -894,5 +894,19 @@
     "publishedAt": "2026-12-31T13:23:40Z",
     "githubReleaseId": 505391369,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-13101-beer-chord-moments",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:26:54Z",
+    "githubReleaseId": 505394764,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-escaping-perfect-sumsets",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:28:26Z",
+    "githubReleaseId": 505396418,
+    "tag": "v1.0.0"
   }
 ]
