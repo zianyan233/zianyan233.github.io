@@ -319,6 +319,10 @@
     "url": "https://arxiv.org/pdf/2403.05943v4#page=32",
     "label": "STOC 2026 · §5, p.32"
   },
+  "stoc-kvv-disjoint-descents": {
+    "url": "https://ics.uci.edu/~vazirani/KVV.pdf#page=6",
+    "label": "STOC 1990 · §3, p.357, Theorem 2"
+  },
   "stoc-mrf-metric-facility-location": {
     "url": "https://arxiv.org/pdf/2507.16031#page=3",
     "label": "STOC 2026 · Cor. 1.2, p.3"
@@ -326,6 +330,10 @@
   "supported-permutation-bijection": {
     "url": "https://arxiv.org/pdf/2309.04645v2#page=67",
     "label": "JAMS · Problem 5.24, p.67"
+  },
+  "te-consent-disclosure-regret": {
+    "url": "https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=14",
+    "label": "Theoretical Economics 2024 · §6, p.647, n.8"
   },
   "te-dynamic-matching-block-repair": {
     "url": "https://econtheory.org/ojs/index.php/te/article/viewFile/4187/33808/982#page=17",
@@ -362,6 +370,10 @@
   "tocl-pointed-subset-packing": {
     "url": "https://www.cs.utexas.edu/~tocl/a/tocl-2011-0009-boker.pdf#page=13",
     "label": "TOCL 2012 · Thm. 3.11, fn. 5, p.A:13"
+  },
+  "tocl-single-cone-safety-separator": {
+    "url": "https://monge.univ-eiffel.fr/~carayol/Papers/x67d93a85f7051da9.pdf#page=20",
+    "label": "TOCL 2014 · §3.8, Remark 28, p.20"
   },
   "tocl-trivial-ill-one-variable": {
     "url": "https://www.cs.utexas.edu/~tocl/a/TOCL-2011-0020.R1.pdf#page=26",

@@ -726,5 +726,26 @@
     "publishedAt": "2026-12-31T12:29:50Z",
     "githubReleaseId": 505337096,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-single-cone-safety-separator",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:37:18Z",
+    "githubReleaseId": 505344622,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "te-consent-disclosure-regret",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:38:33Z",
+    "githubReleaseId": 505345750,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "stoc-kvv-disjoint-descents",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:39:18Z",
+    "githubReleaseId": 505346592,
+    "tag": "v1.0.0"
   }
 ]
