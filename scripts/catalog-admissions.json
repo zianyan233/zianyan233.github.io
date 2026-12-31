@@ -943,5 +943,12 @@
     "publishedAt": "2026-12-31T17:25:23Z",
     "githubReleaseId": 505646835,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "envy-free-multiplicity-threshold",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T18:15:23Z",
+    "githubReleaseId": 505694211,
+    "tag": "v1.0.0"
   }
 ]

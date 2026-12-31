@@ -167,6 +167,10 @@
     "url": "https://arxiv.org/pdf/2502.18805v3",
     "label": "EC 2025 · Q. 5.1, p.10"
   },
+  "envy-free-multiplicity-threshold": {
+    "url": "https://arxiv.org/pdf/2511.03810v3#page=14",
+    "label": "FOCS 2026 · §3, p.13"
+  },
   "erdos462-growing-windows": {
     "url": "https://www.erdosproblems.com/462",
     "label": "Erdős Problem #462"
