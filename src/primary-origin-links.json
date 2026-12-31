@@ -147,9 +147,17 @@
     "url": "https://arxiv.org/pdf/2402.09549v1#page=23",
     "label": "EC 2024 · §5.2, p.23"
   },
+  "ef1-pareto-monotonicity": {
+    "url": "https://arxiv.org/pdf/2104.14347#page=28",
+    "label": "Artificial Intelligence 2021 · §7, p.28"
+  },
   "efone-proposal-verification-rat-degree": {
     "url": "https://arxiv.org/pdf/2502.18805v3",
     "label": "EC 2025 · Q. 5.1, p.10"
+  },
+  "erdos462-growing-windows": {
+    "url": "https://www.erdosproblems.com/462",
+    "label": "Erdős Problem #462"
   },
   "exact-rat-degrees-condorcet-voting": {
     "url": "https://arxiv.org/pdf/2502.18805v3",
@@ -402,6 +410,10 @@
   "tocl-flat-propagation-hidden-arity": {
     "url": "https://www.cs.utexas.edu/~tocl/a/466.pdf#page=32",
     "label": "TOCL 2013 · §6.2.2, A:32"
+  },
+  "tocl-gctl-heavy-spine": {
+    "url": "https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=32",
+    "label": "TOCL 2012 · §5.2, p.25:32"
   },
   "tocl-graded-path-threshold-spectrum": {
     "url": "https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=50",
