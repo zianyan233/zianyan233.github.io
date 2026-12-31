@@ -240,6 +240,20 @@ assert.deepEqual(groupProblemSources([
   ] },
   { title: 'Other sources', items: [] },
 ], 'Economic journal taxonomy');
+assert.deepEqual(groupProblemSources([
+  { slug: 'ef1-pareto-monotonicity', origins: [{ label: 'Chakraborty et al., AI 301 (2021), Section 7' }] },
+], explicit), [
+  { title: 'Conferences', items: [] },
+  { title: 'Journals', items: [['Artificial Intelligence', 1]] },
+  { title: 'Other sources', items: [] },
+], 'The EF1+PO original journal belongs under Journals');
+assert.deepEqual(groupProblemSources([
+  { slug: 'conference-title', origins: [{ label: 'AAAI Conference on Artificial Intelligence 2026' }] },
+], {}), [
+  { title: 'Conferences', items: [['AAAI', 1]] },
+  { title: 'Journals', items: [] },
+  { title: 'Other sources', items: [] },
+], 'The generic journal title must not override a conference name');
 const counts = renderedGroups.flatMap(({ items }) => items.map(([,count]) => count));
 assert.equal(counts.reduce((a,b) => a+b,0), papers.length);
 console.log(`Verified ${papers.length} works across ${counts.length} primary sources.`);
