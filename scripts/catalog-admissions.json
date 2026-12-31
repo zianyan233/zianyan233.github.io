@@ -929,5 +929,12 @@
     "publishedAt": "2026-12-31T15:31:47Z",
     "githubReleaseId": 505528800,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "lindahl-proportional-response-rates",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T16:27:59Z",
+    "githubReleaseId": 505589745,
+    "tag": "v1.0.0"
   }
 ]

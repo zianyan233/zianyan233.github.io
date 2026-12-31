@@ -263,6 +263,10 @@
     "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/151b3b35-120d-4374-85c6-b9ee63924fe4/content#page=15",
     "label": "JET 2014 · Question, p.14"
   },
+  "lindahl-proportional-response-rates": {
+    "url": "https://arxiv.org/pdf/2511.04572v2#page=21",
+    "label": "STOC 2026 · §5.1, p.19"
+  },
   "lorentzian-ball-shared-row-transport": {
     "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p04-s.pdf#page=26",
     "label": "Annals 2020 · Conj. 2.29"
