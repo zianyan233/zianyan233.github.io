@@ -243,6 +243,10 @@
     "url": "https://arxiv.org/pdf/1809.06390",
     "label": "J. Comb. Optim. 2019 · Conj. 1, p.109"
   },
+  "priority-neutrality-recognition": {
+    "url": "https://arxiv.org/pdf/2404.02142v2#page=36",
+    "label": "FOCS 2025 · full version p.34, fn.24"
+  },
   "projective-plane-local-testing": {
     "url": "https://math.huji.ac.il/~alexlub/PAPERS/Good%20Locally%20Testable%20Codes.pdf#page=38",
     "label": "Annals 2026 · Q. 5.6"
