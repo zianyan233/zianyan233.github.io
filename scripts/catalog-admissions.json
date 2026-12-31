@@ -866,5 +866,33 @@
     "publishedAt": "2026-12-31T12:58:57Z",
     "githubReleaseId": 505366071,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-rayleigh-johnson-packings",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:07:59Z",
+    "githubReleaseId": 505375461,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "inventiones-first-hit-independent-sets",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:12:27Z",
+    "githubReleaseId": 505379951,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-ft-spanner-forbidden-suffix",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:18:26Z",
+    "githubReleaseId": 505385964,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "soda-smartcow-finite-repairs",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:23:40Z",
+    "githubReleaseId": 505391369,
+    "tag": "v1.0.0"
   }
 ]
