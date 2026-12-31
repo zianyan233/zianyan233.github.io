@@ -747,5 +747,33 @@
     "publishedAt": "2026-12-31T12:39:18Z",
     "githubReleaseId": 505346592,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-block-width-regex-intersection",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:41:15Z",
+    "githubReleaseId": 505348544,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-clp-parity-pivot-pairing",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:41:40Z",
+    "githubReleaseId": 505348922,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-19181-minkowski-endpoint-interpolation",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:42:06Z",
+    "githubReleaseId": 505349350,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-fixed-gap-complement",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:43:05Z",
+    "githubReleaseId": 505350319,
+    "tag": "v1.0.0"
   }
 ]
