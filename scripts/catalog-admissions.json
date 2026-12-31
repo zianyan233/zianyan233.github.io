@@ -677,5 +677,26 @@
     "publishedAt": "2026-12-31T11:27:31Z",
     "githubReleaseId": 505275630,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "itcs-omwu-finite-alphabet",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T12:49:08Z",
+    "githubReleaseId": 502381745,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-pointed-subset-packing",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T12:49:32Z",
+    "githubReleaseId": 502382273,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-25191-path-compression-turns",
+    "status": "preprint",
+    "publishedAt": "2026-12-29T12:49:59Z",
+    "githubReleaseId": 502382878,
+    "tag": "v1.0.0"
   }
 ]

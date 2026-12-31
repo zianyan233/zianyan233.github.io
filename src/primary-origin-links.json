@@ -63,6 +63,10 @@
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume14/issue02/24062/DagRep.14.2.71/DagRep.14.2.71.pdf#page=23",
     "label": "Dagstuhl 24062 · Question 1"
   },
+  "dagstuhl-25191-path-compression-turns": {
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue05/25191/DagRep.15.5.1/DagRep.15.5.1.pdf#page=17",
+    "label": "Dagstuhl 25191 · §5.3, p.17"
+  },
   "dagstuhl-25212-reflected-block-emulator": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue05/25212/DagRep.15.5.134/DagRep.15.5.134.pdf#page=17",
     "label": "Dagstuhl 25212 · §5.7, p.150"
@@ -170,6 +174,10 @@
   "inventiones-sft-linear-quadratic-gap": {
     "url": "https://arxiv.org/pdf/0902.0223#page=16",
     "label": "Inventiones 2011 · §6.5, p.16"
+  },
+  "itcs-omwu-finite-alphabet": {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol124-itcs2019/LIPIcs.ITCS.2019.27/LIPIcs.ITCS.2019.27.pdf#page=12",
+    "label": "ITCS 2019 · §5, p.27:12"
   },
   "jams-infinite-initial-sumsets": {
     "url": "https://wrap.warwick.ac.uk/id/eprint/178133/1/WRAP-Infinite-sumsets-sets-positive-density-23.pdf#page=46",
@@ -334,6 +342,10 @@
   "tocl-piecewise-fifo-cyclic-limit": {
     "url": "https://www.cs.utexas.edu/~tocl/a/465ghafari.pdf#page=21",
     "label": "ACM TOCL 2012 · §5, p.21"
+  },
+  "tocl-pointed-subset-packing": {
+    "url": "https://www.cs.utexas.edu/~tocl/a/tocl-2011-0009-boker.pdf#page=13",
+    "label": "TOCL 2012 · Thm. 3.11, fn. 5, p.A:13"
   },
   "tocl-trivial-ill-one-variable": {
     "url": "https://www.cs.utexas.edu/~tocl/a/TOCL-2011-0020.R1.pdf#page=26",
