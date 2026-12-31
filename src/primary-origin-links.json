@@ -7,6 +7,10 @@
     "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6797-11511_2014_Article_121.pdf#page=22",
     "label": "Acta Mathematica 2014 · Ex. 2.6"
   },
+  "acta-quaternionic-uniform-matroids": {
+    "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6797-11511_2014_Article_121.pdf#page=10",
+    "label": "Acta Mathematica 2014 · §1.2, p.332"
+  },
   "aer-endowed-assignment-price-levels": {
     "url": "https://doi.org/10.1257/0002828054825466",
     "label": "AER 2005 · §IV, p.927"
@@ -86,6 +90,10 @@
   "dagstuhl-23121-pressing-visibility-clocks": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue03/23121/DagRep.13.3.49/DagRep.13.3.49.pdf#page=23",
     "label": "Dagstuhl 23121 · §4.8, p.71"
+  },
+  "dagstuhl-23221-cyclic-interval-triples": {
+    "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue05/23221/DagRep.13.5.165/DagRep.13.5.165.pdf#page=12",
+    "label": "Dagstuhl 23221 · §4.1, Q.1–2, p.176"
   },
   "dagstuhl-24062-upward-fan": {
     "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume14/issue02/24062/DagRep.14.2.71/DagRep.14.2.71.pdf#page=23",
@@ -391,9 +399,17 @@
     "url": "https://www.cs.utexas.edu/~tocl/a/401neven.pdf#page=12",
     "label": "TOCL 2012 · §4, Theorem 12(2), p.12"
   },
+  "tocl-flat-propagation-hidden-arity": {
+    "url": "https://www.cs.utexas.edu/~tocl/a/466.pdf#page=32",
+    "label": "TOCL 2013 · §6.2.2, A:32"
+  },
   "tocl-graded-path-threshold-spectrum": {
     "url": "https://www.fabiomogavero.com/publications/jarticles/2012/bmm%28tocl12%29.pdf#page=50",
     "label": "ACM TOCL 2012 · §9, p.25:50"
+  },
+  "tocl-last-mark-ltl-ncw": {
+    "url": "https://www.cs.rice.edu/~vardi/papers/lics98rj.pdf#page=19",
+    "label": "TOCL 2005 · §6, final paragraph"
   },
   "tocl-near-far-binary-thresholds": {
     "url": "https://www.inf.unibz.it/~okutz/resources/metric_tocl.pdf#page=32",

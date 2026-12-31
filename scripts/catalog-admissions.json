@@ -817,5 +817,33 @@
     "publishedAt": "2026-12-31T12:52:34Z",
     "githubReleaseId": 505359806,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-flat-propagation-hidden-arity",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:53:00Z",
+    "githubReleaseId": 505360230,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "acta-quaternionic-uniform-matroids",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:53:28Z",
+    "githubReleaseId": 505360661,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "tocl-last-mark-ltl-ncw",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:54:27Z",
+    "githubReleaseId": 505361622,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-23221-cyclic-interval-triples",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:54:50Z",
+    "githubReleaseId": 505362017,
+    "tag": "v1.0.0"
   }
 ]
