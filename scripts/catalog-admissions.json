@@ -922,5 +922,12 @@
     "publishedAt": "2026-12-31T14:47:06Z",
     "githubReleaseId": 505480360,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "multiplicative-bidding-strategies",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T15:31:47Z",
+    "githubReleaseId": 505528800,
+    "tag": "v1.0.0"
   }
 ]

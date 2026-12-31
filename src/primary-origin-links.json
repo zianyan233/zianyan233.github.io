@@ -287,6 +287,10 @@
     "url": "https://www.sciencedirect.com/science/article/pii/S0165489698000481",
     "label": "MSS 1999 · p.58"
   },
+  "multiplicative-bidding-strategies": {
+    "url": "https://arxiv.org/pdf/2405.14575v1#page=26",
+    "label": "STOC 2025 · §4.3.5, p.25"
+  },
   "nctd-treewidth-fpt": {
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b47c9f5cdfaad52e14f6d6fbb4553719-Paper-Conference.pdf#page=10",
     "label": "ICLR 2026 · §5, p.10"
