@@ -199,6 +199,10 @@
     "url": "https://arxiv.org/pdf/math/0607446#page=9",
     "label": "JAMS 2007 · §1, p.107"
   },
+  "matroid-rank-fair-shares": {
+    "url": "https://www.ifaamas.org/Proceedings/aamas2026/pdfs/BSDW5494.pdf#page=8",
+    "label": "AAMAS 2026 · §5, p.854, second question"
+  },
   "mnw-positive-set-rat-degree": {
     "url": "https://arxiv.org/pdf/2502.18805v3",
     "label": "EC 2025 · Q. 5.12, p.14"
