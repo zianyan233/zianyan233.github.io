@@ -908,5 +908,12 @@
     "publishedAt": "2026-12-31T13:28:26Z",
     "githubReleaseId": 505396418,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "online-apportionment-obstruction",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T13:50:27Z",
+    "githubReleaseId": 505418501,
+    "tag": "v1.0.0"
   }
 ]
