@@ -796,5 +796,26 @@
     "publishedAt": "2026-12-31T12:48:17Z",
     "githubReleaseId": 505355628,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "dagstuhl-14111-sturmian-common-squares",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:48:49Z",
+    "githubReleaseId": 505356147,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "annals-spread-signed-drift",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:49:12Z",
+    "githubReleaseId": 505356508,
+    "tag": "v1.0.0"
+  },
+  {
+    "slug": "focs-edge-coloring-cohort-lp",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T12:52:34Z",
+    "githubReleaseId": 505359806,
+    "tag": "v1.0.0"
   }
 ]
