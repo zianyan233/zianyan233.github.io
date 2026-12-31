@@ -915,5 +915,12 @@
     "publishedAt": "2026-12-31T13:50:27Z",
     "githubReleaseId": 505418501,
     "tag": "v1.0.0"
+  },
+  {
+    "slug": "random-arrival-free-dissolution",
+    "status": "preprint",
+    "publishedAt": "2026-12-31T14:47:06Z",
+    "githubReleaseId": 505480360,
+    "tag": "v1.0.0"
   }
 ]
