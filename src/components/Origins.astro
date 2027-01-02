@@ -1,9 +1,10 @@
 ---
 import type { Paper } from '../catalog';
-import { selectProblemOrigin } from '../../scripts/problem-sources.mjs';
+import { selectProblemOrigin, detailReferences } from '../../scripts/problem-sources.mjs';
 import reviewed from '../primary-origin-links.json';
 const { paper, compact = false } = Astro.props as { paper: Paper; compact?: boolean };
 const selection = selectProblemOrigin(paper, reviewed);
+const additional = compact ? [] : detailReferences(paper, selection);
 ---
 {selection && (
   <>
@@ -15,11 +16,12 @@ const selection = selectProblemOrigin(paper, reviewed);
         {compact ? selection.shortLabel : selection.primary.label}
       </a>
     </p>
-    {!compact && selection.additional.length > 0 && (
-      <p class="origins origins--additional">
-        <span>Additional references</span>
-        {selection.additional.map(({ label, url }) => <a href={url}>{label}</a>)}
-      </p>
-    )}
   </>
+)}
+
+{additional.length > 0 && (
+  <p class="origins origins--additional">
+    <span>Additional references</span>
+    {additional.map(({ label, url }) => <a href={url}>{label}</a>)}
+  </p>
 )}

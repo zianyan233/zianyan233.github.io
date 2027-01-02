@@ -17,6 +17,7 @@ export interface Paper {
   repo: string;
   doi: string;
   zenodoDoi: string;
+  previousVersionDoi?: string;
   pdf?: string;
   indexed?: boolean;
   repoCreatedAt?: string;
@@ -25,6 +26,7 @@ export interface Paper {
   verification?: string;
   license?: string;
   origins?: { label: string; url: string }[];
+  relatedWork?: { label: string; url: string }[];
   venue?: string;
   venueType?: 'journal' | 'conference';
   links: { label: string; url: string }[];

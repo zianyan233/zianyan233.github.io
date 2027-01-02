@@ -63,11 +63,12 @@ const preprints = ['preprint', 'published'].includes(paper.status);
         <h2 id="disclosure">AI disclosure</h2>
         <p>{paper.ai || 'The source metadata does not include an AI-use disclosure.'}</p>
       </section>
-      {(paper.doi || paper.zenodoDoi || paper.license) && <section aria-labelledby="citation">
+      {(paper.doi || paper.zenodoDoi || paper.previousVersionDoi || paper.license) && <section aria-labelledby="citation">
         <h2 id="citation">Citation and licensing</h2>
         {paper.doi && <p>DOI <a href={`https://doi.org/${paper.doi}`}>{paper.doi}</a></p>}
         {paper.zenodoDoi && paper.zenodoDoi !== paper.doi &&
           <p>{preprints ? 'Zenodo DOI' : 'Collection DOI'} <a href={`https://doi.org/${paper.zenodoDoi}`}>{paper.zenodoDoi}</a></p>}
+        {paper.previousVersionDoi && <p class="previous-version-archive">Previous version archive <a href={`https://doi.org/${paper.previousVersionDoi}`}>{paper.previousVersionDoi}</a></p>}
         {paper.license && <p>Manuscript license <span>{paper.license.toUpperCase()}</span></p>}
       </section>}
     </div>

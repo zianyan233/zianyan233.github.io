@@ -441,10 +441,20 @@ def check_sources(name, catalog, origin_overrides, reviewed, home, research, dis
         expected_detail = [origin_block("primary", "Problem source", [
             (*primary, None, None),
         ])]
-        additional = sources[:primary_idx] + sources[primary_idx+1:]
-        if additional:
-            expected_detail.append(origin_block("additional", "Additional references",
-                                                [(*ref, None, None) for ref in additional]))
+    additional = sources[:primary_idx] + sources[primary_idx+1:] if sources else []
+    related = catalog[name].get("relatedWork", [])
+    require(isinstance(related, list), f"{name}: malformed related literature")
+    seen_urls = {url for url, _ in sources}
+    for ref in related:
+        require(isinstance(ref, dict) and isinstance(ref.get("url"), str)
+                and safe_source(ref["url"]) and isinstance(ref.get("label"), str)
+                and clean_text(ref["label"]), f"{name}: malformed related literature")
+        if ref["url"] not in seen_urls:
+            additional.append((ref["url"], clean_text(ref["label"])))
+            seen_urls.add(ref["url"])
+    if additional:
+        expected_detail.append(origin_block("additional", "Additional references",
+                                            [(*ref, None, None) for ref in additional]))
     detail = page_file(Path(dist) / "papers" / name / "index.html", "detail")
     for where, seen, expected in (
         ("home row", home["origins"], expected_list),

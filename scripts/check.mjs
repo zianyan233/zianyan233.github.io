@@ -1,4 +1,4 @@
-import { groupProblemSources, selectProblemOrigin } from './problem-sources.mjs';
+import { groupProblemSources, selectProblemOrigin, detailReferences } from './problem-sources.mjs';
 import { resolvePublicationTimes } from './publication-order.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -120,7 +120,7 @@ for (const paper of papers) {
   }
   assert.deepEqual(citations(sourceLinks(originBlock(doc, 'primary'))), selected ? [selected.primary] : [],
     `Missing or altered primary source on detail: ${paper.slug}`);
-  assert.deepEqual(citations(sourceLinks(originBlock(doc, 'additional'))), selected ? selected.additional : [],
+  assert.deepEqual(citations(sourceLinks(originBlock(doc, 'additional'))), detailReferences({ ...paper, origins: refs }, selected),
     `Missing or altered additional sources on detail: ${paper.slug}`);
   if (paper.status !== 'published') {
     assert(!meta(doc, 'citation_conference_title').length && !meta(doc, 'citation_journal_title').length);
@@ -135,6 +135,25 @@ for (const paper of papers) {
     assert.equal(file.subarray(0, 5).toString(), '%PDF-', `Invalid served PDF: ${output}`);
     pdfCount++;
   }
+  const prior = paper.previousVersionDoi;
+  const priorBlock = doc.match(/<p class="previous-version-archive"[^>]*>(.*?)<\/p>/s)?.[1];
+  if (prior) {
+    assert(/^10\.\d{4,9}\/[a-z0-9._;()/:+-]+$/i.test(prior), `Invalid previous version DOI: ${address}`);
+    assert(![paper.doi, paper.zenodoDoi].some(doi => doi?.toLowerCase() === prior.toLowerCase()),
+      `Previous version DOI exposed as current: ${address}`);
+    const priorURL = `https://doi.org/${prior}`;
+    assert(priorBlock?.startsWith('Previous version archive '), `Missing prior archive label: ${address}`);
+    assert.deepEqual(citations(sourceLinks(priorBlock)), [{ url: priorURL, label: prior }],
+      `Missing or altered prior archive link: ${address}`);
+    for (const rows of listRows) {
+      assert(!sourceLinks(rows.get(address)).some(link => link.url === priorURL),
+        `Previous version DOI on current paper row: ${address}`);
+    }
+  } else {
+    assert.equal(priorBlock, undefined, `Unexpected prior archive: ${address}`);
+  }
+  assert.deepEqual(meta(doc, 'citation_doi'), paper.indexed && paper.doi ? [paper.doi] : [],
+    `Incorrect current-version Scholar DOI: ${address}`);
   const citation = meta(doc, 'citation_title');
   if (!paper.indexed) {
     assert.equal(citation.length, 0, `Unexpected Scholar tags: ${address}`);

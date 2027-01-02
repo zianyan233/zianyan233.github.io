@@ -15,6 +15,7 @@ OTHER = {"url": "https://doi.org/10.1234/example", "label": "Conference 2024 bib
 QUESTION = {"url": "https://example.org/paper.pdf#page=16",
             "label": "Author manuscript §4.3, p. 16, original question"}
 RELATED = {"url": "https://example.org/related", "label": "Related work"}
+NEW_RELATED = {"url": "https://example.org/new-literature", "label": "New related literature"}
 SHORT = "EC 2024 · §4.3, p.16"
 REFS = [OTHER, QUESTION, RELATED]
 REVIEWED = {SLUG: {"url": QUESTION["url"], "label": SHORT}}
@@ -45,12 +46,12 @@ def row(body, home):
 
 
 class CompactSourceTests(unittest.TestCase):
-    def verify(self, home, research, record, refs=REFS, reviewed=REVIEWED, required=True):
+    def verify(self, home, research, record, refs=REFS, reviewed=REVIEWED, required=True, related_work=None):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "papers" / SLUG / "index.html"
             path.parent.mkdir(parents=True)
             path.write_text(record, encoding="utf-8")
-            gate.check_sources(SLUG, {SLUG: {"origins": refs}}, {}, reviewed,
+            gate.check_sources(SLUG, {SLUG: {"origins": refs, "relatedWork": related_work or []}}, {}, reviewed,
                                row(home, True), row(research, False), tmp, required=required)
 
     def test_exact_second_origin_and_all_original_references(self):
@@ -98,6 +99,30 @@ class CompactSourceTests(unittest.TestCase):
             self.verify("", "", "", refs=[], reviewed={}, required=True)
         with self.assertRaises(gate.GateError):
             self.verify(compact(OTHER, OTHER["label"]), "", "", refs=[], reviewed={}, required=False)
+
+    def test_related_literature_only_in_detail_and_deduplicated(self):
+        card = compact(QUESTION, SHORT)
+        doc = detail(QUESTION, [OTHER, RELATED, NEW_RELATED])
+        work = [NEW_RELATED, QUESTION, RELATED, NEW_RELATED]
+        self.verify(card, card, doc, related_work=work)
+        for wrong in [detail(QUESTION, [OTHER, RELATED]), detail(NEW_RELATED, [OTHER, QUESTION, RELATED])]:
+            with self.assertRaises(gate.GateError):
+                self.verify(card, card, wrong, related_work=work)
+        with self.assertRaises(gate.GateError):
+            self.verify(compact(NEW_RELATED, SHORT), card, doc, related_work=work)
+
+    def test_related_only_historical_record_has_no_problem_source(self):
+        doc = ('<p class="origins origins--additional"><span>Additional references</span>'
+               + anchor(NEW_RELATED) + '</p>')
+        self.verify("", "", doc, refs=[], reviewed={}, required=False, related_work=[NEW_RELATED])
+        with self.assertRaises(gate.GateError):
+            self.verify("", "", doc, refs=[], reviewed={}, required=True, related_work=[NEW_RELATED])
+
+    def test_related_work_malformed_url_is_rejected(self):
+        card = compact(QUESTION, SHORT)
+        with self.assertRaises(gate.GateError):
+            self.verify(card, card, detail(QUESTION, [OTHER, RELATED]),
+                        related_work=[{"url":"https://user:pass@example.org", "label":"bad"}])
 
     def test_historical_snapshot_parser_accepts_previous_markup(self):
         old_html = '<p class="origins"><span>Problem sources</span>' + anchor(OTHER) + anchor(QUESTION) + '</p>'

@@ -62,3 +62,15 @@ export function selectProblemOrigin(paper, reviewed) {
     additional: refs.filter((_, j) => i !== j),
   };
 }
+
+// Related literature is detail-only. Preserve prior additional problem
+// references, but do not repeat a related link already present in them.
+export function detailReferences(paper, selection) {
+  const seen = new Set((paper.origins ?? []).map(ref => ref.url));
+  const related = (paper.relatedWork ?? []).filter(ref => {
+    if (seen.has(ref.url)) return false;
+    seen.add(ref.url);
+    return true;
+  });
+  return [...(selection?.additional ?? []), ...related];
+}
